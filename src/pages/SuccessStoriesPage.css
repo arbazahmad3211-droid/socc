@@ -1,0 +1,288 @@
+/* ======================================================
+   SuccessStoriesPage.css
+   ====================================================== */
+
+/* ── Fonts & resets ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+.ss-page {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #ffffff;
+  background: #000000;
+}
+
+.ss-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.text-orange { color: #f97316; }
+
+.ss-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f97316;
+  margin: 0 0 0.75rem;
+}
+
+.ss-section-title {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 2rem;
+  letter-spacing: 0.02em;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION 1 – HERO
+══════════════════════════════════════════════════════ */
+.ss-hero {
+  position: relative;
+  width: 100%;
+  min-height: 55vh;
+  background: radial-gradient(ellipse at 60% 40%, #2a0a00 0%, #0d0101 50%, #000000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ss-hero__bg-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(60,10,0,0.45) 0%, rgba(0,0,0,0.85) 80%);
+  pointer-events: none;
+}
+
+.ss-hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 5rem 2rem;
+  max-width: 750px;
+}
+
+.ss-hero__title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 1.25rem;
+  line-height: 1.1;
+}
+
+.ss-hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 400;
+  color: #d1d5db;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.ss-hero__tab {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  background: #f97316;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding: 1.25rem 0.6rem;
+  cursor: pointer;
+  border-radius: 4px 0 0 4px;
+  transition: background 0.25s ease;
+}
+
+.ss-hero__tab:hover { background: #ea6a05; }
+
+.ss-hero__tab span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION 2 – BELIEF
+══════════════════════════════════════════════════════ */
+.ss-belief {
+  background: #0a0a0a;
+  padding: 5rem 2rem;
+}
+
+.ss-belief__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+@media (max-width: 768px) {
+  .ss-belief__grid { grid-template-columns: 1fr; }
+}
+
+.ss-belief__heading {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 1.5rem;
+  line-height: 1.15;
+}
+
+.ss-belief__body {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  line-height: 1.8;
+  margin: 0 0 1rem;
+}
+
+.ss-belief__right-heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 1.25rem;
+  line-height: 1.6;
+}
+
+/* check list */
+.ss-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+}
+
+.ss-check-list li {
+  font-size: 0.9rem;
+  color: #d1d5db;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.ss-check {
+  color: #f97316;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* icon list */
+.ss-icon-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ss-icon-list li {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  margin-bottom: 0.4rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ss-dot {
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION 3 – WHY GLOBAL SOC EXISTS
+══════════════════════════════════════════════════════ */
+.ss-why {
+  background: #111111;
+  padding: 5rem 2rem;
+}
+
+.ss-why__body {
+  font-size: 1rem;
+  color: #9ca3af;
+  line-height: 1.8;
+  max-width: 820px;
+  margin: 0 0 1rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION 4 – WHAT MAKES US DIFFERENT
+══════════════════════════════════════════════════════ */
+.ss-different {
+  background: #0a0a0a;
+  padding: 5rem 2rem;
+}
+
+.ss-different__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.ss-different__card {
+  background: #161616;
+  border: 1px solid #262626;
+  border-radius: 10px;
+  padding: 1.75rem 1.5rem;
+  transition: border-color 0.25s ease, transform 0.2s ease;
+}
+
+.ss-different__card:hover {
+  border-color: #f97316;
+  transform: translateY(-3px);
+}
+
+.ss-different__icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ss-different__card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.6rem;
+  line-height: 1.35;
+}
+
+.ss-different__card-body {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION 5 – MISSION / VISION
+══════════════════════════════════════════════════════ */
+.ss-mission {
+  background: #111111;
+  padding: 5rem 2rem;
+}
+
+.ss-mission__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+@media (max-width: 768px) {
+  .ss-mission__grid { grid-template-columns: 1fr; }
+}
+
+.ss-mission__heading {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.ss-mission__body {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  line-height: 1.8;
+  margin: 0;
+}
