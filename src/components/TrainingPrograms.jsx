@@ -129,12 +129,13 @@ export default function TrainingPrograms() {
             <div style={{
               width: 52, height: 52, flexShrink: 0,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
+              borderRadius: '50%',
+              border: '2px solid #FF6600',
+              background: 'rgba(255, 102, 0, 0.03)',
             }}>
-              <img
-                src="/assets/Images/path-icon.png"
-                alt="Path Icon"
-                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-              />
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#FF6600" stroke="#FF6600" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" style={{ marginLeft: '-2px', marginTop: '2px' }}>
+                <path d="M 3 12 L 21 3 L 12 21 L 10 14 Z" />
+              </svg>
             </div>
             <div>
               <p style={{ fontSize: 22, fontWeight: 800, color: 'var(--orange)', marginBottom: 6, lineHeight: 1.3 }}>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
+import GlobalContactForm from '../components/GlobalContactForm';
 import {
   Target, Scale, Shield, Activity, Settings2, CheckSquare,
   Cpu, Database, BarChart3, Bot, MessageSquare,
@@ -755,25 +756,22 @@ export default function CAEPPage() {
             </div>
 
             {/* Heading */}
-            <h1 style={{ fontSize: 'clamp(48px, 6.5vw, 86px)', fontWeight: 900, lineHeight: 0.95, marginBottom: 14, color: '#fff', textTransform: 'uppercase' }}>
+            <h1 style={{ fontSize: 'clamp(40px, 5.5vw, 76px)', fontWeight: 900, lineHeight: 0.95, marginBottom: 14, color: '#fff', textTransform: 'uppercase' }}>
               <span className="caep-hero-line" style={{ animationDelay: '160ms' }}>CERTIFIED</span><br />
-              <span className="caep-hero-line" style={{ animationDelay: '280ms', color: 'var(--orange)' }}>AI EVALUATION</span><br />
+              <span className="caep-hero-line" style={{ animationDelay: '280ms', color: 'var(--orange)', whiteSpace: 'nowrap' }}>AI EVALUATION</span><br />
               <span className="caep-hero-line" style={{ animationDelay: '380ms' }}>PROFESSIONAL</span>
             </h1>
 
             {/* Taglines */}
-            <h2 style={{ fontSize: 'clamp(16px, 1.9vw, 24px)', fontWeight: 800, color: '#fff', marginBottom: 2, lineHeight: 1.35 }}>
-              <span className="caep-hero-line" style={{ animationDelay: '460ms' }}>Trust AI Before You <span style={{ color: 'var(--orange)' }}>Deploy It.</span></span>
+            <h2 style={{ fontSize: 'clamp(18px, 2.2vw, 28px)', fontWeight: 800, color: '#fff', marginBottom: 4, lineHeight: 1.35 }}>
+              <span className="caep-hero-line" style={{ animationDelay: '460ms' }}>Trust AI Before You <span style={{ color: '#fff' }}>Deploy It.</span></span>
             </h2>
-            <h3 style={{ fontSize: 'clamp(14px, 1.6vw, 20px)', fontWeight: 700, color: '#fff', marginBottom: 16, lineHeight: 1.35 }}>
-              <span className="caep-hero-line" style={{ animationDelay: '540ms' }}>TEST. VALIDATE. MEASURE. IMPROVE.</span>
+            <h3 style={{ fontSize: 'clamp(15px, 1.8vw, 22px)', fontWeight: 700, color: '#fff', marginBottom: 8, lineHeight: 1.35 }}>
+              <span className="caep-hero-line" style={{ animationDelay: '540ms', color: 'var(--orange)' }}>TEST. VALIDATE. MEASURE. IMPROVE.</span>
             </h3>
 
-            {/* Divider */}
-            <div className="caep-hero-line" style={{ animationDelay: '600ms', height: 1, background: 'rgba(255,255,255,0.15)', marginBottom: 16, width: '90%' }} />
-
             {/* Description */}
-            <p className="caep-hero-line" style={{ animationDelay: '660ms', fontSize: 14, color: 'rgba(255,255,255,0.7)', lineHeight: 1.75, marginBottom: 24, maxWidth: 460 }}>
+            <p className="caep-hero-line" style={{ animationDelay: '600ms', fontSize: 14, color: 'rgba(255,255,255,0.7)', lineHeight: 1.75, marginBottom: 24, maxWidth: 460 }}>
               Learn how to evaluate AI systems for quality, safety, reliability, fairness, compliance and production readiness.
             </p>
 
@@ -807,20 +805,20 @@ export default function CAEPPage() {
         <div className="caep-why-inner" style={{ display: 'flex', alignItems: 'stretch', minHeight: 110 }}>
 
           {/* Left — label + heading */}
-          <div className="caep-why-left" style={{ flex: '0 0 30%', padding: '24px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
+          <div className="caep-why-left" style={{ flex: '0 0 32%', padding: '24px 32px 24px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
             <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--orange)', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: 8 }}>
               WHY AI EVALUATION MATTERS
             </p>
-            <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 46px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, margin: 0 }}>
+            <h2 style={{ fontSize: 'clamp(22px, 2.6vw, 38px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, margin: 0 }}>
               AI IS EVERYWHERE.<br />
-              <span style={{ color: 'var(--orange)' }}>FEW KNOW HOW<br />TO EVALUATE IT.</span>
+              <span style={{ color: 'var(--orange)' }}>FEW KNOW HOW TO EVALUATE IT.</span>
             </h2>
           </div>
 
           {/* Right — 6 icons single horizontal row */}
-          <div className="caep-grid-6" style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)' }}>
+          <div className="caep-grid-6" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 0, paddingLeft: 44 }}>
             {skills.map(({ Icon, label, color }, i) => (
-              <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '20px 10px', borderLeft: '1px solid rgba(255,255,255,0.07)' }}>
+              <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 28px', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.04)', flexShrink: 0 }}>
                 <Icon size={42} style={{ color }} strokeWidth={1.4} />
                 <p style={{ fontSize: 10, fontWeight: 800, color: '#fff', letterSpacing: '0.8px', textAlign: 'center', textTransform: 'uppercase', lineHeight: 1.45, whiteSpace: 'pre-line', margin: 0 }}>{label}</p>
               </div>
@@ -834,26 +832,26 @@ export default function CAEPPage() {
         <div className="caep-promise-inner" style={{ display: 'flex', alignItems: 'stretch', minHeight: 210 }}>
 
           {/* LEFT — heading */}
-          <div className="caep-promise-left" style={{ flex: '0 0 26%', padding: '28px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: '1px solid rgba(255,255,255,0.06)' }}>
+          <div className="caep-promise-left" style={{ flex: '0 0 32%', padding: '28px 32px 28px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: '1px solid rgba(255,255,255,0.06)' }}>
             <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: 10 }}>OUR PROMISE TO YOU</p>
-            <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 46px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, margin: 0 }}>
-              TRAIN INSIDE A<br />
-              <span style={{ color: '#4fc3f7' }}>REAL AI EVALUATION</span><br />
+            <h2 style={{ fontSize: 'clamp(22px, 2.6vw, 38px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, margin: 0 }}>
+              <span style={{ whiteSpace: 'nowrap' }}>TRAIN INSIDE A</span><br />
+              <span style={{ color: '#4fc3f7', whiteSpace: 'nowrap' }}>REAL AI EVALUATION</span><br />
               ENVIRONMENT
             </h2>
           </div>
 
           {/* CENTER — 4 icons + tagline */}
-          <div className="caep-promise-center" style={{ flex: '0 0 36%', padding: '24px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 20, borderRight: '1px solid rgba(255,255,255,0.06)' }}>
-            <div className="caep-grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
-              {realPromise.map(({ Icon, label, color }) => (
-                <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                  <Icon size={44} style={{ color }} strokeWidth={1.4} />
+          <div className="caep-promise-center" style={{ flex: 1, padding: '0', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12, borderRight: '1px solid rgba(255,255,255,0.06)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+              {realPromise.map(({ Icon, label, color }, i) => (
+                <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 28px', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.04)', flexShrink: 0 }}>
+                  <Icon size={42} style={{ color }} strokeWidth={1.4} />
                   <p style={{ fontSize: 10, fontWeight: 800, color: '#fff', letterSpacing: '0.8px', textAlign: 'center', textTransform: 'uppercase', lineHeight: 1.45, whiteSpace: 'pre-line', margin: 0 }}>{label}</p>
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 13, fontWeight: 800, color: '#4fc3f7', letterSpacing: '1.5px', textAlign: 'center', textTransform: 'uppercase', margin: 0 }}>
+            <p style={{ fontSize: 13, fontWeight: 800, color: '#4fc3f7', letterSpacing: '1.5px', textAlign: 'left', paddingLeft: 28, textTransform: 'uppercase', margin: 0 }}>
               NOT A CLASSROOM. NOT A SIMULATION.
             </p>
           </div>
@@ -889,26 +887,17 @@ export default function CAEPPage() {
           }}>
             10 MODULES. <span style={{ color: 'var(--orange)' }}>ONE DISCIPLINE.</span>
           </h2>
-          <p style={{
-            fontSize: 14, color: 'rgba(255,255,255,0.5)', maxWidth: 560, margin: '0 auto', lineHeight: 1.6,
-            opacity: modHeadingVisible ? 1 : 0,
-            transform: modHeadingVisible ? 'translateY(0)' : 'translateY(24px)',
-            transition: 'opacity 0.6s ease 240ms, transform 0.6s ease 240ms',
-          }}>
-            A comprehensive 8-week journey covering the entire AI evaluation lifecycle.
-          </p>
         </div>
 
         {/* Body: left image + right 5×2 grid */}
         <div className="caep-modules-body" style={{ display: 'flex', gap: 28, alignItems: 'flex-start' }}>
 
           {/* Left — lifecycle image */}
-          <div className="caep-modules-left" style={{ flex: '0 0 28%', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#030608', border: '1px solid rgba(255,255,255,0.07)', minHeight: 420 }}>
-            <p style={{ position: 'absolute', top: 12, left: 14, zIndex: 2, fontSize: 9, fontWeight: 800, color: 'var(--orange)', letterSpacing: '2px', textTransform: 'uppercase' }}>AI EVALUATION LIFECYCLE</p>
+          <div className="caep-modules-left" style={{ flex: '0 0 28%', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#030608', border: '1px solid rgba(255,255,255,0.07)' }}>
             <img
               src="/assets/Images/caep-lifecycle.png"
               alt="AI Evaluation Lifecycle"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block', minHeight: 420 }}
+              style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block' }}
               onError={e => { e.target.style.display = 'none'; }}
             />
           </div>
@@ -1513,38 +1502,7 @@ export default function CAEPPage() {
               </div>
               <div className="col-12 col-lg-6">
                 <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '36px 32px' }}>
-                  <form onSubmit={e => { e.preventDefault(); window.open('https://wa.me/14049899733', '_blank'); }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-                        <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>First Name</label>
-                          <input type="text" placeholder="John" required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none' }} />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Last Name</label>
-                          <input type="text" placeholder="Smith" required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none' }} />
-                        </div>
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Email Address</label>
-                        <input type="email" placeholder="john@example.com" required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none' }} />
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Phone Number</label>
-                        <input type="tel" placeholder="+61 4XX XXX XXX" style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none' }} />
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Message (Optional)</label>
-                        <textarea placeholder="Tell us about your background or any questions..." rows={3} style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none', resize: 'none' }} />
-                      </div>
-                      <button type="submit" className="btn-orange" style={{ width: '100%', justifyContent: 'center', fontSize: 15, padding: '14px 24px', border: 'none', cursor: 'pointer' }}>
-                        Submit Interest <ArrowRight size={16} />
-                      </button>
-                      <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', textAlign: 'center', lineHeight: 1.5 }}>
-                        Or chat directly on <a href="https://wa.me/14049899733" target="_blank" rel="noreferrer" style={{ color: 'var(--orange)' }}>WhatsApp</a>
-                      </p>
-                    </div>
-                  </form>
+                  <GlobalContactForm isEmbedded={true} />
                 </div>
               </div>
             </div>

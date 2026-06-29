@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
+import GlobalContactForm from '../components/GlobalContactForm';
 import {
-  Lock, Key, UserX, ArrowUp, Ticket, Fingerprint, ShieldAlert,
+  Lock, Key, UserX, ArrowUp, Ticket, Fingerprint, ShieldAlert, Shield,
   Users, Cloud, Database, Server, Network, Monitor,
   Briefcase, Globe, Award, ArrowRight, CheckCircle, XCircle,
   Home, ChevronRight as Breadcrumb, AlertTriangle, Settings2,
@@ -77,11 +78,21 @@ export default function IAMPage() {
   return (
     <div>
       {/* ── HERO ── */}
-      <section style={{ position: 'relative', overflow: 'hidden', background: '#060810' }}>
-        <div style={{ display: 'flex', alignItems: 'stretch', height: 600 }}>
+      <section style={{ position: 'relative', overflow: 'hidden', background: '#060810', minHeight: 600 }}>
+        {/* Full-width Background Image */}
+        <div style={{ position: 'absolute', inset: 0, zIndex: 1 }}>
+          <img
+            src="/assets/Images/iam-hero.png"
+            alt="IAM Specialist"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
+          />
+          {/* Gradient overlay to keep left text readable while showing image */}
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(6,8,16,0.95) 0%, rgba(6,8,16,0.8) 40%, rgba(6,8,16,0.2) 65%, transparent 100%)' }} />
+        </div>
 
-          {/* LEFT â€” content */}
-          <div style={{ flex: '0 0 49%', background: '#060810', padding: '40px 40px 40px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative', zIndex: 2 }}>
+        <div style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'stretch', minHeight: 600 }}>
+          {/* LEFT — content */}
+          <div style={{ flex: '0 0 50%', maxWidth: '800px', background: 'transparent', padding: '40px 40px 40px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
 
             {/* Top badge */}
             <div className="iam-hero-line" style={{ animationDelay: '0ms', marginBottom: 24 }}>
@@ -115,7 +126,7 @@ export default function IAMPage() {
             </div>
 
             {/* Description */}
-            <p className="iam-hero-line" style={{ animationDelay: '530ms', fontSize: 15, color: 'rgba(255,255,255,0.62)', lineHeight: 1.78, marginBottom: 30, maxWidth: 510 }}>
+            <p className="iam-hero-line" style={{ animationDelay: '530ms', fontSize: 15, color: 'rgba(255,255,255,0.85)', lineHeight: 1.78, marginBottom: 30, maxWidth: 510 }}>
               Master Identity &amp; Access Management, Zero Trust, Privileged Access Management, Authentication Security and Identity Governance.
             </p>
 
@@ -136,17 +147,6 @@ export default function IAMPage() {
                 <Users size={15} /> REGISTER INTEREST <ArrowRight size={15} />
               </a>
             </div>
-          </div>
-
-          {/* RIGHT â€” hero image (place your image at public/assets/Images/iam-hero.png) */}
-          <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: '#060810' }}>
-            <img
-              src="/assets/Images/iam-hero.png"
-              alt="IAM Specialist"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '25% center', display: 'block' }}
-            />
-            {/* Blend left edge into dark background */}
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #060810 0%, rgba(6,8,16,0.1) 20%, transparent 42%)' }} />
           </div>
         </div>
       </section>
@@ -266,7 +266,7 @@ export default function IAMPage() {
       <section style={{ background: '#07090f', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
 
         {/* Top two-column row */}
-        <div style={{ maxWidth: 1280, margin: '0 auto', padding: '28px 40px 0', display: 'flex' }}>
+        <div style={{ padding: '28px 40px 0 90px', display: 'flex' }}>
 
           {/* LEFT – Identity is the new security perimeter */}
           <div style={{ flex: '0 0 46%', paddingRight: 40, borderRight: '1px solid rgba(255,255,255,0.08)', paddingBottom: 24 }}>
@@ -449,7 +449,7 @@ export default function IAMPage() {
 
         {/* Bottom bar – 5 stats */}
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', background: '#060810' }}>
-          <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 40px', display: 'flex', alignItems: 'center', minHeight: 68 }}>
+          <div style={{ padding: '0 40px 0 90px', display: 'flex', alignItems: 'center', minHeight: 68 }}>
             {[
               {
                 label1: '40-HOUR', label2: 'EXPERT TRAINING',
@@ -560,7 +560,7 @@ export default function IAMPage() {
         </div>
 
         {/* 6 Cards grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', borderTop: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
           {[
             {
               num: '01', color: '#7c3aed',
@@ -614,14 +614,14 @@ export default function IAMPage() {
               {/* Top color bar */}
               <div style={{ height: 3, background: mod.color }} />
 
-              <div style={{ padding: '14px 12px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
+              <div style={{ padding: '14px 14px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
 
-                {/* Number badge + Title */}
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 12 }}>
-                  <span style={{ background: 'var(--orange)', color: '#fff', fontSize: 13, fontWeight: 900, padding: '2px 8px', borderRadius: 4, letterSpacing: '0.5px', flexShrink: 0, lineHeight: 1.5 }}>
+                {/* Number (large orange) + Title inline */}
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 14 }}>
+                  <span style={{ fontSize: 20, fontWeight: 900, color: mod.color, lineHeight: 1.1, flexShrink: 0, letterSpacing: '-0.5px' }}>
                     {mod.num}
                   </span>
-                  <p style={{ fontSize: 10, fontWeight: 900, color: '#fff', textTransform: 'uppercase', lineHeight: 1.38, letterSpacing: '0.4px', margin: 0 }}>
+                  <p style={{ fontSize: 9.5, fontWeight: 900, color: '#fff', textTransform: 'uppercase', lineHeight: 1.38, letterSpacing: '0.4px', margin: 0 }}>
                     {mod.title}
                   </p>
                 </div>
@@ -632,22 +632,24 @@ export default function IAMPage() {
                 </div>
 
                 {/* Bullets */}
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 12px', flex: 1 }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 14px', flex: 1 }}>
                   {mod.bullets.map(b => (
-                    <li key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginBottom: 5 }}>
-                      <span style={{ color: mod.color, fontSize: 10, lineHeight: 1.4, flexShrink: 0 }}>▸</span>
-                      <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.56)', lineHeight: 1.45 }}>{b}</span>
+                    <li key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginBottom: 6 }}>
+                      <span style={{ color: 'var(--orange)', fontSize: 11, lineHeight: 1.4, flexShrink: 0, marginTop: 1 }}>•</span>
+                      <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.6)', lineHeight: 1.5 }}>{b}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Bottom: hours + week */}
-              <div style={{ borderTop: `1px solid ${mod.color}30`, padding: '9px 14px', display: 'flex', alignItems: 'center', gap: 6, background: `${mod.color}0d` }}>
-                <span style={{ width: 6, height: 6, borderRadius: '50%', background: mod.color, flexShrink: 0 }} />
+              {/* Bottom: clock icon + hours + week — no tinted bg */}
+              <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 6 }}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={mod.color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
                 <span style={{ fontSize: 9, fontWeight: 800, color: mod.color, letterSpacing: '1px', textTransform: 'uppercase' }}>6 HOURS</span>
                 <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.22)' }}>•</span>
-                <span style={{ fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,0.38)', letterSpacing: '0.5px', textTransform: 'uppercase' }}>WEEK {mod.week}</span>
+                <span style={{ fontSize: 9, fontWeight: 700, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.5px', textTransform: 'uppercase' }}>WEEK {mod.week}</span>
               </div>
             </div>
           ))}
@@ -1311,6 +1313,42 @@ export default function IAMPage() {
           animation: iamHeroLineIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
       `}</style>
+      {/* ── CONTACT FORM ── */}
+      <section className="iam-section-pad" style={{ background: 'var(--bg-card)', padding: '88px 0' }} id="register">
+        <div className="container-xl">
+          <RevealSection>
+            <div className="row g-5 align-items-center justify-content-center">
+              <div className="col-12 col-lg-5">
+                <div className="section-label mb-3">Register Your Interest</div>
+                <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 46px)', fontWeight: 900, marginBottom: 16, color: '#fff' }}>
+                  Start Your IAM <span style={{ color: 'var(--orange)' }}>Career Today.</span>
+                </h2>
+                <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: 28 }}>
+                  Seats are limited. Submit your interest and our team will reach out with cohort dates and full program details.
+                </p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {[
+                    { Icon: Shield,    text: 'Hands-On IAM Training' },
+                    { Icon: Lock,      text: 'Enterprise Identity Solutions' },
+                    { Icon: Award,     text: 'IAM Certification' },
+                    { Icon: Briefcase, text: 'Job-Ready Skills & Career Support' },
+                  ].map(({ Icon, text }) => (
+                    <div key={text} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <div className="icon-wrap icon-sm" style={{ flexShrink: 0 }}><Icon size={15} strokeWidth={1.8} /></div>
+                      <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)' }}>{text}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="col-12 col-lg-6">
+                <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '36px 32px' }}>
+                  <GlobalContactForm isEmbedded={true} />
+                </div>
+              </div>
+            </div>
+          </RevealSection>
+        </div>
+      </section>
 
     </div>
   );

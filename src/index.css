@@ -1075,11 +1075,11 @@ p { color: inherit; }
   margin-bottom: 0px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .form-label {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: #fff;
   margin-bottom: 0;
@@ -1098,19 +1098,19 @@ p { color: inherit; }
 
 .input-icon {
   position: absolute;
-  left: 16px;
+  left: 12px;
   color: var(--text-muted);
   pointer-events: none;
 }
 
 .form-input {
   width: 100%;
-  padding: 14px 16px 14px 46px;
+  padding: 12px 14px 12px 42px;
   background: rgba(10, 10, 15, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: 7px;
   color: #fff;
-  font-size: 15px;
+  font-size: 13px;
   font-family: inherit;
   transition: all 0.2s ease;
 }
@@ -1131,7 +1131,7 @@ p { color: inherit; }
 }
 
 .form-input.no-icon {
-  padding-left: 16px;
+  padding-left: 14px;
 }
 
 .form-select {
@@ -1155,19 +1155,19 @@ p { color: inherit; }
 }
 
 .phone-prefix-select {
-  width: 120px;
-  padding: 14px 30px 14px 12px;
+  width: 110px;
+  padding: 12px 28px 12px 10px;
   background: rgba(10, 10, 15, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  border-radius: 7px;
   color: #fff;
-  font-size: 15px;
+  font-size: 13px;
   font-family: inherit;
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23a0a0b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
   background-repeat: no-repeat;
-  background-position: right 8px center;
+  background-position: right 6px center;
   background-size: 12px;
 }
 

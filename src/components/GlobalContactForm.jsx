@@ -1,42 +1,46 @@
 import { useState, useEffect } from 'react';
-import { User, Mail, Globe, Building, Briefcase, MessageSquare, ArrowRight, Loader2, CheckCircle } from 'lucide-react';
+import { User, Mail, Globe, MapPin, Building, Briefcase, MessageSquare, ArrowRight, Loader2, CheckCircle } from 'lucide-react';
 
 const countriesData = [
-  { name: 'United States', code: '+1', flag: '🇺🇸' },
-  { name: 'United Kingdom', code: '+44', flag: '🇬🇧' },
-  { name: 'Canada', code: '+1', flag: '🇨🇦' },
-  { name: 'Australia', code: '+61', flag: '🇦🇺' },
-  { name: 'India', code: '+91', flag: '🇮🇳' },
-  { name: 'Germany', code: '+49', flag: '🇩🇪' },
-  { name: 'France', code: '+33', flag: '🇫🇷' },
-  { name: 'Japan', code: '+81', flag: '🇯🇵' },
-  { name: 'Brazil', code: '+55', flag: '🇧🇷' },
-  { name: 'Mexico', code: '+52', flag: '🇲🇽' },
-  { name: 'Singapore', code: '+65', flag: '🇸🇬' },
-  { name: 'United Arab Emirates', code: '+971', flag: '🇦🇪' },
-  { name: 'South Africa', code: '+27', flag: '🇿🇦' },
-  { name: 'Other', code: '', flag: '🌐' }
+  { name: 'United States', code: '+1', flag: '🇺🇸', cities: ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Other'] },
+  { name: 'United Kingdom', code: '+44', flag: '🇬🇧', cities: ['London', 'Manchester', 'Birmingham', 'Leeds', 'Other'] },
+  { name: 'Canada', code: '+1', flag: '🇨🇦', cities: ['Toronto', 'Vancouver', 'Montreal', 'Calgary', 'Other'] },
+  { name: 'Australia', code: '+61', flag: '🇦🇺', cities: ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Other'] },
+  { name: 'India', code: '+91', flag: '🇮🇳', cities: ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Other'] },
+  { name: 'Germany', code: '+49', flag: '🇩🇪', cities: ['Berlin', 'Munich', 'Frankfurt', 'Hamburg', 'Other'] },
+  { name: 'France', code: '+33', flag: '🇫🇷', cities: ['Paris', 'Marseille', 'Lyon', 'Toulouse', 'Other'] },
+  { name: 'Japan', code: '+81', flag: '🇯🇵', cities: ['Tokyo', 'Osaka', 'Yokohama', 'Nagoya', 'Other'] },
+  { name: 'Brazil', code: '+55', flag: '🇧🇷', cities: ['São Paulo', 'Rio de Janeiro', 'Brasília', 'Salvador', 'Other'] },
+  { name: 'Mexico', code: '+52', flag: '🇲🇽', cities: ['Mexico City', 'Guadalajara', 'Monterrey', 'Puebla', 'Other'] },
+  { name: 'Singapore', code: '+65', flag: '🇸🇬', cities: ['Singapore', 'Other'] },
+  { name: 'United Arab Emirates', code: '+971', flag: '🇦🇪', cities: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Other'] },
+  { name: 'South Africa', code: '+27', flag: '🇿🇦', cities: ['Johannesburg', 'Cape Town', 'Durban', 'Pretoria', 'Other'] },
+  { name: 'Other', code: '', flag: '🌐', cities: [] }
 ];
 
 const interestsData = [
-  'Getting Protected (SOC, MDR, etc.)',
-  'Enterprise Solutions',
-  'Franchise Opportunity',
-  'Career / Training Program',
-  'Media Inquiry',
+  'SOC + DFIR Specialist',
+  'AI Risk & Governance Program (AIGP)',
+  'Certified AI Evaluation Professional (CAEP)',
+  'AI Identity Access Management (IAM)',
+  'AI Security Program',
   'Other'
 ];
 
-export default function GlobalContactForm() {
+export default function GlobalContactForm({ isEmbedded = false }) {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
     country: '',
+    customCountry: '',
+    city: '',
+    customCity: '',
     phonePrefix: '+1',
     phone: '',
     company: '',
     interest: '',
+    customInterest: '',
     message: ''
   });
 
@@ -44,11 +48,21 @@ export default function GlobalContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   
-  // Sync prefix when country changes
+  // Available cities for the selected country
+  const [availableCities, setAvailableCities] = useState([]);
+  
+  // Sync prefix and cities when country changes
   useEffect(() => {
     const selected = countriesData.find(c => c.name === formData.country);
-    if (selected && selected.code) {
-      setFormData(prev => ({ ...prev, phonePrefix: selected.code }));
+    if (selected) {
+      setAvailableCities(selected.cities || []);
+      setFormData(prev => ({ 
+        ...prev, 
+        phonePrefix: selected.code || prev.phonePrefix,
+        city: '',
+        customCity: '',
+        customCountry: ''
+      }));
     }
   }, [formData.country]);
 
@@ -71,12 +85,31 @@ export default function GlobalContactForm() {
       newErrors.email = 'Please enter a valid email address';
     }
 
-    if (!formData.country) newErrors.country = 'Please select a country';
+    if (!formData.country) {
+      newErrors.country = 'Please select a country';
+    } else if (formData.country === 'Other' && !formData.customCountry.trim()) {
+      newErrors.customCountry = 'Please enter your country';
+    }
+
+    if (formData.country && formData.country !== 'Other' && availableCities.length > 0) {
+      if (!formData.city) {
+        newErrors.city = 'Please select a city';
+      } else if (formData.city === 'Other' && !formData.customCity.trim()) {
+        newErrors.customCity = 'Please enter your city';
+      }
+    }
+
     if (!formData.phone.trim()) {
       newErrors.phone = 'Phone number is required';
     }
-    if (!formData.interest) newErrors.interest = 'Please select a subject';
-    if (!formData.message.trim()) newErrors.message = 'How can we help is required';
+
+    if (!formData.interest) {
+      newErrors.interest = 'Please select a subject';
+    } else if (formData.interest === 'Other' && !formData.customInterest.trim()) {
+      newErrors.customInterest = 'Please enter your area of interest';
+    }
+
+    if (!formData.message.trim()) newErrors.message = 'Message is required';
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -97,40 +130,44 @@ export default function GlobalContactForm() {
         lastName: '',
         email: '',
         country: '',
+        customCountry: '',
+        city: '',
+        customCity: '',
         phonePrefix: '+1',
         phone: '',
         company: '',
         interest: '',
+        customInterest: '',
         message: ''
       });
     }, 1200);
   };
 
-  return (
-    <section className="contact-section" id="contact" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-      <div className="container-xl">
-        <div className="contact-card" style={{ maxWidth: '800px', margin: '0 auto' }}>
-          {isSubmitted ? (
-            <div className="success-message text-center">
-              <div className="d-inline-flex align-items-center justify-content-center success-icon anim-bounce" style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(255, 102, 0, 0.1)', color: 'var(--orange)', marginBottom: 24 }}>
-                <CheckCircle size={32} />
-              </div>
-              <h3 className="contact-title" style={{ color: '#fff' }}>Message Sent!</h3>
-              <p className="contact-subtitle" style={{ maxWidth: 500, margin: '12px auto 32px' }}>
-                Thank you for reaching out. Our team will get back to you shortly.
-              </p>
-              <button onClick={() => setIsSubmitted(false)} className="btn-orange">
-                Send Another Message <ArrowRight size={16} />
-              </button>
+  const formContent = (
+    <div className={isEmbedded ? "" : "contact-card"} style={isEmbedded ? {} : { maxWidth: '800px', margin: '0 auto' }}>
+      {isSubmitted ? (
+        <div className="success-message text-center">
+          <div className="d-inline-flex align-items-center justify-content-center success-icon anim-bounce" style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(255, 102, 0, 0.1)', color: 'var(--orange)', marginBottom: 24 }}>
+            <CheckCircle size={32} />
+          </div>
+          <h3 className="contact-title" style={{ color: '#fff' }}>Message Sent!</h3>
+          <p className="contact-subtitle" style={{ maxWidth: 500, margin: '12px auto 32px' }}>
+            Thank you for reaching out. Our team will get back to you shortly.
+          </p>
+          <button onClick={() => setIsSubmitted(false)} className="btn-orange">
+            Send Another Message <ArrowRight size={16} />
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="needs-validation">
+          {!isEmbedded && (
+            <div className="text-center mb-3">
+              <h2 className="contact-title">Enroll in a Course Today.</h2>
+              <p className="contact-subtitle">Secure your spot in our upcoming cohort. Fill out the form below to get started.</p>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="needs-validation">
-              <div className="text-center mb-5">
-                <h2 className="contact-title">Start the conversation Today.</h2>
-                <p className="contact-subtitle">Fill out the form below and our team will get back to you shortly.</p>
-              </div>
+          )}
 
-              <div className="row g-4">
+              <div className="row g-2">
                 {/* First Name */}
                 <div className="col-12 col-md-6">
                   <div className="form-group">
@@ -189,7 +226,7 @@ export default function GlobalContactForm() {
                 </div>
 
                 {/* Country */}
-                <div className="col-12">
+                <div className="col-12 col-md-6">
                   <div className="form-group">
                     <label className="form-label">Country <span>*</span></label>
                     <div className="input-container">
@@ -211,6 +248,72 @@ export default function GlobalContactForm() {
                     {errors.country && <span className="error-text">{errors.country}</span>}
                   </div>
                 </div>
+
+                {/* Custom Country (Conditional) */}
+                {formData.country === 'Other' && (
+                  <div className="col-12 col-md-6">
+                    <div className="form-group">
+                      <label className="form-label">Enter Country <span>*</span></label>
+                      <div className="input-container">
+                        <Globe size={18} className="input-icon" />
+                        <input
+                          type="text"
+                          name="customCountry"
+                          value={formData.customCountry}
+                          onChange={handleChange}
+                          placeholder="Your Country"
+                          className={`form-input ${errors.customCountry ? 'is-invalid' : ''}`}
+                        />
+                      </div>
+                      {errors.customCountry && <span className="error-text">{errors.customCountry}</span>}
+                    </div>
+                  </div>
+                )}
+
+                {/* City (Conditional based on country) */}
+                {formData.country && formData.country !== 'Other' && availableCities.length > 0 && (
+                  <div className="col-12 col-md-6">
+                    <div className="form-group">
+                      <label className="form-label">City <span>*</span></label>
+                      <div className="input-container">
+                        <MapPin size={18} className="input-icon" />
+                        <select
+                          name="city"
+                          value={formData.city}
+                          onChange={handleChange}
+                          className={`form-input form-select ${errors.city ? 'is-invalid' : ''}`}
+                        >
+                          <option value="" disabled hidden>Select city</option>
+                          {availableCities.map(city => (
+                            <option key={city} value={city}>{city}</option>
+                          ))}
+                        </select>
+                      </div>
+                      {errors.city && <span className="error-text">{errors.city}</span>}
+                    </div>
+                  </div>
+                )}
+
+                {/* Custom City (Conditional based on city selection) */}
+                {formData.country && formData.country !== 'Other' && formData.city === 'Other' && (
+                  <div className="col-12 col-md-6">
+                    <div className="form-group">
+                      <label className="form-label">Enter City <span>*</span></label>
+                      <div className="input-container">
+                        <MapPin size={18} className="input-icon" />
+                        <input
+                          type="text"
+                          name="customCity"
+                          value={formData.customCity}
+                          onChange={handleChange}
+                          placeholder="Your City"
+                          className={`form-input ${errors.customCity ? 'is-invalid' : ''}`}
+                        />
+                      </div>
+                      {errors.customCity && <span className="error-text">{errors.customCity}</span>}
+                    </div>
+                  </div>
+                )}
 
                 {/* Phone Number */}
                 <div className="col-12">
@@ -286,6 +389,27 @@ export default function GlobalContactForm() {
                   </div>
                 </div>
 
+                {/* Custom Interest Input (Conditional) */}
+                <div className="col-12 col-md-6">
+                  {formData.interest === 'Other' && (
+                    <div className="form-group">
+                      <label className="form-label">Please Specify <span>*</span></label>
+                      <div className="input-container">
+                        <Briefcase size={18} className="input-icon" />
+                        <input
+                          type="text"
+                          name="customInterest"
+                          value={formData.customInterest}
+                          onChange={handleChange}
+                          placeholder="Type your area of interest..."
+                          className={`form-input ${errors.customInterest ? 'is-invalid' : ''}`}
+                        />
+                      </div>
+                      {errors.customInterest && <span className="error-text">{errors.customInterest}</span>}
+                    </div>
+                  )}
+                </div>
+
                 {/* How can we help? */}
                 <div className="col-12">
                   <div className="form-group">
@@ -297,7 +421,7 @@ export default function GlobalContactForm() {
                         value={formData.message}
                         onChange={handleChange}
                         placeholder="Tell us about your security needs..."
-                        rows={4}
+                        rows={3}
                         className={`form-input ${errors.message ? 'is-invalid' : ''}`}
                         style={{ resize: 'vertical' }}
                       />
@@ -308,12 +432,12 @@ export default function GlobalContactForm() {
               </div>
 
               {/* Submit Button */}
-              <div className="text-center mt-5">
+              <div className="text-center mt-3">
                 <button
                   type="submit"
                   disabled={isSubmitting}
                   className="btn-orange w-100 justify-content-center"
-                  style={{ padding: '16px', fontSize: '16px', textTransform: 'uppercase', letterSpacing: '0.5px' }}
+                  style={{ padding: '10px', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px' }}
                 >
                   {isSubmitting ? (
                     <>
@@ -321,13 +445,23 @@ export default function GlobalContactForm() {
                       Submitting...
                     </>
                   ) : (
-                    'Get Protected Now'
+                    'Enroll Now'
                   )}
                 </button>
               </div>
             </form>
           )}
         </div>
+  );
+
+  if (isEmbedded) {
+    return formContent;
+  }
+
+  return (
+    <section className="contact-section" id="contact" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <div className="container-xl">
+        {formContent}
       </div>
     </section>
   );

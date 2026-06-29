@@ -41,25 +41,7 @@ export default function HeroSection() {
         pointerEvents: 'none',
       }} />
 
-      {/* ── Vertical CAREER TRANSFORMATION tab ── */}
-      <div className="hero-vertical-tab" style={{
-        position: 'absolute',
-        right: 0,
-        top: '50%',
-        transform: 'translateY(-50%) rotate(180deg)',
-        background: 'var(--orange)',
-        writingMode: 'vertical-rl',
-        padding: '22px 9px',
-        fontSize: 10,
-        fontWeight: 800,
-        letterSpacing: '2.5px',
-        color: '#fff',
-        textTransform: 'uppercase',
-        zIndex: 20,
-        userSelect: 'none',
-      }}>
-        CAREER TRANSFORMATION
-      </div>
+
 
       {/* ── Content wrapper — full width, no maxWidth, matches SOC+DFIR ── */}
       <div style={{
@@ -99,9 +81,9 @@ export default function HeroSection() {
           </p>
 
           {/* Feature pills */}
-          <div className="hero-line" style={{ animationDelay: '700ms', display: 'flex', flexWrap: 'wrap', gap: '10px 24px', marginBottom: 32 }}>
+          <div className="hero-line feature-pills" style={{ animationDelay: '700ms', display: 'flex', gap: '20px', marginBottom: 32, width: '100%' }}>
             {features.map(({ Icon, label }) => (
-              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap' }}>
                 <div style={{
                   width: 30, height: 30,
                   background: 'rgba(255,102,0,0.15)',
@@ -152,29 +134,7 @@ export default function HeroSection() {
               EXPLORE COURSES <ArrowRight size={16} />
             </Link>
 
-            {/* Social proof */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div style={{ display: 'flex' }}>
-                {avatarInitials.map((av, i) => (
-                  <div key={i} style={{
-                    width: 34, height: 34,
-                    borderRadius: '50%',
-                    background: avatarColors[i],
-                    border: '2px solid #000',
-                    marginLeft: i > 0 ? -10 : 0,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 10, fontWeight: 800, color: '#fff',
-                    zIndex: 4 - i,
-                    position: 'relative',
-                  }}>
-                    {av}
-                  </div>
-                ))}
-              </div>
-              <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.65)', fontWeight: 500, lineHeight: 1.4, maxWidth: 180 }}>
-                20,000+ Professionals Transformed Globally
-              </span>
-            </div>
+
           </div>
         </div>
 
@@ -261,8 +221,9 @@ export default function HeroSection() {
             padding: 0 40px 40px 40px !important;
             margin-top: 0 !important;
           }
-          .hero-vertical-tab {
-            display: none;
+          .feature-pills {
+            flex-wrap: wrap !important;
+            gap: 12px 20px !important;
           }
         }
 
@@ -287,8 +248,12 @@ export default function HeroSection() {
           .hero-nowrap {
             white-space: normal !important;
           }
-          .hero-vertical-tab {
-            display: none;
+          .feature-pills {
+            flex-wrap: wrap !important;
+            gap: 10px 14px !important;
+          }
+          .feature-pills > div {
+            white-space: normal !important;
           }
         }
       `}</style>

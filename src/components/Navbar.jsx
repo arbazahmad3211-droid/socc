@@ -42,12 +42,18 @@ export default function Navbar() {
           {/* ── Desktop links ── */}
           <div className="d-none d-lg-flex align-items-center" style={{ gap: 2 }}>
 
+            {/* Home */}
+            <Link to="/" style={{ fontSize: 15, fontWeight: 500, color: 'rgba(255,255,255,0.8)', padding: '8px 12px', transition: 'color 0.2s', textDecoration: 'none' }}
+              onMouseEnter={e => e.currentTarget.style.color = '#fff'}
+              onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
+            >Home</Link>
+
             {/* Courses dropdown */}
             <div className="position-relative"
               onMouseEnter={() => setCoursesOpen(true)}
               onMouseLeave={() => setCoursesOpen(false)}
             >
-              <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.8)', fontSize: 16, fontWeight: 500, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 4, transition: 'color 0.2s' }}
+              <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.8)', fontSize: 15, fontWeight: 500, padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 4, transition: 'color 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.color = '#fff'}
                 onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
               >
@@ -70,11 +76,14 @@ export default function Navbar() {
             </div>
 
             {[
-              {label: 'Why GlobalSOC', path: '/why-globalsoc'},
-              {label: 'Success Stories', path: '/success-stories'},
-              {label: 'Resources', path: '/resources'}
+              { label: 'Career Pathways',  path: '/career-pathways' },
+              { label: 'Real SOC',         path: '/real-soc' },
+              { label: 'Mentors',          path: '/mentors' },
+              { label: 'Success Stories',  path: '/success-stories' },
+              { label: 'Resources',        path: '/resources' },
+              { label: 'About Us',         path: '/about' },
             ].map(item => (
-              <Link key={item.label} to={item.path} style={{ fontSize: 16, fontWeight: 500, color: 'rgba(255,255,255,0.8)', padding: '8px 14px', cursor: 'pointer', transition: 'color 0.2s' }}
+              <Link key={item.label} to={item.path} style={{ fontSize: 15, fontWeight: 500, color: 'rgba(255,255,255,0.8)', padding: '8px 12px', cursor: 'pointer', transition: 'color 0.2s', textDecoration: 'none' }}
                 onMouseEnter={e => e.currentTarget.style.color = '#fff'}
                 onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
               >{item.label}</Link>
@@ -118,11 +127,15 @@ export default function Navbar() {
                 </div>
               )}
               {[
-                {label: 'Why GlobalSOC', path: '/why-globalsoc'},
-                {label: 'Success Stories', path: '/success-stories'},
-                {label: 'Resources', path: '/resources'}
+                { label: 'Home',            path: '/' },
+                { label: 'Career Pathways', path: '/career-pathways' },
+                { label: 'Real SOC',        path: '/real-soc' },
+                { label: 'Mentors',         path: '/mentors' },
+                { label: 'Success Stories', path: '/success-stories' },
+                { label: 'Resources',       path: '/resources' },
+                { label: 'About Us',        path: '/about' },
               ].map(item => (
-                <Link key={item.label} to={item.path} style={{ display: 'block', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.8)', fontSize: 14, fontWeight: 500 }}
+                <Link key={item.label} to={item.path} style={{ display: 'block', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.8)', fontSize: 14, fontWeight: 500, textDecoration: 'none' }}
                   onMouseEnter={e => e.currentTarget.style.color = '#fff'}
                   onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
                 >{item.label}</Link>

@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
+import GlobalContactForm from '../components/GlobalContactForm';
 import {
   Eye, Search, Zap, Microscope, Monitor, Target, Settings2, Siren,
   Briefcase, Globe, Users, FlaskConical, Award, BookOpen,
   Shield, AlertTriangle, Activity, ArrowRight, ChevronRight,
   CheckCircle, XCircle, Home, ChevronRight as Breadcrumb, Lock, Calendar, Trophy,
+  ShieldBan, Fingerprint, LineChart
 } from 'lucide-react';
 
 function RevealSection({ children, delay = 0 }) {
@@ -26,10 +28,16 @@ function RevealSection({ children, delay = 0 }) {
 }
 
 const heroTags = [
-  { iconPath: '/assets/Images/detect-icon.png',      label: 'DETECT',      sub: 'Threats early and accurately' },
-  { iconPath: '/assets/Images/investigate-icon.png', label: 'INVESTIGATE', sub: 'Incidents with confidence' },
-  { iconPath: '/assets/Images/respond-icon.png',     label: 'RESPOND',     sub: 'Fast, effective and decisive' },
-  { iconPath: '/assets/Images/forensic-icon.png',    label: 'FORENSIC',    sub: 'Analyze evidence and uncover truth' },
+  { Icon: () => (
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 3L5 9v10c0 7.5 5.5 13.5 13 15.5C25.5 32.5 31 26.5 31 19V9L18 3z" stroke="var(--orange)" strokeWidth="1.8" strokeLinejoin="round" fill="rgba(255,102,0,0.08)"/>
+        <line x1="18" y1="13" x2="18" y2="21" stroke="var(--orange)" strokeWidth="2" strokeLinecap="round"/>
+        <circle cx="18" cy="25" r="1.3" fill="var(--orange)"/>
+      </svg>
+    ), label: 'DETECT', sub: 'Threats early and accurately', scale: 1.3 },
+  { iconPath: '/assets/Images/investigate-icon.png', label: 'INVESTIGATE', sub: 'Incidents with confidence', scale: 1.3 },
+  { iconPath: '/assets/Images/respond-icon.png',     label: 'RESPOND',     sub: 'Fast, effective and decisive', scale: 1.3 },
+  { iconPath: '/assets/Images/forensic-icon.png',    label: 'FORENSIC',    sub: 'Analyze evidence and uncover truth', scale: 1.3 },
 ];
 
 const experiences = [
@@ -98,11 +106,11 @@ const attackSourcesList = [
 ];
 
 const whatYouExperience = [
-  { iconPath: '/assets/Images/threat-monitoring-icon.png',      title:'Threat Monitoring',      desc:'Monitor real security events and alerts across networks, endpoints, cloud and applications.' },
-  { iconPath: '/assets/Images/incident-investigation-icon.png', title:'Incident Investigation', desc:'Investigate incidents from initial alert to root cause and timeline reconstruction.' },
-  { iconPath: '/assets/Images/digital-forensics-icon.png',      title:'Digital Forensics',      desc:'Analyze systems, evidence and attack artefacts using industry-grade forensics tools.' },
-  { iconPath: '/assets/Images/threat-hunting-icon.png',         title:'Threat Hunting',         desc:'Hunt for hidden threats and attacker behavior using MITRE ATT&CK frameworks.' },
-  { iconPath: '/assets/Images/security-operations-icon.png',    title:'Security Operations',    desc:'Understand how a real SOC operates, collaborates and responds to security incidents.' },
+  { Icon: LineChart,            title:'Threat Monitoring',      desc:'Monitor real security events and alerts across networks, endpoints, cloud and applications.' },
+  { Icon: Search,               title:'Incident Investigation', desc:'Investigate incidents from initial alert to root cause and timeline reconstruction.' },
+  { Icon: Fingerprint,          title:'Digital Forensics',      desc:'Analyze systems, evidence and attack artefacts using industry-grade forensics tools.' },
+  { Icon: Target,               title:'Threat Hunting',         desc:'Hunt for hidden threats and attacker behavior using MITRE ATT&CK frameworks.' },
+  { Icon: Users,                title:'Security Operations',    desc:'Understand how a real SOC operates, collaborates and responds to security incidents.' },
 ];
 
 export default function SOCDFIRPage() {
@@ -184,7 +192,9 @@ export default function SOCDFIRPage() {
               <span className="soc-hero-line" style={{ animationDelay: '380ms' }}>TRAIN INSIDE A <span style={{ color: 'var(--orange)' }}>LIVE SOC.</span></span>
             </h2>
             <h3 style={{ fontSize: 'clamp(14px, 1.6vw, 20px)', fontWeight: 700, color: '#fff', marginBottom: 16, lineHeight: 1.35 }}>
-              <span className="soc-hero-line" style={{ animationDelay: '460ms' }}>NOT A CLASSROOM. NOT A SIMULATION.</span>
+              <span className="soc-hero-line" style={{ animationDelay: '460ms' }}>
+                <span style={{ color: 'var(--orange)' }}>NOT</span> A CLASSROOM. <span style={{ color: 'var(--orange)' }}>NOT</span> A SIMULATION.
+              </span>
             </h3>
 
             {/* Divider */}
@@ -206,19 +216,20 @@ export default function SOCDFIRPage() {
                   borderRight: idx < heroTags.length - 1 ? '1px solid rgba(255,255,255,0.15)' : 'none',
                   paddingRight: idx < heroTags.length - 1 ? 16 : 0,
                 }}>
-                  {/* Icon & Heading in Same Row */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 6 }}>
-                    <div className="icon-wrap icon-sm" style={{ flexShrink: 0, width: 60, height: 60, background: 'transparent', border: 'none' }}>
-                      <img
-                        src={t.iconPath}
-                        alt={t.label}
-                        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                      />
+                  {/* Icon left, label+subtext right */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{ flexShrink: 0, width: 80, height: 80, background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      {t.Icon ? (
+                        <t.Icon size={66} strokeWidth={1.5} color="var(--orange)" />
+                      ) : (
+                        <img src={t.iconPath} alt={t.label} style={{ width: 74, height: 74, objectFit: 'contain' }} />
+                      )}
                     </div>
-                    <p style={{ fontSize: 12, fontWeight: 800, color: 'var(--orange)', letterSpacing: '0.8px', margin: 0, whiteSpace: 'nowrap' }}>{t.label}</p>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                      <p style={{ fontSize: 12, fontWeight: 800, color: 'var(--orange)', letterSpacing: '0.8px', margin: 0, whiteSpace: 'nowrap' }}>{t.label}</p>
+                      <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', lineHeight: 1.4, margin: 0 }}>{t.sub}</p>
+                    </div>
                   </div>
-                  {/* Subtext aligned under Heading */}
-                  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', lineHeight: 1.4, margin: 0, paddingLeft: 72 }}>{t.sub}</p>
                 </div>
               ))}
             </div>
@@ -234,23 +245,25 @@ export default function SOCDFIRPage() {
             {/* Blend edge with left dark column */}
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #000 0%, rgba(0,0,0,0.3) 15%, transparent 35%)' }} />
 
-            {/* BUILT ON INDUSTRY STANDARDS — bottom of right column */}
+             {/* BUILT ON INDUSTRY STANDARDS — bottom of right column */}
             <div className="soc-industry-panel" style={{
               position: 'absolute', bottom: 24, right: 0, zIndex: 3,
               background: 'rgba(0,0,0,0.72)', backdropFilter: 'blur(8px)',
-              border: '1px solid rgba(255,102,0,0.35)', borderRadius: '10px 0 0 10px', padding: '14px 18px',
+              border: '1px solid rgba(255,102,0,0.35)', borderRadius: '10px 0 0 10px',
+              padding: '14px 12px', maxWidth: '100%',
             }}>
               <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: '2px', color: 'var(--orange)', textTransform: 'uppercase', marginBottom: 10 }}>
                 BUILT ON INDUSTRY STANDARDS
               </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
+              <div className="soc-industry-row" style={{ display: 'flex', flexWrap: 'nowrap', gap: 5, overflowX: 'auto', msOverflowStyle: 'none', scrollbarWidth: 'none' }}>
                 {industries.map(ind => (
                   <div key={ind.sub} style={{
-                    padding: '6px 12px', background: 'rgba(255,255,255,0.07)',
+                    padding: '4px 8px', background: 'rgba(255,255,255,0.07)',
                     border: '1px solid rgba(255,255,255,0.12)', borderRadius: 5, textAlign: 'center',
+                    flex: '0 0 auto',
                   }}>
-                    <p style={{ fontSize: 11, fontWeight: 900, color: '#fff', marginBottom: 1 }}>{ind.label}</p>
-                    <p style={{ fontSize: 8, color: 'rgba(255,255,255,0.45)', letterSpacing: '0.5px', textTransform: 'uppercase' }}>{ind.sub}</p>
+                    <p style={{ fontSize: 10, fontWeight: 900, color: '#fff', marginBottom: 1, whiteSpace: 'nowrap' }}>{ind.label}</p>
+                    <p style={{ fontSize: 8, color: 'rgba(255,255,255,0.45)', letterSpacing: '0.5px', textTransform: 'uppercase', whiteSpace: 'nowrap', margin: 0 }}>{ind.sub}</p>
                   </div>
                 ))}
               </div>
@@ -260,13 +273,13 @@ export default function SOCDFIRPage() {
 
         {/* ── BENEFITS BAR ── */}
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', background: 'rgba(0,0,0,0.9)' }}>
-          <div className="soc-benefits-bar" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', padding: '0 40px' }}>
+          <div className="soc-benefits-bar" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', padding: '0 40px 0 90px' }}>
             {benefits.map((b, i) => (
               <div key={i} style={{
                 display: 'flex', alignItems: 'flex-start', gap: 12, padding: '20px 16px',
                 borderRight: i < benefits.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none',
               }}>
-                <div className="icon-wrap icon-sm" style={{ flexShrink: 0, width: 44, height: 44, background: 'transparent', border: 'none' }}>
+                <div style={{ flexShrink: 0, width: 72, height: 72, background: 'transparent' }}>
                   <img
                     src={b.iconPath}
                     alt={b.label}
@@ -336,7 +349,7 @@ export default function SOCDFIRPage() {
             {/* Header */}
             <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '10px 16px', display: 'flex', alignItems: 'center', gap: 8 }}>
               <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#ff4444' }} className="anim-pulse" />
-              <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', letterSpacing: '2px', fontFamily: 'monospace' }}>LIVE THREAT MAP</span>
+              <span style={{ fontSize: 10, color: '#ffffff', letterSpacing: '2px', fontFamily: 'monospace' }}>LIVE THREAT MAP</span>
               <span style={{ marginLeft: 'auto', fontSize: 9, color: 'rgba(255,255,255,0.2)', fontFamily: 'monospace' }}>GlobalSOC Operations Centre</span>
             </div>
 
@@ -354,7 +367,7 @@ export default function SOCDFIRPage() {
 
               {/* Active Incidents */}
               <div style={{ padding: '12px 14px' }}>
-                <p style={{ fontSize: 9, color: 'rgba(255,255,255,0.3)', letterSpacing: '1.5px', marginBottom: 8, fontFamily:'monospace' }}>ACTIVE INCIDENTS</p>
+                <p style={{ fontSize: 9, color: '#ffffff', letterSpacing: '1.5px', marginBottom: 8, fontFamily:'monospace' }}>ACTIVE INCIDENTS</p>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
@@ -382,26 +395,14 @@ export default function SOCDFIRPage() {
             {/* Threat Activity | Alert Breakdown | Top Attack Sources */}
             <div className="soc-threat-row" style={{ display:'grid', gridTemplateColumns:'1fr 0.75fr 1fr', borderBottom:'1px solid rgba(255,255,255,0.05)' }}>
               {/* Threat Activity */}
-              <div style={{ padding:'6px 10px', borderRight:'1px solid rgba(255,255,255,0.05)' }}>
-                <p style={{ fontSize:9,color:'rgba(255,255,255,0.25)',letterSpacing:'1.5px',marginBottom:4,fontFamily:'monospace' }}>THREAT ACTIVITY (24H)</p>
-                <svg width="100%" height="38" viewBox="0 0 200 55" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#2196f3" stopOpacity="0.35" />
-                      <stop offset="100%" stopColor="#2196f3" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <polygon points="0,50 20,44 35,28 50,33 65,13 80,23 95,18 110,33 125,8 140,22 155,16 170,28 185,20 200,26 200,55 0,55" fill="url(#tg)" />
-                  <polyline points="0,50 20,44 35,28 50,33 65,13 80,23 95,18 110,33 125,8 140,22 155,16 170,28 185,20 200,26" fill="none" stroke="#2196f3" strokeWidth="1.5" />
-                </svg>
-                <div style={{ display:'flex',justifyContent:'space-between',fontSize:7,color:'rgba(255,255,255,0.2)',marginTop:2,fontFamily:'monospace' }}>
-                  {['00:00','06:00','12:00','18:00','24:00'].map(t=><span key={t}>{t}</span>)}
-                </div>
+              <div style={{ padding:'6px 10px', borderRight:'1px solid rgba(255,255,255,0.05)', overflow:'hidden' }}>
+                <p style={{ fontSize:9, color:'#ffffff', letterSpacing:'1.5px', marginBottom:4, fontFamily:'monospace' }}>THREAT ACTIVITY (24H)</p>
+                <img src="/assets/Images/threat-activity-chart.png" alt="Threat Activity" style={{ width:'100%', height:'60px', objectFit:'fill', display:'block', borderRadius:3 }} />
               </div>
 
               {/* Alert Breakdown */}
               <div style={{ padding:'6px 10px', borderRight:'1px solid rgba(255,255,255,0.05)' }}>
-                <p style={{ fontSize:9,color:'rgba(255,255,255,0.25)',letterSpacing:'1.5px',marginBottom:4,fontFamily:'monospace' }}>ALERT BREAKDOWN</p>
+                <p style={{ fontSize:9,color:'#ffffff',letterSpacing:'1.5px',marginBottom:4,fontFamily:'monospace' }}>ALERT BREAKDOWN</p>
                 <div style={{ display:'flex',alignItems:'center',gap:8 }}>
                   <div style={{ width:52,height:52,borderRadius:'50%',background:'conic-gradient(#ff4444 0% 28%,#ff8800 28% 69%,#ffcc00 69% 90%,#4caf50 90% 100%)',flexShrink:0,position:'relative' }}>
                     <div style={{ position:'absolute',inset:8,borderRadius:'50%',background:'#0a0a14',display:'flex',alignItems:'center',justifyContent:'center' }}>
@@ -422,7 +423,7 @@ export default function SOCDFIRPage() {
 
               {/* Top Attack Sources */}
               <div ref={attackRef} style={{ padding:'6px 10px' }}>
-                <p style={{ fontSize:9,color:'rgba(255,255,255,0.25)',letterSpacing:'1.5px',marginBottom:4,fontFamily:'monospace' }}>TOP ATTACK SOURCES</p>
+                <p style={{ fontSize:9,color:'#ffffff',letterSpacing:'1.5px',marginBottom:4,fontFamily:'monospace' }}>TOP ATTACK SOURCES</p>
                 {attackSourcesList.map((s,i)=>(
                   <div key={i} style={{ marginBottom:3 }}>
                     <div style={{ display:'flex',justifyContent:'space-between',fontSize:8,color:'rgba(255,255,255,0.4)',marginBottom:2,fontFamily:'monospace' }}>
@@ -461,55 +462,46 @@ export default function SOCDFIRPage() {
               What You'll Experience
             </h2>
             {whatYouExperience.map((e,i)=>(
-              <div key={i} style={{ display:'flex',gap:10,marginBottom:11 }}>
-                {e.iconPath && (
-                  <div className="icon-wrap icon-sm" style={{ flexShrink:0, background:'transparent', border:'none' }}>
-                    <img src={e.iconPath} alt={e.title} style={{ width:'100%',height:'100%',objectFit:'contain' }} />
+              <div key={i} style={{ display:'flex',gap:16,marginBottom:18 }}>
+                {e.Icon && (
+                  <div style={{ 
+                    flexShrink:0, 
+                    width: 44, 
+                    height: 44, 
+                    borderRadius: '50%', 
+                    border: '1px solid rgba(255, 102, 0, 0.4)', 
+                    background: 'rgba(10, 15, 25, 0.8)', 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'center',
+                    boxShadow: '0 0 15px rgba(255, 102, 0, 0.05)'
+                  }}>
+                    {e.title === 'Threat Monitoring' ? (
+                      <div style={{ position: 'relative', width: 20, height: 20 }}>
+                        <Monitor size={20} color="#7ba4cc" strokeWidth={1.5} style={{ position: 'absolute', top: 0, left: 0 }} />
+                        <LineChart size={10} color="#7ba4cc" strokeWidth={2} style={{ position: 'absolute', top: 4, left: 5 }} />
+                      </div>
+                    ) : (
+                      <e.Icon size={20} color="#7ba4cc" strokeWidth={1.5} />
+                    )}
                   </div>
                 )}
-                <div>
+                <div style={{ paddingTop: 2 }}>
                   <p style={{ fontSize:15,fontWeight:700,color:'var(--orange)',marginBottom:4 }}>{e.title}</p>
-                  <p style={{ fontSize:13,color:'rgba(255,255,255,0.6)',lineHeight:1.6 }}>{e.desc}</p>
+                  <p style={{ fontSize:13,color:'rgba(255,255,255,0.6)',lineHeight:1.5 }}>{e.desc}</p>
                 </div>
               </div>
             ))}
-          </div>
-
-          {/* Lock icon — absolutely centered at 50%, same row as RECENT ALERT */}
-          <div className="soc-lock-icon" style={{
-            position: 'absolute',
-            bottom: 18,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            zIndex: 3,
-          }}>
-            <div style={{
-              width: 70, height: 70, borderRadius: '50%',
-              border: '2px solid rgba(255,102,0,0.5)',
-              background: 'rgba(255,102,0,0.08)',
-              boxShadow: '0 0 30px rgba(255,102,0,0.25), 0 0 60px rgba(255,102,0,0.1)',
-              display:'flex', alignItems:'center', justifyContent:'center',
-            }}>
-              <Lock size={28} style={{ color:'var(--orange)' }} strokeWidth={1.5} />
-            </div>
-          </div>
-        </div>
-
-        {/* Real Threats | Real Tools | Real Decisions */}
-        <div className="soc-real-cards-grid" style={{ display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:20,marginTop:14,paddingBottom:20 }}>
-          {[
-            { Icon:Shield,    title:'Real Threats.',   desc:'Work on live attacks happening now.' },
-            { Icon:Settings2, title:'Real Tools.',     desc:'Use industry-leading security platforms and technologies.' },
-            { Icon:Users,     title:'Real Decisions.', desc:'Make the same decisions SOC analysts make every day.' },
-          ].map(({Icon,title,desc})=>(
-            <div key={title} style={{ background:'rgba(255,102,0,0.06)',border:'1px solid rgba(255,102,0,0.15)',borderRadius:10,padding:'14px 18px',display:'flex',gap:12,alignItems:'flex-start' }}>
-              <div className="icon-wrap icon-sm" style={{ flexShrink:0 }}><Icon size={18} strokeWidth={1.8} /></div>
+            
+            {/* Real Decisions Card */}
+            <div style={{ marginTop: 24, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 10, padding: '16px 20px', display: 'flex', gap: 16, alignItems: 'center' }}>
+              <Users size={34} color="#ff6600" style={{ flexShrink: 0 }} strokeWidth={2.5} />
               <div>
-                <p style={{ fontSize:15,fontWeight:800,color:'#fff',marginBottom:4 }}>{title}</p>
-                <p style={{ fontSize:13,color:'rgba(255,255,255,0.55)',lineHeight:1.6 }}>{desc}</p>
+                <p style={{ fontSize: 15, fontWeight: 800, color: '#fff', marginBottom: 3 }}>Real Decisions.</p>
+                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', lineHeight: 1.4 }}>Make the same decisions<br />SOC analysts make every day.</p>
               </div>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
@@ -864,58 +856,46 @@ export default function SOCDFIRPage() {
                     </svg>
                   </div>
                 ) : mod.num === '06' ? (
-                  <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', overflow: 'hidden', background: 'rgba(2,8,22,0.72)' }}>
-                    {/* Subtle digital grid */}
-                    <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.12 }} viewBox="0 0 100 200" preserveAspectRatio="none">
-                      <line x1="20" y1="0" x2="20" y2="200" stroke="#4488ff" strokeWidth="0.8"/>
-                      <line x1="50" y1="0" x2="50" y2="200" stroke="#4488ff" strokeWidth="0.8"/>
-                      <line x1="80" y1="0" x2="80" y2="200" stroke="#4488ff" strokeWidth="0.8"/>
-                      <line x1="0" y1="50" x2="100" y2="50" stroke="#4488ff" strokeWidth="0.8"/>
-                      <line x1="0" y1="100" x2="100" y2="100" stroke="#4488ff" strokeWidth="0.8"/>
-                      <line x1="0" y1="150" x2="100" y2="150" stroke="#4488ff" strokeWidth="0.8"/>
-                    </svg>
-                    {/* Trophy with gold glow */}
-                    <div style={{ position: 'absolute', top: '12%', left: '50%', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <div style={{ width: 68, height: 68, borderRadius: '50%', background: 'rgba(255,185,0,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 28px rgba(255,185,0,0.45), 0 0 55px rgba(255,185,0,0.2), 0 0 90px rgba(255,185,0,0.08)' }}>
-                        <Trophy size={40} style={{ color: '#ffc200' }} strokeWidth={1.5} />
-                      </div>
-                    </div>
-                    {/* Hooded figure silhouette */}
-                    <div style={{ position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)' }}>
-                      <svg viewBox="0 0 80 130" width="70" height="115">
-                        <path d="M 8 52 Q 16 35 40 30 Q 64 35 72 52 L 76 128 Q 40 136 4 128 Z" fill="#0d1830"/>
-                        <ellipse cx="40" cy="24" rx="12" ry="15" fill="#142040"/>
-                        <path d="M 8 50 Q 22 20 40 15 Q 58 20 72 50 Q 58 25 40 27 Q 22 25 8 50 Z" fill="#09112a"/>
-                        <ellipse cx="40" cy="27" rx="8" ry="11" fill="#060d1e"/>
-                        <path d="M 8 52 Q 4 58 1 80 Q 8 76 15 70 L 20 56 Z" fill="#0d1830"/>
-                        <path d="M 72 52 Q 76 58 79 80 Q 72 76 65 70 L 60 56 Z" fill="#0d1830"/>
-                        <path d="M 20 120 Q 22 110 28 105 Q 34 100 40 100 Q 46 100 52 105 Q 58 110 60 120 Z" fill="#0a1428"/>
-                      </svg>
-                    </div>
-                    {/* Blue glow at bottom */}
-                    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 50, background: 'linear-gradient(to top, rgba(0,40,130,0.35), transparent)' }} />
-                  </div>
+                  <div style={{
+                    position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', overflow: 'hidden',
+                    backgroundImage: "url('/assets/extracted/SOC_DFIR/image3.png')",
+                    backgroundSize: '610% auto',
+                    backgroundPosition: '98.5% 69.5%',
+                    backgroundRepeat: 'no-repeat',
+                    filter: 'brightness(1.55) contrast(1.1) saturate(1.15)',
+                  }} />
                 ) : (
                   <>
                     <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '45%', background: accentGradients[i], opacity: 0.28 }} />
                   </>
                 )}
                 {/* Fade from card background into the right visual */}
-                <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '52%', background: 'linear-gradient(to right, #0b0f1a 12%, rgba(11,15,26,0.0) 100%)' }} />
+                <div style={{
+                  position: 'absolute', right: 0, top: 0, bottom: 0, width: '52%',
+                  background: `linear-gradient(to right, ${hoveredCard === i ? '#0e1422' : '#0b0f1a'} 12%, rgba(11,15,26,0.0) 100%)`
+                }} />
                 {/* Content */}
                 <div style={{ position: 'relative', zIndex: 2, padding: '18px 18px 0' }}>
                   <span style={{ fontSize: 9, fontWeight: 800, color: 'var(--orange)', letterSpacing: '2.5px', textTransform: 'uppercase' }}>MODULE {mod.num}</span>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginTop: 8, marginBottom: 9 }}>
                     <div style={{
-                      width: 36, height: 36, borderRadius: 8,
+                      width: 52, height: 52, borderRadius: 8,
                       background: 'transparent',
                       display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                     }}>
-                      <img src={mod.iconPath} alt={mod.title} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                        <img src={mod.iconPath} alt={mod.title} style={{ width: 52, height: 52, objectFit: 'contain' }} />
                     </div>
-                    <h3 style={{ fontSize: 'clamp(14px, 1.4vw, 17px)', fontWeight: 800, color: '#fff', lineHeight: 1.3, margin: 0 }}>{mod.title}</h3>
+                    <h3 style={{ fontSize: 'clamp(14px, 1.4vw, 17px)', fontWeight: 800, color: '#fff', lineHeight: 1.3, margin: 0 }}>
+                      {mod.num === '06' ? (
+                        <>Capstone, Case Studies &<br />Certification Preparation</>
+                      ) : mod.title}
+                    </h3>
                   </div>
-                  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', lineHeight: 1.55, marginBottom: 10 }}>{mod.desc}</p>
+                  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', lineHeight: 1.55, marginBottom: 10 }}>
+                    {mod.num === '06' ? (
+                      <>Apply your skills in real-world scenarios<br />and prepare for leading certifications.</>
+                    ) : mod.desc}
+                  </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 0 }}>
                     {mod.bullets.map(b => (
                       <div key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
@@ -1007,38 +987,7 @@ export default function SOCDFIRPage() {
               </div>
               <div className="col-12 col-lg-6">
                 <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '36px 32px' }}>
-                  <form onSubmit={e => { e.preventDefault(); window.open('https://wa.me/14049899733', '_blank'); }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-                        <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>First Name</label>
-                          <input type="text" placeholder="John" required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none' }} />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Last Name</label>
-                          <input type="text" placeholder="Smith" required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none' }} />
-                        </div>
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Email Address</label>
-                        <input type="email" placeholder="john@example.com" required style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none' }} />
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Phone Number</label>
-                        <input type="tel" placeholder="+61 4XX XXX XXX" style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none' }} />
-                      </div>
-                      <div>
-                        <label style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '1px', textTransform: 'uppercase', display: 'block', marginBottom: 6 }}>Message (Optional)</label>
-                        <textarea placeholder="Tell us about your background or any questions..." rows={3} style={{ width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '12px 14px', color: '#fff', fontSize: 14, outline: 'none', resize: 'none' }} />
-                      </div>
-                      <button type="submit" className="btn-orange" style={{ width: '100%', justifyContent: 'center', fontSize: 15, padding: '14px 24px', border: 'none', cursor: 'pointer' }}>
-                        Submit Interest <ArrowRight size={16} />
-                      </button>
-                      <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', textAlign: 'center', lineHeight: 1.5 }}>
-                        Or chat directly on <a href="https://wa.me/14049899733" target="_blank" rel="noreferrer" style={{ color: 'var(--orange)' }}>WhatsApp</a>
-                      </p>
-                    </div>
-                  </form>
+                  <GlobalContactForm isEmbedded={true} />
                 </div>
               </div>
             </div>

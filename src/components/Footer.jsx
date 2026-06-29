@@ -1,24 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Shield, Lock, Scale, FlaskConical, ShieldCheck, ArrowRight, Globe } from 'lucide-react';
-
-/* Inline SVG brand icons – lucide-react no longer ships brand logos */
-const LinkedinIcon = ({ size = 24, strokeWidth, ...props }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth || 2} strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
-  </svg>
-);
-
-const TwitterIcon = ({ size = 24, strokeWidth, ...props }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth || 2} strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
-  </svg>
-);
-
-const YoutubeIcon = ({ size = 24, strokeWidth, ...props }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth || 2} strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>
-  </svg>
-);
+import { Shield, Lock, Scale, FlaskConical, ShieldCheck, Globe, GraduationCap, Star, FileText } from 'lucide-react';
 
 const courses = [
   { label: 'SOC + DFIR Specialist',               path: '/soc-dfir',   Icon: Shield },
@@ -28,22 +9,25 @@ const courses = [
   { label: 'AI Security Specialist',              path: '/ai-security', Icon: ShieldCheck },
 ];
 
-const socials = [
-  { Icon: LinkedinIcon, label: 'LinkedIn' },
-  { Icon: TwitterIcon,  label: 'Twitter' },
-  { Icon: YoutubeIcon,  label: 'YouTube' },
-  { Icon: Globe,        label: 'Website' },
+const complianceBadges = [
+  { label: 'ISO 27001 Aligned',  Icon: Lock },
+  { label: 'NIST AI RMF',        Icon: FileText },
+  { label: 'EU AI Act Ready',    Icon: ShieldCheck },
+  { label: 'Global Recognition', Icon: Globe },
+  { label: '4.9/5 Rating',       Icon: Star },
 ];
 
 export default function Footer() {
   return (
-    <footer className="gs-footer">
-      <div className="container-xl" style={{ paddingTop: 64, paddingBottom: 40 }}>
-        <div className="row g-5 mb-5">
-
-          {/* Brand */}
-          <div className="col-12 col-md-4">
-            <Link to="/" style={{ textDecoration: 'none', lineHeight: 1, display: 'inline-block', marginBottom: 20 }}>
+    <footer className="gs-footer" style={{ background: '#050a14', borderTop: '1px solid var(--border-card)' }}>
+      <div className="gs-footer-wrap">
+        
+        {/* ─── Footer Top (Columns) ─── */}
+        <div className="gs-footer-grid">
+          
+          {/* Column 1: Academy Brand */}
+          <div className="gs-footer-col gs-footer-col-brand">
+            <Link to="/" style={{ textDecoration: 'none', lineHeight: 1, display: 'inline-block' }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
                 <img src="/assets/Images/gs4.png" alt="GlobalSOC Academy" style={{ height: 28, width: 'auto', display: 'block' }} />
                 <span style={{ fontSize: 9, fontWeight: 800, color: 'var(--orange)', letterSpacing: '5px', textTransform: 'uppercase', marginTop: 4, paddingLeft: 2 }}>
@@ -51,40 +35,23 @@ export default function Footer() {
                 </span>
               </div>
             </Link>
-            <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 20 }}>
+            <p className="gs-footer-desc">
               Master in-demand AI & Cybersecurity skills through expert-led, hands-on training inside a real Security Operations Centre.
             </p>
-            <div className="d-flex gap-2 flex-wrap mb-4">
-              <span className="badge-pill" style={{ fontSize: 11 }}>
-                <Shield size={11} /> Enterprise Training
-              </span>
-              <span className="badge-pill" style={{ fontSize: 11 }}>
-                <ShieldCheck size={11} /> Real SOC
-              </span>
-            </div>
-            {/* Socials */}
-            <div className="d-flex gap-2">
-              {socials.map(s => (
-                <div key={s.label} className="icon-wrap icon-sm hover-float" style={{ cursor: 'pointer' }} title={s.label}>
-                  <s.Icon size={15} strokeWidth={1.8} />
-                </div>
-              ))}
-            </div>
+            <Link to="/" className="footer-pill-btn">
+              <GraduationCap size={14} className="icon-orange" />
+              <span>academy.globalsoc.ai</span>
+            </Link>
           </div>
 
-          {/* Courses */}
-          <div className="col-6 col-md-2">
-            <h6 style={{ fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 20 }}>
-              Courses
-            </h6>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {/* Column 2: Program */}
+          <div className="gs-footer-col">
+            <h6 className="gs-footer-title">Program</h6>
+            <ul className="gs-footer-links">
               {courses.map(c => (
                 <li key={c.path}>
-                  <Link to={c.path} style={{ fontSize: 13, color: 'var(--text-secondary)', transition: 'color 0.2s', display: 'flex', alignItems: 'center', gap: 6 }}
-                    onMouseEnter={e => e.currentTarget.style.color = 'var(--orange)'}
-                    onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
-                  >
-                    <c.Icon size={12} strokeWidth={1.8} style={{ flexShrink: 0, color: 'var(--orange)' }} />
+                  <Link to={c.path} className="gs-footer-link">
+                    <c.Icon size={12} strokeWidth={1.8} className="icon-orange-subtle" />
                     {c.label}
                   </Link>
                 </li>
@@ -92,56 +59,252 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Company */}
-          <div className="col-6 col-md-2">
-            <h6 style={{ fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 20 }}>
-              Company
-            </h6>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {['About Us', 'Why GlobalSOC', 'Success Stories', 'Career Paths', 'Resources'].map(item => (
-                <li key={item}>
-                  <span style={{ fontSize: 13, color: 'var(--text-secondary)', cursor: 'pointer', transition: 'color 0.2s', display: 'block' }}
-                    onMouseEnter={e => e.currentTarget.style.color = 'var(--orange)'}
-                    onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
-                  >{item}</span>
+          {/* Column 3: Quick Links */}
+          <div className="gs-footer-col">
+            <h6 className="gs-footer-title">Quick Links</h6>
+            <ul className="gs-footer-links">
+              {[
+                { label: 'Career Pathways',  path: '/career-pathways' },
+                { label: 'Real SOC',         path: '/real-soc' },
+                { label: 'Mentors',          path: '/mentors' },
+                { label: 'Success Stories',  path: '/success-stories' },
+                { label: 'Resources',        path: '/resources' },
+                { label: 'About Us',         path: '/about' },
+                { label: 'Privacy Policy',   path: '/privacy-policy' },
+                { label: 'Terms of Service', path: '/terms-of-service' },
+                { label: 'Contact Support',  path: '#register' },
+              ].map(link => (
+                <li key={link.label}>
+                  {link.path.startsWith('#') ? (
+                    <a href={link.path} className="gs-footer-link">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.path} className="gs-footer-link">
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* CTA box */}
-          <div className="col-12 col-md-4">
-            <div className="highlight-box">
-              <div className="section-label mb-3">Start Your Journey</div>
-              <h5 style={{ fontSize: 17, fontWeight: 800, marginBottom: 10, color: '#fff' }}>
-                Land in Your High-Paying AI & Cybersecurity Job
-              </h5>
-              <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20, lineHeight: 1.6 }}>
-                Enterprise-focused training. Real-world skills. Industry exposure.
-              </p>
-              <a href="#register" className="btn-orange" style={{ width: '100%', justifyContent: 'center' }}>
-                Register Interest <ArrowRight size={15} />
-              </a>
+          {/* Column 4: GlobalSOC Main Site */}
+          <div className="gs-footer-col gs-footer-col-brand">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, fontWeight: 800, color: '#fff', letterSpacing: '1px', textTransform: 'uppercase', height: 28 }}>
+              <span className="icon-orange" style={{ fontSize: 14 }}>❖</span>
+              <span>GLOBAL<span style={{ color: 'var(--orange)' }}>SOC</span></span>
             </div>
+            <p className="gs-footer-desc">
+              Enterprise-grade AI security, managed Security Operations Center (SOC) services, and comprehensive cyber threat intelligence solutions.
+            </p>
+            <a href="https://globalsoc.ai" target="_blank" rel="noopener noreferrer" className="footer-pill-btn">
+              <Globe size={14} className="icon-orange" />
+              <span>globalsoc.ai</span>
+            </a>
           </div>
+
         </div>
 
-        <div className="glow-line mb-4" />
+        {/* ─── Glow Line Separator ─── */}
+        <div className="glow-line" style={{ margin: '40px 0 24px 0', height: '1px', background: 'linear-gradient(90deg, rgba(255,102,0,0) 0%, rgba(255,102,0,0.15) 50%, rgba(255,102,0,0) 100%)' }} />
 
-        <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
-          <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-            © {new Date().getFullYear()} GlobalSOC Academy. All rights reserved.
-          </p>
-          <div className="d-flex gap-4">
-            {['Privacy Policy', 'Terms of Service', 'Contact Us'].map(item => (
-              <span key={item} style={{ fontSize: 13, color: 'var(--text-muted)', cursor: 'pointer', transition: 'color 0.2s' }}
-                onMouseEnter={e => e.currentTarget.style.color = 'var(--orange)'}
-                onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
-              >{item}</span>
+        {/* ─── Footer Bottom (Copyright & Badges) ─── */}
+        <div className="gs-footer-bottom">
+          <div className="gs-footer-copyright">
+            © {new Date().getFullYear()} GlobalSOC. All rights reserved. • Cohort 1 Start: June 27, 2026
+          </div>
+          <div className="gs-footer-badges">
+            {complianceBadges.map(badge => (
+              <div key={badge.label} className="gs-footer-badge">
+                <badge.Icon size={12} strokeWidth={1.8} className="icon-orange-badge" />
+                <span>{badge.label}</span>
+              </div>
             ))}
           </div>
         </div>
+
       </div>
+
+      <style>{`
+        .gs-footer-wrap {
+          padding: 64px 40px 40px 90px;
+          width: 100%;
+        }
+        
+        .gs-footer-grid {
+          display: grid;
+          grid-template-columns: 2.2fr 1.2fr 1.2fr 2.2fr;
+          gap: 48px;
+        }
+
+        .gs-footer-col {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .gs-footer-col-brand {
+          gap: 20px;
+        }
+
+        .gs-footer-title {
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          color: rgba(255,255,255,0.35);
+          margin-bottom: 4px;
+        }
+
+        .gs-footer-desc {
+          font-size: 13.5px;
+          color: var(--text-secondary);
+          line-height: 1.65;
+          margin: 0;
+        }
+
+        .gs-footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          padding: 0;
+          margin: 0;
+          list-style: none;
+        }
+
+        .gs-footer-link {
+          font-size: 13px;
+          color: var(--text-secondary);
+          text-decoration: none;
+          transition: color 0.2s ease;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .gs-footer-link:hover {
+          color: var(--orange);
+        }
+
+        .footer-pill-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 16px;
+          background: rgba(255, 102, 0, 0.04);
+          border: 1px solid rgba(255, 102, 0, 0.2);
+          border-radius: 8px;
+          color: rgba(255,255,255,0.9);
+          font-size: 13px;
+          font-weight: 600;
+          text-decoration: none;
+          transition: all 0.3s ease;
+          width: fit-content;
+        }
+
+        .footer-pill-btn:hover {
+          background: rgba(255, 102, 0, 0.1);
+          border-color: var(--orange);
+          color: #fff;
+          box-shadow: 0 0 15px rgba(255, 102, 0, 0.25);
+          transform: translateY(-1px);
+        }
+
+        .icon-orange {
+          color: var(--orange);
+        }
+
+        .icon-orange-subtle {
+          color: rgba(255, 102, 0, 0.7);
+          flex-shrink: 0;
+        }
+
+        .icon-orange-badge {
+          color: rgba(255, 255, 255, 0.5);
+          flex-shrink: 0;
+          transition: color 0.2s ease;
+        }
+
+        .gs-footer-badge:hover .icon-orange-badge {
+          color: var(--orange);
+        }
+
+        .gs-footer-bottom {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+
+        .gs-footer-copyright {
+          font-size: 13px;
+          color: var(--text-muted);
+        }
+
+        .gs-footer-badges {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
+        .gs-footer-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 14px;
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(255, 255, 255, 0.06);
+          border-radius: 30px;
+          font-size: 11.5px;
+          color: rgba(255, 255, 255, 0.6);
+          white-space: nowrap;
+          transition: all 0.2s ease;
+        }
+
+        .gs-footer-badge:hover {
+          border-color: rgba(255, 102, 0, 0.35);
+          background: rgba(255, 102, 0, 0.05);
+          color: #fff;
+        }
+
+        /* ─── Media Queries for Padding & Grid ─── */
+        @media (max-width: 1023px) {
+          .gs-footer-wrap {
+            padding-left: 40px !important;
+            padding-right: 24px !important;
+          }
+          .gs-footer-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+          }
+        }
+
+        @media (max-width: 767px) {
+          .gs-footer-wrap {
+            padding-left: 20px !important;
+            padding-right: 16px !important;
+          }
+          .gs-footer-grid {
+            grid-template-columns: 1fr;
+            gap: 32px;
+          }
+          .gs-footer-bottom {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+          }
+          .gs-footer-badges {
+            gap: 8px;
+          }
+          .gs-footer-badge {
+            padding: 5px 10px;
+            font-size: 11px;
+          }
+        }
+      `}</style>
     </footer>
   );
 }

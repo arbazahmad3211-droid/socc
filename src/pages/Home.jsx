@@ -1,6 +1,6 @@
 import HeroSection from '../components/HeroSection';
 import TrainingPrograms from '../components/TrainingPrograms';
-import GlobalContactForm from '../components/GlobalContactForm';
+
 
 export default function Home() {
   return (
@@ -9,7 +9,6 @@ export default function Home() {
 
       <TrainingPrograms />
 
-      <GlobalContactForm />
 
       <style>{`
         @media (max-width: 767px) {

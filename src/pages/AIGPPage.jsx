@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, CheckCircle, Flag, FileText, Globe, ShieldAlert, Target, Shield, AlertTriangle, Users, Clock, ShieldCheck, Settings2, Lock } from 'lucide-react';
+import GlobalContactForm from '../components/GlobalContactForm';
+import { ArrowRight, BookOpen, CheckCircle, Flag, FileText, Globe, ShieldAlert, Target, Shield, AlertTriangle, Users, Clock, ShieldCheck, Settings2, Lock, Briefcase, Award } from 'lucide-react';
 
 function RevealSection({ children, delay = 0 }) {
   const ref = useRef(null);
@@ -1695,6 +1696,42 @@ export default function AIGPPage() {
           .aigp-audience-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
+      {/* ── CONTACT FORM ── */}
+      <section className="aigp-section-pad" style={{ background: 'var(--bg-card)', padding: '88px 0' }} id="register">
+        <div className="container-xl">
+          <RevealSection>
+            <div className="row g-5 align-items-center justify-content-center">
+              <div className="col-12 col-lg-5">
+                <div className="section-label mb-3">Register Your Interest</div>
+                <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 46px)', fontWeight: 900, marginBottom: 16, color: '#fff' }}>
+                  Start Your AIGP <span style={{ color: 'var(--orange)' }}>Career Today.</span>
+                </h2>
+                <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: 28 }}>
+                  Seats are limited. Submit your interest and our team will reach out with cohort dates and full program details.
+                </p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {[
+                    { Icon: Shield,    text: 'Hands-On AI Governance Training' },
+                    { Icon: Target,    text: 'Real-World Scenarios' },
+                    { Icon: Award,     text: 'Industry Recognised Certifications' },
+                    { Icon: Briefcase, text: 'Job-Ready Skills & Career Support' },
+                  ].map(({ Icon, text }) => (
+                    <div key={text} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <div className="icon-wrap icon-sm" style={{ flexShrink: 0 }}><Icon size={15} strokeWidth={1.8} /></div>
+                      <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.7)' }}>{text}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="col-12 col-lg-6">
+                <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '36px 32px' }}>
+                  <GlobalContactForm isEmbedded={true} />
+                </div>
+              </div>
+            </div>
+          </RevealSection>
+        </div>
+      </section>
     </div>
   );
 }
