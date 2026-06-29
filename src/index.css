@@ -7,15 +7,15 @@
   --orange: #ff6600;
   --orange-light: #ff8c00;
   --orange-dark: #cc5200;
-  --bg-primary: #0a0a0f;
-  --bg-card: #0f0f1a;
-  --bg-surface: #111128;
-  --bg-border: #1a1a2e;
+  --bg-primary: #0d1526;
+  --bg-card: #111d35;
+  --bg-surface: #152240;
+  --bg-border: #1e2f50;
   --text-primary: #ffffff;
   --text-secondary: #a0a0b8;
   --text-muted: #6a6a80;
   --gradient-orange: linear-gradient(135deg, #ff6600 0%, #ff8c00 100%);
-  --gradient-dark: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 100%);
+  --gradient-dark: linear-gradient(135deg, #0d1526 0%, #111d35 100%);
   --shadow-orange: 0 0 30px rgba(255, 102, 0, 0.25);
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
   --border-subtle: rgba(255, 102, 0, 0.15);
@@ -81,11 +81,14 @@ p { color: inherit; }
 
 /* ─── Container ─── */
 .container-xl {
-  max-width: 1280px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 5%;
+  padding: 0 90px;
 }
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
+  .container-xl { padding: 0 48px; }
+}
+@media (max-width: 767px) {
   .container-xl { padding: 0 20px; }
 }
 
@@ -565,7 +568,7 @@ p { color: inherit; }
 
 /* ─── Footer ─── */
 .gs-footer {
-  background: #07070d;
+  background: #0a1220;
   border-top: 1px solid var(--border-card);
 }
 

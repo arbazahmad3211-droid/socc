@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SuccessStoriesPage from './pages/SuccessStoriesPage';
-import ContactForm from './components/ContactForm';
+
 import PlaceholderPage from './pages/PlaceholderPage';
 
 import Home from './pages/Home';
@@ -56,7 +56,7 @@ function AppContent() {
           <Route path="/about" element={<PlaceholderPage title="About Us" />} />
           <Route path="*" element={<PlaceholderPage title="Page Not Found" />} />
         </Routes>
-        <ContactForm />
+
       </main>
       <Footer />
     </>

@@ -26,7 +26,7 @@ export default function Navbar() {
 
   return (
     <nav className="gs-navbar" style={{ boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,0.5)' : 'none' }}>
-      <div className="container-xl">
+      <div className="gs-navbar-wrap" style={{ padding: '0 40px 0 90px', width: '100%' }}>
         <div className="d-flex align-items-center justify-content-between" style={{ height: 70 }}>
 
           {/* ── Logo ── */}
@@ -47,7 +47,7 @@ export default function Navbar() {
               onMouseEnter={() => setCoursesOpen(true)}
               onMouseLeave={() => setCoursesOpen(false)}
             >
-              <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.8)', fontSize: 14, fontWeight: 500, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 4, transition: 'color 0.2s' }}
+              <button style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.8)', fontSize: 16, fontWeight: 500, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 4, transition: 'color 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.color = '#fff'}
                 onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
               >
@@ -74,7 +74,7 @@ export default function Navbar() {
               {label: 'Success Stories', path: '/success-stories'},
               {label: 'Resources', path: '/resources'}
             ].map(item => (
-              <Link key={item.label} to={item.path} style={{ fontSize: 14, fontWeight: 500, color: 'rgba(255,255,255,0.8)', padding: '8px 14px', cursor: 'pointer', transition: 'color 0.2s' }}
+              <Link key={item.label} to={item.path} style={{ fontSize: 16, fontWeight: 500, color: 'rgba(255,255,255,0.8)', padding: '8px 14px', cursor: 'pointer', transition: 'color 0.2s' }}
                 onMouseEnter={e => e.currentTarget.style.color = '#fff'}
                 onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.8)'}
               >{item.label}</Link>
@@ -82,9 +82,9 @@ export default function Navbar() {
           </div>
 
           {/* ── CTA ── */}
-          <div className="d-none d-lg-block">
+          <div className="gs-navbar-cta d-none d-lg-block" style={{ marginRight: 50 }}>
             <a href="#register" className="btn-orange" style={{ padding: '10px 20px', fontSize: 13 }}>
-              Register Interest <ArrowRight size={14} />
+              Enroll Now <ArrowRight size={14} />
             </a>
           </div>
 
@@ -136,6 +136,17 @@ export default function Navbar() {
           </div>
         )}
       </div>
+
+      <style>{`
+        @media (max-width: 1023px) {
+          .gs-navbar-wrap { padding-left: 40px !important; padding-right: 24px !important; }
+          .gs-navbar-cta { margin-right: 16px !important; }
+        }
+        @media (max-width: 767px) {
+          .gs-navbar-wrap { padding-left: 20px !important; padding-right: 16px !important; }
+          .gs-navbar-cta { margin-right: 8px !important; }
+        }
+      `}</style>
     </nav>
   );
 }
