@@ -68,8 +68,7 @@ export default function HeroSection() {
             <span className="hero-line" style={{ animationDelay: '0ms' }}>LAND IN YOUR</span><br />
             <span className="hero-line hero-line-orange" style={{ animationDelay: '130ms' }}>HIGH PAYING</span><br />
             <span className="hero-line hero-nowrap" style={{ animationDelay: '260ms' }}>AI &amp; CYBERSECURITY</span><br />
-            <span className="hero-line" style={{ animationDelay: '390ms' }}>JOB</span><br />
-            <span className="hero-line" style={{ animationDelay: '520ms' }}>IN NEXT <span style={{ color: 'var(--orange)' }}>6 MONTHS</span></span>
+            <span className="hero-line" style={{ animationDelay: '390ms' }}>IN NEXT <span style={{ color: 'var(--orange)' }}>6 MONTHS</span></span>
           </h1>
 
           <p className="hero-line" style={{ animationDelay: '590ms', fontSize: 15, color: 'rgba(255,255,255,0.6)', lineHeight: 1.65, marginBottom: 4 }}>

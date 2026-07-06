@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle, ArrowRight } from 'lucide-react';
-import CyberSecurityIllustration from './CyberSecurityIllustration';
 
 const courses = [
   {
@@ -63,11 +62,11 @@ const courses = [
 
 
 const stats = [
-  { iconPath: '/assets/Images/expert-instructors-icon.png',  label: 'Expert Instructors',  desc: 'Learn from industry practitioners and cybersecurity experts.' },
+  { iconPath: '/assets/Images/expert-instructors-icon.png', label: 'Expert Instructors', desc: 'Learn from industry practitioners and cybersecurity experts.' },
   { iconPath: '/assets/Images/industry-recognized-icon.png', label: 'Industry Recognized', desc: 'Gain skills that employers value and trust.' },
-  { iconPath: '/assets/Images/job-ready-skills-icon.png',    label: 'Job-Ready Skills',    desc: 'Practical training aligned with real-world job requirements.' },
-  { iconPath: '/assets/Images/career-support-icon.png',      label: 'Career Support',      desc: 'Get guidance for resumes, interviews and career growth.' },
-  { iconPath: '/assets/Images/flexible-learning-icon.png',   label: 'Flexible Learning',   desc: 'Weekend classes and online learning options.' },
+  { iconPath: '/assets/Images/job-ready-skills-icon.png', label: 'Job-Ready Skills', desc: 'Practical training aligned with real-world job requirements.' },
+  { iconPath: '/assets/Images/career-support-icon.png', label: 'Career Support', desc: 'Get guidance for resumes, interviews and career growth.' },
+  { iconPath: '/assets/Images/flexible-learning-icon.png', label: 'Flexible Learning', desc: 'Weekend classes and online learning options.' },
 ];
 
 export default function TrainingPrograms() {
@@ -127,15 +126,10 @@ export default function TrainingPrograms() {
 
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16, textAlign: 'left', maxWidth: 680, margin: '0 auto' }}>
             <div style={{
-              width: 52, height: 52, flexShrink: 0,
+              width: 72, height: 72, flexShrink: 0,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              borderRadius: '50%',
-              border: '2px solid #FF6600',
-              background: 'rgba(255, 102, 0, 0.03)',
             }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#FF6600" stroke="#FF6600" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" style={{ marginLeft: '-2px', marginTop: '2px' }}>
-                <path d="M 3 12 L 21 3 L 12 21 L 10 14 Z" />
-              </svg>
+              <img src="/assets/Images/right-path-icon.png" alt="Your Future. Our Expertise. The Right Path." style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
             <div>
               <p style={{ fontSize: 22, fontWeight: 800, color: 'var(--orange)', marginBottom: 6, lineHeight: 1.3 }}>
@@ -148,9 +142,19 @@ export default function TrainingPrograms() {
           </div>
         </div>
 
-        {/* RIGHT: SVG Illustration (Absolutely Positioned) */}
+        {/* RIGHT: Illustration */}
         <div className="tp-header-right-abs">
-          <CyberSecurityIllustration />
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+            <img
+              src="/assets/Images/training-hero-illustration.png"
+              alt="Cybersecurity Illustration"
+              style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+            />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #0d1526 0%, rgba(13,21,38,0.85) 20%, transparent 50%)', pointerEvents: 'none' }} />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to left,  #0d1526 0%, rgba(13,21,38,0.85) 20%, transparent 50%)', pointerEvents: 'none' }} />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, #0d1526 0%, rgba(13,21,38,0.7) 15%, transparent 40%)', pointerEvents: 'none' }} />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top,    #0d1526 0%, rgba(13,21,38,0.7) 15%, transparent 40%)', pointerEvents: 'none' }} />
+          </div>
         </div>
       </div>
 
@@ -285,15 +289,16 @@ export default function TrainingPrograms() {
         background: 'rgba(13,21,38,0.6)',
       }}>
         {stats.map(({ iconPath, label, desc }, i) => (
-          <div key={i} style={{
+          <div key={i} className="tp-stat-item" style={{
             display: 'flex', flexDirection: 'row', alignItems: 'center',
             gap: 14,
             padding: '28px 20px',
+            minWidth: 0,
             borderRight: i < stats.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none',
           }}>
             {/* Custom Image Icon */}
-            <div style={{
-              width: 120, height: 120, flexShrink: 0,
+            <div className="tp-stat-icon" style={{
+              width: i === 0 ? 64 : 120, height: i === 0 ? 64 : 120, flexShrink: 0,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               <img
@@ -303,7 +308,7 @@ export default function TrainingPrograms() {
               />
             </div>
             {/* Text */}
-            <div>
+            <div style={{ minWidth: 0 }}>
               <p style={{ fontSize: 14, fontWeight: 800, color: '#fff', marginBottom: 5, lineHeight: 1.3 }}>{label}</p>
               <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', lineHeight: 1.6 }}>{desc}</p>
             </div>
@@ -315,16 +320,17 @@ export default function TrainingPrograms() {
       <style>{`
         .tp-header-right-abs {
           position: absolute;
-          right: 5%;
-          top: 50%;
-          transform: translateY(-50%);
-          width: 30%;
-          max-width: 420px;
-          min-width: 280px;
+          right: 0;
+          top: 0;
+          bottom: 0;
+          width: 40%;
+          max-width: 520px;
+          min-width: 300px;
           z-index: 1;
           display: flex;
-          justifyContent: center;
-          alignItems: center;
+          justify-content: center;
+          align-items: center;
+          overflow: hidden;
         }
 
         @media (max-width: 1023px) {
@@ -354,11 +360,17 @@ export default function TrainingPrograms() {
           .tp-cards-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .tp-stats-bar  { grid-template-columns: repeat(2, 1fr) !important; }
           .tp-section-pad { padding: 60px 0 !important; }
+          .tp-stat-icon  { width: 80px !important; height: 80px !important; }
         }
         @media (max-width: 767px) {
           .tp-cards-grid { grid-template-columns: 1fr !important; }
           .tp-stats-bar  { grid-template-columns: repeat(2, 1fr) !important; }
           .tp-section-pad { padding: 44px 0 !important; }
+          .tp-stat-item  { padding: 18px 12px !important; gap: 10px !important; }
+          .tp-stat-icon  { width: 56px !important; height: 56px !important; }
+        }
+        @media (max-width: 480px) {
+          .tp-stats-bar  { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </section>

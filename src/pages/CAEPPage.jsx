@@ -7,7 +7,7 @@ import {
   ArrowRight, CheckCircle, Home, ChevronRight as Breadcrumb,
   Users, Briefcase, Award, FlaskConical, TestTube, Lock,
   ClipboardCheck, TrendingUp, ShieldCheck, AppWindow, Infinity as InfinityIcon, Trophy,
-  Brain, Code2, AlertTriangle, UserCheck, Search, GraduationCap,
+  Brain, Code2, AlertTriangle, UserCheck, Search, GraduationCap, Boxes,
 } from 'lucide-react';
 
 function RevealSection({ children, delay = 0 }) {
@@ -658,19 +658,19 @@ const UserGroupIcon = ({ size = 24, strokeWidth = 2, style = {}, ...props }) => 
 };
 
 const skills = [
-  { Icon: Target,      label: 'ACCURACY\nTESTING',      color: '#6366f1' },
-  { Icon: Scale,       label: 'BIAS\nDETECTION',        color: '#6366f1' },
+  { Icon: Target,      label: 'ACCURACY\nTESTING',      color: '#3b82f6' },
+  { Icon: Scale,       label: 'BIAS\nDETECTION',        color: '#d946ef' },
   { Icon: ShieldCheckCircle, label: 'SAFETY\nVALIDATION',  color: '#06b6d4' },
-  { Icon: PerformanceChart, label: 'PERFORMANCE\nEVALUATION', color: '#ff6a33' },
-  { Icon: MonitorChart, label: 'PRODUCTION\nMONITORING', color: '#f59e0b' },
+  { Icon: PerformanceChart, label: 'PERFORMANCE\nEVALUATION', color: '#f97316' },
+  { Icon: MonitorChart, label: 'PRODUCTION\nMONITORING', color: '#eab308' },
   { Icon: ClipboardAssurance, label: 'COMPLIANCE\nASSURANCE',  color: '#22c55e' },
 ];
 
 const realPromise = [
-  { Icon: RealModels,     label: 'REAL\nMODELS',     color: '#26c6da', desc: 'Work with leading open & foundation models' },
-  { Icon: Database,       label: 'REAL\nDATASETS',   color: '#26c6da', desc: 'Evaluate with industry benchmark & custom datasets' },
-  { Icon: ClipboardAssurance, label: 'REAL\nBENCHMARKS', color: '#ab47bc', desc: 'Use trusted benchmarks like HELM, GAIA & more' },
-  { Icon: PerformanceChart, label: 'REAL\nRESULTS',    color: '#ff6a33', desc: 'Analyze, interpret and communicate with confidence' },
+  { Icon: Boxes,              label: 'REAL MODELS',     color: '#38bdf8', desc: 'Work with leading open & foundation models' },
+  { Icon: Database,           label: 'REAL DATASETS',   color: '#d946ef', desc: 'Evaluate with industry benchmark & custom datasets' },
+  { Icon: TrendingBarChart,   label: 'REAL BENCHMARKS', color: '#f97316', desc: 'Use trusted benchmarks like HELM, GAIA, SWE-Bench & more' },
+  { Icon: ClipboardListCheck, label: 'REAL RESULTS',    color: '#22c55e', desc: 'Analyze, interpret and communicate with confidence' },
 ];
 
 
@@ -805,20 +805,22 @@ export default function CAEPPage() {
         <div className="caep-why-inner" style={{ display: 'flex', alignItems: 'stretch', minHeight: 110 }}>
 
           {/* Left — label + heading */}
-          <div className="caep-why-left" style={{ flex: '0 0 32%', padding: '24px 32px 24px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
-            <p style={{ fontSize: 10, fontWeight: 800, color: 'var(--orange)', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: 8 }}>
-              WHY AI EVALUATION MATTERS
-            </p>
-            <h2 style={{ fontSize: 'clamp(22px, 2.6vw, 38px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, margin: 0 }}>
+          <div className="caep-why-left" style={{ flex: '0 0 28%', padding: '24px 32px 24px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
+            <div style={{ padding: '4px 10px', border: '1px solid rgba(255,102,0,0.3)', borderRadius: 20, marginBottom: 12, background: 'rgba(255,102,0,0.05)' }}>
+              <span style={{ fontSize: 9.5, fontWeight: 800, color: 'var(--orange)', letterSpacing: '2px', textTransform: 'uppercase' }}>
+                WHY AI EVALUATION MATTERS
+              </span>
+            </div>
+            <h2 style={{ fontSize: 'clamp(18px, 2vw, 24px)', fontWeight: 900, color: '#fff', lineHeight: 1.15, margin: 0, textAlign: 'left' }}>
               AI IS EVERYWHERE.<br />
-              <span style={{ color: 'var(--orange)' }}>FEW KNOW HOW TO EVALUATE IT.</span>
+              <span style={{ color: 'var(--orange)' }}>FEW KNOW HOW<br />TO EVALUATE IT.</span>
             </h2>
           </div>
 
           {/* Right — 6 icons single horizontal row */}
-          <div className="caep-grid-6" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 0, paddingLeft: 44 }}>
+          <div className="caep-skills-row" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 0, padding: 0 }}>
             {skills.map(({ Icon, label, color }, i) => (
-              <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 28px', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.04)', flexShrink: 0 }}>
+              <div key={label} className="caep-skills-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 28px', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.04)', flexShrink: 0 }}>
                 <Icon size={42} style={{ color }} strokeWidth={1.4} />
                 <p style={{ fontSize: 10, fontWeight: 800, color: '#fff', letterSpacing: '0.8px', textAlign: 'center', textTransform: 'uppercase', lineHeight: 1.45, whiteSpace: 'pre-line', margin: 0 }}>{label}</p>
               </div>
@@ -832,9 +834,9 @@ export default function CAEPPage() {
         <div className="caep-promise-inner" style={{ display: 'flex', alignItems: 'stretch', minHeight: 210 }}>
 
           {/* LEFT — heading */}
-          <div className="caep-promise-left" style={{ flex: '0 0 32%', padding: '28px 32px 28px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center', borderRight: '1px solid rgba(255,255,255,0.06)' }}>
-            <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: 10 }}>OUR PROMISE TO YOU</p>
-            <h2 style={{ fontSize: 'clamp(22px, 2.6vw, 38px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, margin: 0 }}>
+          <div className="caep-promise-left" style={{ flex: '0 0 28%', padding: '28px 32px 28px 90px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', borderRight: '1px solid rgba(255,255,255,0.06)' }}>
+            <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', marginBottom: 10, textAlign: 'left' }}>OUR PROMISE TO YOU</p>
+            <h2 style={{ fontSize: 'clamp(18px, 2vw, 24px)', fontWeight: 900, color: '#fff', lineHeight: 1.15, margin: 0, textAlign: 'left' }}>
               <span style={{ whiteSpace: 'nowrap' }}>TRAIN INSIDE A</span><br />
               <span style={{ color: '#4fc3f7', whiteSpace: 'nowrap' }}>REAL AI EVALUATION</span><br />
               ENVIRONMENT
@@ -843,9 +845,9 @@ export default function CAEPPage() {
 
           {/* CENTER — 4 icons + tagline */}
           <div className="caep-promise-center" style={{ flex: 1, padding: '0', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12, borderRight: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+            <div className="caep-promise-icons-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
               {realPromise.map(({ Icon, label, color }, i) => (
-                <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 28px', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.04)', flexShrink: 0 }}>
+                <div key={label} className="caep-promise-icons-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px 28px', borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.04)', flexShrink: 0 }}>
                   <Icon size={42} style={{ color }} strokeWidth={1.4} />
                   <p style={{ fontSize: 10, fontWeight: 800, color: '#fff', letterSpacing: '0.8px', textAlign: 'center', textTransform: 'uppercase', lineHeight: 1.45, whiteSpace: 'pre-line', margin: 0 }}>{label}</p>
                 </div>
@@ -889,87 +891,74 @@ export default function CAEPPage() {
           </h2>
         </div>
 
-        {/* Body: left image + right 5×2 grid */}
-        <div className="caep-modules-body" style={{ display: 'flex', gap: 28, alignItems: 'flex-start' }}>
+        {/* Body: image=2fr + 5×1fr grid — image spans col 1 both rows; 10 cards fill cols 2-6 */}
+        <div className="caep-modules-body" style={{ display: 'grid', gridTemplateColumns: '2.3fr repeat(5, 1fr)', gap: 12, alignItems: 'stretch' }}>
 
-          {/* Left — lifecycle image */}
-          <div className="caep-modules-left" style={{ flex: '0 0 28%', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#030608', border: '1px solid rgba(255,255,255,0.07)' }}>
+          {/* Col 1, rows 1+2 — lifecycle image */}
+          <div className="caep-modules-left" style={{ gridRow: 'span 2', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#030608', border: '1px solid rgba(255,255,255,0.07)', height: '100%' }}>
             <img
               src="/assets/Images/caep-lifecycle.png"
               alt="AI Evaluation Lifecycle"
-              style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block' }}
+              style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block' }}
               onError={e => { e.target.style.display = 'none'; }}
             />
           </div>
 
-          {/* Right — 5×2 module cards with hover animation */}
-          <div className="caep-grid-5" style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 12 }}>
-            {modules.map((mod) => (
-              <div
-                key={mod.num}
-                onMouseEnter={() => setHoveredCard(mod.num)}
-                onMouseLeave={() => setHoveredCard(null)}
-                style={{
-                  position: 'relative',
-                  overflow: 'hidden',
-                  background: '#0b0f1c',
-                  border: `1px solid ${hoveredCard === mod.num ? mod.color : mod.color + '40'}`,
-                  borderRadius: 10,
-                  padding: '16px 14px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  minHeight: 190,
-                  transform: hoveredCard === mod.num ? 'translateY(-7px) scale(1.02)' : 'translateY(0) scale(1)',
-                  boxShadow: hoveredCard === mod.num ? `0 20px 50px ${mod.color}30, 0 0 0 1px ${mod.color}50` : 'none',
-                  transition: 'all 0.28s cubic-bezier(0.22, 1, 0.36, 1)',
-                  cursor: 'default',
-                }}
-              >
-                {/* Scan line on hover */}
-                {hoveredCard === mod.num && (
-                  <div style={{
-                    position: 'absolute', left: 0, right: 0, height: 2,
-                    background: `linear-gradient(to right, transparent, ${mod.color}, transparent)`,
-                    top: '-2px', zIndex: 3,
-                    animation: 'caepScanLine 1.1s ease forwards',
-                  }} />
-                )}
-                <span style={{ fontSize: 13, fontWeight: 900, color: mod.color, marginBottom: 12, display: 'block', letterSpacing: '0.5px' }}>{mod.num}</span>
-                <div style={{ marginBottom: 10 }}>
-                  <mod.Icon
-                    size={34}
-                    style={{
-                      color: mod.color,
-                      filter: hoveredCard === mod.num ? `drop-shadow(0 0 6px ${mod.color})` : 'none',
-                      transition: 'filter 0.28s ease',
-                    }}
-                    strokeWidth={1.4}
-                  />
-                </div>
-                <h4 style={{ fontSize: 11.5, fontWeight: 800, color: '#fff', marginBottom: 6, lineHeight: 1.35, flex: 1, textTransform: 'uppercase' }}>{mod.title}</h4>
-                <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', lineHeight: 1.5, marginBottom: 10 }}>{mod.desc}</p>
-                <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--orange)', letterSpacing: '1px', textTransform: 'uppercase' }}>{mod.week}</span>
+          {/* Cols 2-6, rows 1+2 — 10 module cards (5 per row) */}
+          {modules.map((mod) => (
+            <div
+              key={mod.num}
+              onMouseEnter={() => setHoveredCard(mod.num)}
+              onMouseLeave={() => setHoveredCard(null)}
+              style={{
+                position: 'relative',
+                overflow: 'hidden',
+                background: '#0b0f1c',
+                border: `1px solid ${hoveredCard === mod.num ? mod.color : mod.color + '40'}`,
+                borderRadius: 10,
+                padding: '16px 14px',
+                display: 'flex',
+                flexDirection: 'column',
+                minHeight: 190,
+                transform: hoveredCard === mod.num ? 'translateY(-7px) scale(1.02)' : 'translateY(0) scale(1)',
+                boxShadow: hoveredCard === mod.num ? `0 20px 50px ${mod.color}30, 0 0 0 1px ${mod.color}50` : 'none',
+                transition: 'all 0.28s cubic-bezier(0.22, 1, 0.36, 1)',
+                cursor: 'default',
+              }}
+            >
+              {/* Scan line on hover */}
+              {hoveredCard === mod.num && (
+                <div style={{
+                  position: 'absolute', left: 0, right: 0, height: 2,
+                  background: `linear-gradient(to right, transparent, ${mod.color}, transparent)`,
+                  top: '-2px', zIndex: 3,
+                  animation: 'caepScanLine 1.1s ease forwards',
+                }} />
+              )}
+              <span style={{ fontSize: 13, fontWeight: 900, color: mod.color, marginBottom: 12, display: 'block', letterSpacing: '0.5px' }}>{mod.num}</span>
+              <div style={{ marginBottom: 10 }}>
+                <mod.Icon
+                  size={34}
+                  style={{
+                    color: mod.color,
+                    filter: hoveredCard === mod.num ? `drop-shadow(0 0 6px ${mod.color})` : 'none',
+                    transition: 'filter 0.28s ease',
+                  }}
+                  strokeWidth={1.4}
+                />
               </div>
-            ))}
-          </div>
+              <h4 style={{ fontSize: 11.5, fontWeight: 800, color: '#fff', marginBottom: 6, lineHeight: 1.35, flex: 1, textTransform: 'uppercase' }}>{mod.title}</h4>
+              <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', lineHeight: 1.5, marginBottom: 10 }}>{mod.desc}</p>
+              <span style={{ fontSize: 10, fontWeight: 800, color: 'var(--orange)', letterSpacing: '1px', textTransform: 'uppercase' }}>{mod.week}</span>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* ── EVALUATE REAL AI SYSTEMS ── */}
       <section className="caep-section-eval" style={{ background: '#050810', borderTop: '2px solid rgba(255,102,0,0.35)', overflow: 'hidden' }}>
 
-        {/* Header */}
-        <div className="caep-eval-header" style={{ textAlign: 'center', padding: '40px 40px 28px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, justifyContent: 'center', marginBottom: 16 }}>
-            <div style={{ height: 1, width: 56, background: 'rgba(255,255,255,0.15)' }} />
-            <span style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '2.5px', textTransform: 'uppercase' }}>OUR PROMISE</span>
-            <div style={{ height: 1, width: 56, background: 'rgba(255,255,255,0.15)' }} />
-          </div>
-          <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 46px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, margin: 0 }}>
-            EVALUATE REAL AI SYSTEMS.<br />
-            <span style={{ color: '#4fc3f7' }}>GET REAL-WORLD READY.</span>
-          </h2>
-        </div>
+
 
         {/* Three columns: left image | center icons | right image */}
         <div className="caep-eval-body" style={{ display: 'flex', alignItems: 'stretch', minHeight: 280 }}>
@@ -986,23 +975,38 @@ export default function CAEPPage() {
           </div>
 
           {/* Center — 4 icons + bottom tagline bar, all between the two images */}
-          <div className="caep-eval-center" style={{ flex: 1, padding: '28px 12px 0', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#050810' }}>
-            <div className="caep-grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 24 }}>
-              {realPromise.map(({ Icon, label, color, desc }) => (
-                <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-                  <Icon size={48} style={{ color }} strokeWidth={1.3} />
+          <div className="caep-eval-center" style={{ flex: 1, padding: '40px 12px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'center', background: '#050810' }}>
+            
+            {/* Header moved inside center column */}
+            <div className="caep-eval-header" style={{ textAlign: 'center', marginBottom: 32 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 16, justifyContent: 'center', marginBottom: 12 }}>
+                <div style={{ height: 1, width: 40, background: 'rgba(255,255,255,0.15)' }} />
+                <span style={{ fontSize: 12, fontWeight: 700, color: 'rgba(255,255,255,0.45)', letterSpacing: '2.5px', textTransform: 'uppercase' }}>OUR PROMISE</span>
+                <div style={{ height: 1, width: 40, background: 'rgba(255,255,255,0.15)' }} />
+              </div>
+              <h2 style={{ fontSize: 'clamp(22px, 2.5vw, 32px)', fontWeight: 900, color: '#fff', lineHeight: 1.1, margin: 0 }}>
+                EVALUATE REAL AI SYSTEMS.<br />
+                <span style={{ color: '#38bdf8' }}>GET REAL-WORLD READY.</span>
+              </h2>
+            </div>
+
+            <div className="caep-grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0, marginBottom: 24 }}>
+              {realPromise.map(({ Icon, label, color, desc }, i) => (
+                <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, padding: '0 12px', borderRight: i < 3 ? '1px dashed rgba(255,255,255,0.15)' : 'none' }}>
+                  <Icon size={46} style={{ color }} strokeWidth={1.4} />
                   <p style={{ fontSize: 11, fontWeight: 800, color: '#fff', letterSpacing: '0.8px', textAlign: 'center', textTransform: 'uppercase', lineHeight: 1.45, whiteSpace: 'pre-line', margin: 0 }}>{label}</p>
                   <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', textAlign: 'center', lineHeight: 1.5, margin: 0 }}>{desc}</p>
                 </div>
               ))}
             </div>
             {/* Tagline strip — inside the center column, between the two images */}
-            <div className="caep-tagline-strip" style={{ borderTop: '1px solid rgba(255,255,255,0.09)', padding: '13px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Shield size={14} style={{ color: '#4fc3f7' }} strokeWidth={1.8} />
-                <span style={{ fontSize: 11.5, fontWeight: 800, color: '#fff', letterSpacing: '1.2px', textTransform: 'uppercase' }}>NOT A CLASSROOM. NOT A SIMULATION.</span>
+            <div className="caep-tagline-strip" style={{ background: '#071126', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: 8, padding: '12px 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <ShieldCheck size={28} fill="#38bdf8" color="#071126" strokeWidth={1.5} />
+                <span style={{ fontSize: 11.5, fontWeight: 800, color: '#fff', letterSpacing: '1.2px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>NOT A CLASSROOM. NOT A SIMULATION.</span>
               </div>
-              <span style={{ fontSize: 11.5, fontWeight: 800, color: '#4fc3f7', letterSpacing: '1.2px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>REAL TOOLS. REAL DATA. REAL EVALUATIONS.</span>
+              <div style={{ width: 1, height: 16, background: 'rgba(255,255,255,0.15)' }} />
+              <span style={{ fontSize: 11.5, fontWeight: 800, color: '#38bdf8', letterSpacing: '1.2px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>REAL TOOLS. REAL DATA. REAL EVALUATIONS.</span>
             </div>
           </div>
 
@@ -1033,14 +1037,14 @@ export default function CAEPPage() {
       <section className="caep-section-action" style={{ background: '#060a14', borderTop: '2px solid rgba(255,102,0,0.35)', padding: '36px 36px 40px' }}>
 
         {/* Row 1 — headings only */}
-        <div className="caep-action-headings" style={{ display: 'flex', gap: 0, marginBottom: 18 }}>
-          <div style={{ flex: 1, paddingRight: 32 }}>
-            <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 46px)', fontWeight: 900, color: '#fff', letterSpacing: '0.5px', marginBottom: 4, lineHeight: 1.1 }}>AI EVALUATION IN ACTION</h2>
+        <div className="caep-action-headings" style={{ display: 'flex', gap: 0, marginBottom: 24 }}>
+          <div style={{ flex: 1, paddingRight: 32, textAlign: 'center' }}>
+            <h2 style={{ fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 900, color: '#fff', letterSpacing: '0.5px', marginBottom: 4, lineHeight: 1.1 }}>AI EVALUATION IN ACTION</h2>
             <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--orange)', margin: 0 }}>Real evaluations. Real impact.</p>
           </div>
-          <div className="caep-action-divider" style={{ width: 1, background: 'rgba(255,255,255,0.08)', flexShrink: 0 }} />
-          <div style={{ flex: 1, paddingLeft: 32 }}>
-            <h2 style={{ fontSize: 'clamp(28px, 3.4vw, 46px)', fontWeight: 900, color: '#fff', letterSpacing: '0.5px', marginBottom: 4, lineHeight: 1.1 }}>
+          <div style={{ width: 1, flexShrink: 0 }} /> {/* Empty divider for spacing */}
+          <div style={{ flex: 1, paddingLeft: 32, textAlign: 'center' }}>
+            <h2 style={{ fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 900, color: '#fff', letterSpacing: '0.5px', marginBottom: 4, lineHeight: 1.1 }}>
               CAREER <span style={{ color: 'var(--orange)' }}>OPPORTUNITIES</span>
             </h2>
             <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', margin: 0 }}>High-growth roles. High-impact future.</p>
@@ -1061,8 +1065,8 @@ export default function CAEPPage() {
                   position: 'relative', overflow: 'hidden',
                   background: hoveredEval === title ? `${color}0d` : '#0b0f1c',
                   border: `1px solid ${hoveredEval === title ? color : color + '45'}`,
-                  borderTop: `2px solid ${color}`,
                   borderRadius: 8, padding: '18px 12px', display: 'flex', flexDirection: 'column',
+                  alignItems: 'center', textAlign: 'center',
                   transform: hoveredEval === title ? 'translateY(-6px) scale(1.02)' : 'translateY(0) scale(1)',
                   boxShadow: hoveredEval === title ? `0 16px 40px ${color}25` : 'none',
                   transition: 'all 0.26s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -1122,29 +1126,23 @@ export default function CAEPPage() {
                     animation: 'caepScanLine 1.1s ease forwards',
                   }} />
                 )}
-                <div style={{
-                  width: 58, height: 58, borderRadius: 12,
-                  background: hoveredCareer === title ? `${color}28` : `${color}18`,
-                  border: `1px solid ${hoveredCareer === title ? color : color + '50'}`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 10,
-                  transition: 'all 0.26s ease',
-                }}>
-                  <Icon
-                    size={36}
-                    style={{
-                      color,
-                      filter: hoveredCareer === title ? `drop-shadow(0 0 6px ${color})` : 'none',
-                      transition: 'filter 0.26s ease',
-                    }}
-                    strokeWidth={1.4}
-                  />
-                </div>
-                <h4 style={{ fontSize: 10.5, fontWeight: 800, color: '#fff', textTransform: 'uppercase', lineHeight: 1.35, marginBottom: 8, whiteSpace: 'pre-line' }}>{title}</h4>
-                <p style={{ fontSize: 9.5, color: 'rgba(255,255,255,0.4)', marginBottom: 7 }}>High Demand</p>
-                <div style={{ display: 'flex', gap: 4, justifyContent: 'center' }}>
-                  {[0,1,2,3].map(i => (
-                    <div key={i} style={{ width: 9, height: 9, borderRadius: '50%', background: i < demand ? 'var(--orange)' : 'rgba(255,255,255,0.12)' }} />
-                  ))}
+                <Icon
+                  size={42}
+                  style={{
+                    color, marginBottom: 14, flexShrink: 0,
+                    filter: hoveredCareer === title ? `drop-shadow(0 0 7px ${color})` : 'none',
+                    transition: 'filter 0.26s ease',
+                  }}
+                  strokeWidth={1.4}
+                />
+                <h4 style={{ fontSize: 11, fontWeight: 800, color: '#fff', textTransform: 'uppercase', lineHeight: 1.35, marginBottom: 8, whiteSpace: 'pre-line' }}>{title}</h4>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'center' }}>
+                  <span style={{ fontSize: 9.5, color: 'rgba(255,255,255,0.5)' }}>High Demand</span>
+                  <div style={{ display: 'flex', gap: 3 }}>
+                    {[0,1,2,3].map(i => (
+                      <div key={i} style={{ width: 6, height: 12, borderRadius: 3, background: i < demand ? color : 'rgba(255,255,255,0.12)' }} />
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}
@@ -1159,10 +1157,10 @@ export default function CAEPPage() {
         {/* ── Heading: orange lines + diamond ── */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: 20 }}>
           <div style={{ flex: 1, height: 1.5, background: 'var(--orange)' }} />
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 16px' }}>
-            <div style={{ width: 7, height: 7, background: 'var(--orange)', transform: 'rotate(45deg)', flexShrink: 0 }} />
-            <span style={{ fontSize: 14, fontWeight: 900, color: '#fff', letterSpacing: '2.5px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>WHO IS THIS PROGRAM FOR?</span>
-            <div style={{ width: 7, height: 7, background: 'var(--orange)', transform: 'rotate(45deg)', flexShrink: 0 }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px' }}>
+            <div style={{ width: 8, height: 8, background: 'var(--orange)', transform: 'rotate(45deg)', flexShrink: 0 }} />
+            <span className="caep-who-heading-text" style={{ fontSize: 'clamp(18px, 2.2vw, 24px)', fontWeight: 900, color: '#fff', letterSpacing: '2.5px', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>WHO IS THIS PROGRAM FOR?</span>
+            <div style={{ width: 8, height: 8, background: 'var(--orange)', transform: 'rotate(45deg)', flexShrink: 0 }} />
           </div>
           <div style={{ flex: 1, height: 1.5, background: 'var(--orange)' }} />
         </div>
@@ -1199,7 +1197,7 @@ export default function CAEPPage() {
                 alt={title}
                 style={{
                   position: 'absolute', inset: 0, width: '100%', height: '100%',
-                  objectFit: 'cover', objectPosition: 'center top', display: 'block',
+                  objectFit: 'cover', objectPosition: 'right top', display: 'block',
                   transform: hoveredWhoFor === title ? 'scale(1.06)' : 'scale(1)',
                   transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
@@ -1209,8 +1207,8 @@ export default function CAEPPage() {
               <div style={{
                 position: 'absolute', inset: 0,
                 background: hoveredWhoFor === title
-                  ? 'linear-gradient(180deg, rgba(3,5,12,0.25) 0%, rgba(3,5,12,0.70) 50%, rgba(3,5,12,0.92) 100%)'
-                  : 'linear-gradient(180deg, rgba(3,5,12,0.45) 0%, rgba(3,5,12,0.82) 55%, rgba(3,5,12,0.96) 100%)',
+                  ? 'linear-gradient(110deg, rgba(3,5,12,0.70) 0%, rgba(3,5,12,0.30) 50%, rgba(3,5,12,0.08) 100%)'
+                  : 'linear-gradient(110deg, rgba(3,5,12,0.85) 0%, rgba(3,5,12,0.50) 50%, rgba(3,5,12,0.15) 100%)',
                 transition: 'background 0.3s ease',
               }} />
               {/* Content */}
@@ -1233,7 +1231,7 @@ export default function CAEPPage() {
                   />
                 </div>
                 <h4 style={{ fontSize: 15, fontWeight: 900, color: '#fff', textTransform: 'uppercase', lineHeight: 1.2, marginBottom: 8, whiteSpace: 'pre-line' }}>{title}</h4>
-                <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.72)', lineHeight: 1.7, margin: 0 }}>{desc}</p>
+                <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.72)', lineHeight: 1.7, margin: 0, maxWidth: '50%' }}>{desc}</p>
               </div>
             </div>
           ))}
@@ -1251,20 +1249,30 @@ export default function CAEPPage() {
           marginRight: -32,
           overflow: 'hidden'
         }}>
-          {/* Left — AI visual */}
-          <div className="caep-cta-left" style={{ flex: '0 0 24%', position: 'relative', overflow: 'hidden' }}>
-            <img
-              src="/assets/Images/caep-ai-trust.png"
-              alt="AI Trust"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
-              onError={e => { e.target.style.display = 'none'; }}
-            />
+          {/* Left Wrapper — AI visual + Shield Icon */}
+          <div className="caep-cta-left-wrapper" style={{ flex: '0 0 28%', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', position: 'relative' }}>
+            {/* Left — AI visual */}
+            <div className="caep-cta-left" style={{ width: '60%', height: '100%', position: 'relative', overflow: 'hidden' }}>
+              <img
+                src="/assets/Images/caep-ai-trust.png"
+                alt="AI Trust"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
+                onError={e => { e.target.style.display = 'none'; }}
+              />
+            </div>
+            {/* Shield Icon */}
+            <div className="caep-cta-shield" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingLeft: 12 }}>
+              <svg width="68" height="78" viewBox="0 0 72 82" fill="none">
+                <path d="M36 4L6 18v24c0 19 13 35 30 40 17-5 30-21 30-40V18L36 4Z" fill="rgba(0,229,255,0.05)" stroke="#00e5ff" strokeWidth="2.2" strokeLinejoin="round" style={{ filter: 'drop-shadow(0 0 8px rgba(0,229,255,0.5))' }}/>
+                <path d="M22 41l11 11 20-20" stroke="#00e5ff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" style={{ filter: 'drop-shadow(0 0 8px rgba(0,229,255,0.7))' }}/>
+              </svg>
+            </div>
           </div>
 
           {/* Center — heading + subtitle + button */}
           <div className="caep-cta-center" style={{
             flex: 1,
-            padding: '24px 32px',
+            padding: '24px 20px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -1284,7 +1292,7 @@ export default function CAEPPage() {
           </div>
 
           {/* Right — 4 feature icons */}
-          <div className="caep-cta-right" style={{ flex: '0 0 26%', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', alignContent: 'center', padding: '20px 12px', gap: 6 }}>
+          <div className="caep-cta-right" style={{ flex: '0 0 28%', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', alignContent: 'center', padding: '20px 12px', gap: 4 }}>
             {[
               { Icon: UserGroupIcon,    color: '#3b82f6', label: 'EXPERT-LED\nTRAINING' },
               { Icon: BeakerFlask,      color: '#22c55e', label: 'HANDS-ON\nLABS' },
@@ -1292,7 +1300,7 @@ export default function CAEPPage() {
               { Icon: TrendingBarArrow, color: '#f97316', label: 'CAREER\nTRANSFORMATION' },
             ].map(({ Icon, color, label }) => (
               <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textAlign: 'center' }}>
-                <Icon size={28} style={{ color }} strokeWidth={1.4} />
+                <Icon size={44} style={{ color }} strokeWidth={1.2} />
                 <p style={{ fontSize: 8.5, fontWeight: 800, color: 'rgba(255,255,255,0.85)', textTransform: 'uppercase', lineHeight: 1.45, whiteSpace: 'pre-line', margin: 0, letterSpacing: '0.3px' }}>{label}</p>
               </div>
             ))}
@@ -1310,11 +1318,12 @@ export default function CAEPPage() {
           background: '#040712',
           border: '1px solid rgba(255,255,255,0.08)',
           borderRadius: 8,
-          maxWidth: 600,
-          margin: '20px auto 0 auto'
+          maxWidth: 640,
+          margin: '20px auto 0 auto',
+          fontSize: 'clamp(13px, 1.6vw, 17px)'
         }}>
           <span style={{ color: '#3b82f6', opacity: 0.8, letterSpacing: -2 }}>•──►</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, fontWeight: 900, letterSpacing: '0.5px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 900, letterSpacing: '0.5px' }}>
             <span style={{ color: '#3b82f6' }}>REAL AI.</span>
             <span style={{ color: '#22c55e' }}>•</span>
             <span style={{ color: '#22c55e' }}>REAL EVALUATION.</span>
@@ -1352,17 +1361,25 @@ export default function CAEPPage() {
 
           /* Why section */
           .caep-why-inner  { flex-direction: column !important; }
-          .caep-why-left   { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.07) !important; padding: 24px 28px !important; }
+          .caep-why-left   { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.07) !important; padding: 24px 28px !important; align-items: center !important; text-align: center !important; }
+          .caep-why-left h2 { text-align: center !important; }
+          .caep-skills-row { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; padding: 12px 16px !important; gap: 4px !important; }
+          .caep-skills-item { padding: 12px 8px !important; border-left: none !important; border-top: 1px solid rgba(255,255,255,0.04) !important; flex-shrink: unset !important; }
 
           /* Promise section */
           .caep-promise-inner  { flex-direction: column !important; }
-          .caep-promise-left   { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; padding: 24px 28px !important; }
-          .caep-promise-center { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; padding: 24px 28px !important; }
+          .caep-promise-left   { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; padding: 24px 28px !important; align-items: center !important; text-align: center !important; }
+          .caep-promise-left h2 { text-align: center !important; }
+          .caep-promise-left p  { text-align: center !important; }
+          .caep-promise-center { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; padding: 16px 16px !important; }
           .caep-promise-right  { flex: none !important; width: 100% !important; min-height: 200px !important; }
+          .caep-promise-icons-row { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 4px !important; }
+          .caep-promise-icons-item { padding: 12px 8px !important; border-left: none !important; border-top: 1px solid rgba(255,255,255,0.04) !important; flex-shrink: unset !important; }
+          .caep-promise-center > p { text-align: center !important; padding-left: 8px !important; }
 
           /* Modules */
-          .caep-modules-body { flex-direction: column !important; gap: 20px !important; }
-          .caep-modules-left { flex: none !important; width: 100% !important; min-height: 220px !important; }
+          .caep-modules-body { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+          .caep-modules-left { grid-row: auto !important; grid-column: 1 / -1 !important; min-height: 200px !important; }
 
           /* Eval section */
           .caep-eval-body   { flex-direction: column !important; }
@@ -1382,9 +1399,11 @@ export default function CAEPPage() {
 
           /* Who / CTA */
           .caep-section-who { padding: 28px 24px 0 !important; }
-          .caep-who-grid    { grid-template-columns: repeat(2, 1fr) !important; }
+          .caep-who-grid    { grid-template-columns: 1fr !important; }
           .caep-cta-banner  { flex-direction: column !important; margin-left: 0 !important; margin-right: 0 !important; }
-          .caep-cta-left    { flex: none !important; width: 100% !important; min-height: 120px !important; }
+          .caep-cta-left-wrapper { flex: none !important; width: 100% !important; min-height: 120px !important; }
+          .caep-cta-left    { width: 100% !important; height: 100% !important; }
+          .caep-cta-shield  { display: none !important; }
           .caep-cta-center  { padding: 22px 24px !important; }
           .caep-cta-right   { flex: none !important; width: 100% !important; grid-template-columns: repeat(4, 1fr) !important; padding: 16px 24px !important; }
 
@@ -1406,18 +1425,27 @@ export default function CAEPPage() {
 
           /* Why section */
           .caep-why-inner  { flex-direction: column !important; }
-          .caep-why-left   { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.07) !important; padding: 20px 18px !important; }
+          .caep-why-left   { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.07) !important; padding: 20px 18px !important; align-items: center !important; text-align: center !important; }
+          .caep-why-left h2 { text-align: center !important; }
+          .caep-skills-row { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; padding: 10px 14px !important; gap: 4px !important; }
+          .caep-skills-item { padding: 10px 8px !important; border-left: none !important; border-top: 1px solid rgba(255,255,255,0.04) !important; flex-shrink: unset !important; }
 
           /* Promise section */
           .caep-promise-inner  { flex-direction: column !important; }
-          .caep-promise-left   { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; padding: 20px 18px !important; }
-          .caep-promise-center { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; padding: 20px 18px !important; }
+          .caep-promise-left   { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; padding: 20px 18px !important; align-items: center !important; text-align: center !important; }
+          .caep-promise-left h2 { text-align: center !important; }
+          .caep-promise-left p  { text-align: center !important; }
+          .caep-promise-center { flex: none !important; width: 100% !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; padding: 14px 14px !important; }
           .caep-promise-right  { flex: none !important; width: 100% !important; min-height: 180px !important; }
+          .caep-promise-icons-row { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 4px !important; }
+          .caep-promise-icons-item { padding: 10px 8px !important; border-left: none !important; border-top: 1px solid rgba(255,255,255,0.04) !important; flex-shrink: unset !important; }
+          .caep-promise-center > p { text-align: center !important; padding-left: 8px !important; }
+          .caep-who-heading-text { white-space: normal !important; letter-spacing: 1px !important; font-size: 15px !important; text-align: center !important; }
 
           /* Modules */
           .caep-section-modules { padding: 32px 18px 28px !important; }
-          .caep-modules-body    { flex-direction: column !important; gap: 16px !important; }
-          .caep-modules-left    { flex: none !important; width: 100% !important; min-height: 180px !important; border-radius: 10px !important; }
+          .caep-modules-body    { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+          .caep-modules-left    { grid-row: auto !important; grid-column: 1 / -1 !important; min-height: 180px !important; border-radius: 10px !important; }
 
           /* Eval section */
           .caep-eval-header { padding: 28px 18px 20px !important; }
@@ -1440,7 +1468,7 @@ export default function CAEPPage() {
           .caep-section-who { padding: 24px 18px 0 !important; }
           .caep-who-grid    { grid-template-columns: 1fr !important; }
           .caep-cta-banner  { flex-direction: column !important; margin-left: 0 !important; margin-right: 0 !important; }
-          .caep-cta-left    { display: none !important; }
+          .caep-cta-left-wrapper { display: none !important; }
           .caep-cta-center  { padding: 20px 18px !important; border-left: none !important; border-right: none !important; }
           .caep-cta-right   { flex: none !important; width: 100% !important; grid-template-columns: repeat(2, 1fr) !important; padding: 16px 18px !important; }
 
@@ -1461,20 +1489,22 @@ export default function CAEPPage() {
           .caep-eval-header { padding: 22px 14px 16px !important; }
           .caep-section-action { padding: 20px 14px 22px !important; }
           .caep-section-who  { padding: 20px 14px 0 !important; }
+          .caep-who-grid     { grid-template-columns: 1fr !important; }
           .caep-cta-center   { padding: 18px 14px !important; }
           .caep-cta-right    { grid-template-columns: repeat(2, 1fr) !important; padding: 14px !important; }
 
-          /* All grids → 1 col on tiny screens */
+          /* All grids → small screens */
           .caep-grid-6 { grid-template-columns: 1fr !important; }
           .caep-grid-5 { grid-template-columns: 1fr !important; }
-          .caep-grid-4 { grid-template-columns: 1fr !important; }
-          .caep-eval-cards   { grid-template-columns: 1fr !important; }
+          .caep-grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+          .caep-eval-cards   { grid-template-columns: repeat(2, 1fr) !important; }
           .caep-career-cards { grid-template-columns: repeat(2, 1fr) !important; }
+          .caep-who-grid.caep-grid-4 { grid-template-columns: 1fr !important; }
         }
       `}</style>
 
       {/* ── CONTACT FORM ── */}
-      <section className="caep-section-pad" style={{ background: 'var(--bg-card)', padding: '88px 0' }} id="register">
+      <section className="caep-section-pad" style={{ background: 'var(--bg-card)', padding: '88px 0', overflowX: 'hidden' }} id="register">
         <div className="container-xl">
           <RevealSection>
             <div className="row g-5 align-items-center justify-content-center">

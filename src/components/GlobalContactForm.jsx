@@ -144,7 +144,7 @@ export default function GlobalContactForm({ isEmbedded = false }) {
   };
 
   const formContent = (
-    <div className={isEmbedded ? "" : "contact-card"} style={isEmbedded ? {} : { maxWidth: '800px', margin: '0 auto' }}>
+    <div className={isEmbedded ? "" : "contact-card"} style={isEmbedded ? { overflowX: 'hidden' } : { maxWidth: '800px', margin: '0 auto', overflowX: 'hidden' }}>
       {isSubmitted ? (
         <div className="success-message text-center">
           <div className="d-inline-flex align-items-center justify-content-center success-icon anim-bounce" style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(255, 102, 0, 0.1)', color: 'var(--orange)', marginBottom: 24 }}>
@@ -459,7 +459,7 @@ export default function GlobalContactForm({ isEmbedded = false }) {
   }
 
   return (
-    <section className="contact-section" id="contact" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+    <section className="contact-section" id="contact" style={{ borderTop: '1px solid rgba(255,255,255,0.06)', overflowX: 'hidden' }}>
       <div className="container-xl">
         {formContent}
       </div>

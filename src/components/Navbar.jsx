@@ -4,9 +4,9 @@ import { ChevronDown, Shield, Lock, Scale, FlaskConical, ShieldCheck, Menu, X, A
 
 const courses = [
   { label: 'SOC + DFIR Specialist',              path: '/soc-dfir',    Icon: Shield },
-  { label: 'IAM Specialist',                     path: '/iam',          Icon: Lock },
-  { label: 'AI Governance & Risk Specialist',    path: '/modules/ai-risk-governance',         Icon: Scale },
   { label: 'Certified AI Evaluation Professional', path: '/caep',       Icon: FlaskConical },
+  { label: 'AI Governance & Risk Specialist',    path: '/modules/ai-risk-governance',         Icon: Scale },
+  { label: 'IAM Specialist',                     path: '/iam',          Icon: Lock },
   { label: 'AI Security Specialist',             path: '/ai-security',  Icon: ShieldCheck },
 ];
 

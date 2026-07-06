@@ -141,21 +141,16 @@ export default function AIGPPage() {
             </div>
 
             {/* Main heading */}
-            <h1 className="aigp-hero-title" style={{ fontWeight: 900, lineHeight: 0.95, marginBottom: 10, color: '#fff', textTransform: 'uppercase' }}>
+            <h1 className="aigp-hero-title" style={{ fontWeight: 900, lineHeight: 0.95, marginBottom: 10, color: '#fff', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
               <span className="aigp-hero-line" style={{ animationDelay: '80ms', display: 'block', fontSize: 'clamp(28px, 4.2vw, 56px)' }}>AI GOVERNANCE &amp;</span>
               <span className="aigp-hero-line" style={{ animationDelay: '200ms', display: 'block', fontSize: 'clamp(28px, 4.2vw, 56px)', color: 'var(--orange)' }}>RISK SPECIALIST</span>
             </h1>
 
             {/* Tagline row */}
-            <div className="aigp-hero-line" style={{ animationDelay: '320ms', display: 'flex', alignItems: 'center', gap: 28, marginBottom: 12, flexWrap: 'wrap' }}>
+            <div className="aigp-hero-line" style={{ animationDelay: '320ms', display: 'flex', alignItems: 'center', gap: 28, marginBottom: 12, flexWrap: 'nowrap', whiteSpace: 'nowrap' }}>
               {[
                 {
-                  icon: (
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5500" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <path d="m9 11 2 2 4-4" />
-                    </svg>
-                  ),
+                  imgSrc: '/assets/Images/govern-ai-icon.png',
                   text: 'Govern AI.'
                 },
                 {
@@ -169,17 +164,14 @@ export default function AIGPPage() {
                   text: 'Manage Risk.'
                 },
                 {
-                  icon: (
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00bcff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <path d="M8 12.5a1.5 1.5 0 0 1 2 0l1 1c.3.3.7.3 1 0l1-1a1.5 1.5 0 0 1 2 0" />
-                    </svg>
-                  ),
+                  imgSrc: '/assets/Images/build-trust-icon.png',
                   text: 'Build Trust.'
                 },
-              ].map(({ icon, text }) => (
+              ].map(({ icon, imgSrc, text }) => (
                 <div key={text} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  {icon}
+                  {imgSrc
+                    ? <img src={imgSrc} alt={text} style={{ width: 34, height: 34, objectFit: 'contain', flexShrink: 0 }} />
+                    : icon}
                   <span style={{ fontSize: 18, fontWeight: 800, color: '#fff', letterSpacing: '-0.3px' }}>{text}</span>
                 </div>
               ))}
@@ -194,61 +186,34 @@ export default function AIGPPage() {
             <div className="aigp-hero-line" style={{ animationDelay: '500ms', height: 1, background: 'rgba(255,255,255,0.09)', marginBottom: 20, width: '88%' }} />
 
             {/* Certification badges */}
-            <div className="aigp-hero-line aigp-cert-badges" style={{ animationDelay: '560ms', display: 'flex', flexWrap: 'wrap', gap: 20, marginBottom: 20, alignItems: 'center' }}>
+            <div className="aigp-hero-line aigp-cert-badges" style={{ animationDelay: '560ms', display: 'flex', flexWrap: 'nowrap', gap: 20, marginBottom: 20, alignItems: 'center', whiteSpace: 'nowrap' }}>
               {[
                 {
-                  icon: (
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00bcff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <path d="m9 11 2 2 4-4" />
-                    </svg>
-                  ),
+                  imgSrc: '/assets/Images/badge-iapp-aigp.png',
                   label: 'IAPP AIGP',
                   sub: 'Certification'
                 },
                 { divider: true },
                 {
-                  icon: (
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff8c42" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M12 2l2.5 2.5L18 4l.5 3.5 3.5.5-1 3 2.5 2.5-2.5 2.5 1 3-3.5.5-.5 3.5-3.5-1-2.5 2.5-2.5-2.5-3.5 1-.5-3.5-3.5-.5 1-3-2.5-2.5 2.5-2.5-1-3 3.5-.5.5-3.5 3.5 1z" />
-                      <circle cx="12" cy="12" r="4.5" />
-                    </svg>
-                  ),
+                  imgSrc: '/assets/Images/badge-iso-42001.png',
                   label: 'ISO 42001',
                   sub: 'AI Management'
                 },
                 { divider: true },
                 {
-                  icon: (
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff8c42" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <path d="M12 8c1.5 1.5 1.5 3.5 0 5-1.5-1.5-1.5-3.5 0-5z" />
-                      <path d="M12 13v2.5" />
-                    </svg>
-                  ),
+                  imgSrc: '/assets/Images/badge-nist-ai-rmf.png',
                   label: 'NIST AI RMF',
                   sub: 'Framework'
                 },
                 { divider: true },
                 {
-                  icon: (
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff8c42" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <circle cx="12" cy="11.5" r="3" />
-                      <path d="M12 7.5v1M12 14.5v1M8.5 9.5l.7.7M14.8 12.8l.7.7M8 11.5h1M15 11.5h1" />
-                    </svg>
-                  ),
+                  imgSrc: '/assets/Images/badge-nist-trustworthy-ai.png',
                   label: 'NIST Trustworthy',
                   sub: 'AI'
                 },
                 { divider: true },
                 {
-                  icon: (
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff8c42" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <path d="m9 11 2 2 4-4" />
-                    </svg>
-                  ),
+                  imgSrc: '/assets/Images/badge-ai-security-frameworks.png',
                   label: 'AI Security',
                   sub: 'Frameworks'
                 },
@@ -264,7 +229,7 @@ export default function AIGPPage() {
                 }
                 return (
                   <div key={item.label + item.sub} style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-                    {item.icon}
+                    <img src={item.imgSrc} alt={item.label} style={{ width: 32, height: 32, objectFit: 'contain', flexShrink: 0 }} />
                     <div>
                       <p style={{ fontSize: 13, fontWeight: 800, color: '#fff', lineHeight: 1.2, margin: 0 }}>{item.label}</p>
                       <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', lineHeight: 1.2, margin: 0 }}>{item.sub}</p>
@@ -371,8 +336,8 @@ export default function AIGPPage() {
       </section>
 
       {/* ── AI GOVERNANCE PROBLEM SECTION ── */}
-      <section className="aigp-section-gov" style={{ background: '#07090f', padding: '52px 0 0', borderTop: '2px solid rgba(255,102,0,0.3)' }}>
-        <div className="aigp-inner-pad" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 40px' }}>
+      <section className="aigp-section-gov" style={{ background: '#07090f', padding: '72px 0 0', borderTop: '2px solid rgba(255,102,0,0.3)' }}>
+        <div className="aigp-inner-pad" style={{ maxWidth: 1500, margin: '0 auto', padding: '0 40px' }}>
 
           {/* Top divider label */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 22, justifyContent: 'center' }}>
@@ -408,99 +373,37 @@ export default function AIGPPage() {
                 color: '#ff5500',
                 title: 'AI RISK',
                 desc: 'Identify, assess and manage AI risks across the lifecycle.',
-                icon: (
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <path d="M11 7 C14 10.5, 34 10.5, 37 7 C39.5 14, 39.5 28, 24 42 C8.5 28, 8.5 14, 11 7 Z" stroke="#ff5500" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M24 14 L34 32 H14 Z" stroke="#ff5500" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="24" y1="19" x2="24" y2="25" stroke="#ff5500" strokeWidth="2.8" strokeLinecap="round" />
-                    <circle cx="24" cy="29" r="1.5" fill="#ff5500" />
-                  </svg>
-                ),
+                imgSrc: '/assets/Images/ai-risk-icon.png',
               },
               {
                 color: '#00d2ff',
                 title: 'AI GOVERNANCE',
                 desc: 'Establish policies, standards and accountability.',
-                icon: (
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <rect x="13" y="10" width="22" height="31" rx="2.5" stroke="#00d2ff" strokeWidth="2.2" />
-                    <path d="M18 10h12" stroke="#00d2ff" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M20 10V7a1.5 1.5 0 011.5-1.5h5A1.5 1.5 0 0128 7v3" stroke="#00d2ff" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M17 18l2 2 4-4" stroke="#00d2ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="25" y1="19" x2="31" y2="19" stroke="#00d2ff" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M17 25l2 2 4-4" stroke="#00d2ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="25" y1="26" x2="31" y2="26" stroke="#00d2ff" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M17 32l2 2 4-4" stroke="#00d2ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="25" y1="33" x2="31" y2="33" stroke="#00d2ff" strokeWidth="2.2" strokeLinecap="round" />
-                  </svg>
-                ),
+                imgSrc: '/assets/Images/ai-governance-icon.png',
               },
               {
                 color: '#8855ff',
                 title: 'AI SECURITY',
                 desc: 'Protect models, data and systems from emerging threats.',
-                icon: (
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <path d="M11 7 C14 10.5, 34 10.5, 37 7 C39.5 14, 39.5 28, 24 42 C8.5 28, 8.5 14, 11 7 Z" stroke="#8855ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <rect x="17" y="24" width="14" height="10" rx="1.5" stroke="#8855ff" strokeWidth="2.2" />
-                    <path d="M20 24v-5a4 4 0 018 0v5" stroke="#8855ff" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M24 28v2" stroke="#8855ff" strokeWidth="1.8" strokeLinecap="round" />
-                    <circle cx="24" cy="27" r="1.2" fill="#8855ff" />
-                  </svg>
-                ),
+                imgSrc: '/assets/Images/aigp-ai-security-icon.png',
               },
               {
                 color: '#00c853',
                 title: 'COMPLIANCE',
                 desc: 'Align with global laws, standards and industry regulations.',
-                icon: (
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <path d="M12 8h12l6 6v24a2 2 0 01-2 2H12a2 2 0 01-2-2V10a2 2 0 012-2z" stroke="#00c853" strokeWidth="2.2" strokeLinejoin="round" />
-                    <path d="M24 8v6h6" stroke="#00c853" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="14" y1="18" x2="20" y2="18" stroke="#00c853" strokeWidth="2" strokeLinecap="round" />
-                    <line x1="14" y1="23" x2="24" y2="23" stroke="#00c853" strokeWidth="2" strokeLinecap="round" />
-                    <line x1="14" y1="28" x2="20" y2="28" stroke="#00c853" strokeWidth="2" strokeLinecap="round" />
-                    <line x1="14" y1="33" x2="18" y2="33" stroke="#00c853" strokeWidth="2" strokeLinecap="round" />
-                    <line x1="22" y1="28" x2="34" y2="40" stroke="#00c853" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M16 30l8-8" stroke="#00c853" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="25" y1="35" x2="33" y2="27" stroke="#00c853" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                ),
+                imgSrc: '/assets/Images/compliance-icon.png',
               },
               {
                 color: '#ffaa00',
                 title: 'RESPONSIBLE AI',
                 desc: 'Build fair, transparent and trustworthy AI systems.',
-                icon: (
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <circle cx="22" cy="26" r="14" stroke="#ffaa00" strokeWidth="2.2" />
-                    <circle cx="22" cy="26" r="8" stroke="#ffaa00" strokeWidth="1.6" />
-                    <circle cx="22" cy="26" r="2.5" fill="#ffaa00" />
-                    <line x1="22" y1="8" x2="22" y2="12" stroke="#ffaa00" strokeWidth="1.6" strokeLinecap="round" />
-                    <line x1="22" y1="40" x2="22" y2="44" stroke="#ffaa00" strokeWidth="1.6" strokeLinecap="round" />
-                    <line x1="4" y1="26" x2="8" y2="26" stroke="#ffaa00" strokeWidth="1.6" strokeLinecap="round" />
-                    <line x1="36" y1="26" x2="40" y2="26" stroke="#ffaa00" strokeWidth="1.6" strokeLinecap="round" />
-                    <line x1="38" y1="10" x2="26" y2="22" stroke="#ffaa00" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M26 17v5h5" stroke="#ffaa00" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <line x1="35" y1="7" x2="39" y2="11" stroke="#ffaa00" strokeWidth="1.6" strokeLinecap="round" />
-                    <line x1="38" y1="10" x2="42" y2="14" stroke="#ffaa00" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
-                ),
+                imgSrc: '/assets/Images/responsible-ai-icon.png',
               },
               {
                 color: '#2299ff',
                 title: 'GLOBAL REGULATIONS',
                 desc: 'Stay ahead of evolving AI policies and regulatory changes.',
-                icon: (
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <circle cx="24" cy="24" r="16" stroke="#2299ff" strokeWidth="2.2" />
-                    <ellipse cx="24" cy="24" rx="8" ry="16" stroke="#2299ff" strokeWidth="1.6" fill="none" />
-                    <line x1="24" y1="8" x2="24" y2="40" stroke="#2299ff" strokeWidth="1.6" />
-                    <line x1="8" y1="24" x2="40" y2="24" stroke="#2299ff" strokeWidth="1.6" />
-                    <path d="M12 16h24" stroke="#2299ff" strokeWidth="1.6" />
-                    <path d="M12 32h24" stroke="#2299ff" strokeWidth="1.6" />
-                  </svg>
-                ),
+                imgSrc: '/assets/Images/global-regulations-icon.png',
               },
             ].map((card) => (
               <div
@@ -521,28 +424,32 @@ export default function AIGPPage() {
                 {hoveredGovCard === card.title && (
                   <div style={{ position: 'absolute', left: 0, right: 0, height: 2, background: `linear-gradient(to right, transparent, ${card.color}, transparent)`, top: '-2px', zIndex: 3, animation: 'aigpScanLine 1.1s ease forwards' }} />
                 )}
-                <div style={{ marginBottom: 14, display: 'flex', justifyContent: 'center', alignItems: 'center', height: 48 }}>{card.icon}</div>
-                <p style={{ fontSize: 11, fontWeight: 900, color: '#fff', letterSpacing: '0.8px', textTransform: 'uppercase', marginBottom: 8, marginTop: 0 }}>{card.title}</p>
-                <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', lineHeight: 1.65, margin: 0 }}>{card.desc}</p>
+                <div style={{ marginBottom: 18, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', height: 84, paddingTop: 4 }}>
+                  <img src={card.imgSrc} alt={card.title} style={{ width: 84, height: 84, objectFit: 'contain', flexShrink: 0 }} />
+                </div>
+                <p style={{ fontSize: 13, fontWeight: 900, color: '#fff', letterSpacing: '0.8px', textTransform: 'uppercase', marginBottom: 10, marginTop: 0 }}>{card.title}</p>
+                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', lineHeight: 1.65, margin: 0 }}>{card.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="aigp-prob-bar-outer" style={{ marginTop: 16, background: '#0a0c11', borderTop: '1px solid rgba(255,102,0,0.25)', padding: '0 40px' }}>
-          <div className="aigp-prob-bar" style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'stretch', minHeight: 64 }}>
-
-            {/* Left — Unlike Traditional (orange tint bg) */}
-            <div className="aigp-prob-bar-left" style={{
-              display: 'flex', alignItems: 'center', gap: 12,
-              paddingRight: 28, paddingTop: 14, paddingBottom: 14,
-              borderRight: '1px solid rgba(255,102,0,0.2)',
-              flexShrink: 0,
-              background: 'rgba(255,80,0,0.08)',
-              marginLeft: -40, paddingLeft: 40,
+        <div className="aigp-prob-bar-outer" style={{ marginTop: 24, padding: '0 40px' }}>
+          <div className="aigp-inner-pad" style={{ maxWidth: 1500, margin: '0 auto' }}>
+            <div className="aigp-prob-bar" style={{ 
+              display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', minHeight: 76,
+              background: '#0a0c11', border: '1px solid rgba(255,102,0,0.25)', borderRadius: 10, overflow: 'hidden'
             }}>
-              <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+
+              {/* Left — Unlike Traditional (orange tint bg) */}
+              <div className="aigp-prob-bar-left" style={{
+                display: 'flex', alignItems: 'center', gap: 12,
+                padding: '14px 32px',
+                borderRight: '1px solid rgba(255,102,0,0.2)',
+                background: 'rgba(255,80,0,0.08)',
+              }}>
+              <svg width="48" height="48" viewBox="0 0 34 34" fill="none">
                 <circle cx="9" cy="14" r="3.5" stroke="#ff6600" strokeWidth="1.6" fill="rgba(255,102,0,0.1)" />
                 <path d="M3 26c0-3 2-5 6-5" stroke="#ff6600" strokeWidth="1.6" strokeLinecap="round" />
                 <circle cx="25" cy="14" r="3.5" stroke="#ff6600" strokeWidth="1.6" fill="rgba(255,102,0,0.1)" />
@@ -551,56 +458,51 @@ export default function AIGPPage() {
                 <path d="M9 25c0-4 3.5-7 8-7s8 3 8 7" stroke="#ff6600" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
               <div>
-                <p style={{ fontSize: 10, fontWeight: 900, color: '#ff6600', letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1.4 }}>UNLIKE TRADITIONAL</p>
-                <p style={{ fontSize: 10, fontWeight: 900, color: '#ff6600', letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1.4 }}>GOVERNANCE PROGRAMS</p>
+                <p style={{ fontSize: 14, fontWeight: 900, color: '#ff6600', letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1.4, margin: 0 }}>UNLIKE TRADITIONAL</p>
+                <p style={{ fontSize: 14, fontWeight: 900, color: '#ff6600', letterSpacing: '1px', textTransform: 'uppercase', lineHeight: 1.4, margin: 0 }}>GOVERNANCE PROGRAMS</p>
               </div>
             </div>
 
             {/* Center */}
-            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 32px', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
-              <p style={{ fontSize: 15, fontWeight: 900, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.35, textAlign: 'center' }}>
-                LEARN AI GOVERNANCE THROUGH REAL BUSINESS SCENARIOS
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '14px 32px', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
+              <p style={{ fontSize: 16, fontWeight: 900, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.4, margin: 0 }}>
+                LEARN AI GOVERNANCE THROUGH
+              </p>
+              <p style={{ fontSize: 16, fontWeight: 900, color: '#fff', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.4, margin: 0 }}>
+                REAL BUSINESS SCENARIOS
               </p>
             </div>
 
             {/* Right */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, paddingLeft: 28, flexShrink: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, padding: '14px 32px' }}>
               {[
-                { label: 'Real Policies', icon: (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <rect x="5" y="4" width="10" height="13" rx="1.5" stroke="#ff6600" strokeWidth="1.5" />
-                    <path d="M8 4V3a1 1 0 011-1h2a1 1 0 011 1v1" stroke="#ff6600" strokeWidth="1.5" strokeLinecap="round" />
-                    <path d="M8 8.5l1.5 1.5 3-3" stroke="#ff6600" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )},
+                { label: 'Real Policies', imgSrc: '/assets/Images/real-policies-icon.png' },
                 { label: 'Real Risks', icon: (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <svg width="28" height="28" viewBox="0 0 20 20" fill="none">
                     <path d="M10 3L17 15H3L10 3Z" stroke="#ff6600" strokeWidth="1.5" strokeLinejoin="round" />
                     <line x1="10" y1="7" x2="10" y2="11" stroke="#ff6600" strokeWidth="1.5" strokeLinecap="round" />
                     <circle cx="10" cy="13.2" r="0.8" fill="#ff6600" />
                   </svg>
                 )},
-                { label: 'Real Decisions', icon: (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M10 3c-3.3-0.5-5.8 0.5-6 1.5v5.5c0 4.2 3.2 8 6 9 2.8-1 6-4.8 6-9V4.5c-.2-1-2.7-2-6-1.5z" stroke="#ff6600" strokeWidth="1.5" strokeLinejoin="round" />
-                    <path d="M7.5 10l1.8 1.8 3.2-3.2" stroke="#ff6600" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )},
-              ].map(({ label, icon }, i) => (
-                <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  {i > 0 && <div style={{ width: 1, height: 24, background: 'rgba(255,255,255,0.1)', margin: '0 10px' }} />}
-                  {icon}
-                  <span style={{ fontSize: 12, fontWeight: 600, color: '#ffffff', whiteSpace: 'nowrap' }}>{label}</span>
+                { label: 'Real Decisions', imgSrc: '/assets/Images/real-decisions-icon.png' },
+              ].map(({ label, icon, imgSrc }, i) => (
+                <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  {i > 0 && <div style={{ width: 1, height: 32, background: 'rgba(255,255,255,0.1)', margin: '0 12px' }} />}
+                  {imgSrc
+                    ? <img src={imgSrc} alt={label} style={{ width: 28, height: 28, objectFit: 'contain', flexShrink: 0 }} />
+                    : icon}
+                  <span style={{ fontSize: 14, fontWeight: 700, color: '#ffffff', whiteSpace: 'nowrap' }}>{label}</span>
                 </div>
               ))}
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
       {/* ── FRAMEWORKS SECTION ── */}
-      <section className="aigp-section-fw" style={{ background: '#07090f', padding: '52px 0 0', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="aigp-inner-pad" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 40px' }}>
+      <section className="aigp-section-fw" style={{ background: '#07090f', padding: '72px 0 0', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div className="aigp-inner-pad" style={{ maxWidth: 1500, margin: '0 auto', padding: '0 40px' }}>
 
           {/* Heading */}
           <div ref={frameworkRef} style={{ textAlign: 'center', marginBottom: 36 }}>
@@ -743,8 +645,8 @@ export default function AIGPPage() {
                     />
                   )}
                 </div>
-                <p style={{ fontSize: 11, fontWeight: 900, color: card.titleColor, letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 8, lineHeight: 1.3, textAlign: 'center', width: '100%' }}>{card.title}</p>
-                <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.48)', lineHeight: 1.65, textAlign: 'center', width: '100%' }}>{card.desc}</p>
+                <p style={{ fontSize: 13, fontWeight: 900, color: card.titleColor, letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: 10, lineHeight: 1.3, textAlign: 'center', width: '100%' }}>{card.title}</p>
+                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', lineHeight: 1.65, textAlign: 'center', width: '100%' }}>{card.desc}</p>
 
                 {/* Bottom highlight line */}
                 <div style={{
@@ -763,25 +665,25 @@ export default function AIGPPage() {
         </div>
 
         {/* Bottom bar */}
-        <div className="aigp-fw-bar-outer" style={{ marginTop: 16, background: '#0a0c11', borderTop: '1px solid rgba(255,102,0,0.2)', padding: '0 40px' }}>
-          <div className="aigp-fw-bar" style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', minHeight: 58 }}>
+        <div style={{ background: '#07090f', borderTop: '1px solid rgba(255,102,0,0.25)' }}>
+          <div style={{ maxWidth: 1500, margin: '0 auto', padding: '0 40px', display: 'flex', alignItems: 'center', minHeight: 72 }}>
 
             {/* Left — shield + text */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <svg width="38" height="38" viewBox="0 0 28 28" fill="none">
                 <path d="M14 2L3 7v8c0 6.5 4.8 12.5 11 14.5 6.2-2 11-8 11-14.5V7L14 2Z" fill="rgba(255,102,0,0.15)" stroke="#ff6600" strokeWidth="1.6" strokeLinejoin="round"/>
                 <path d="M9 14l3.5 3.5 6.5-6.5" stroke="#ff6600" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              <p style={{ fontSize: 13, fontWeight: 800, color: '#fff', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+              <p style={{ fontSize: 16, fontWeight: 800, color: '#fff', letterSpacing: '1.5px', textTransform: 'uppercase', margin: 0, whiteSpace: 'nowrap' }}>
                 STANDARDS-BASED.&nbsp;&nbsp;PRACTICAL.&nbsp;&nbsp;GLOBALLY RECOGNIZED.
               </p>
             </div>
 
             {/* Divider */}
-            <div className="aigp-fw-bar-divider" style={{ width: 1, height: 30, background: 'rgba(255,255,255,0.1)', flexShrink: 0, margin: '0 16px' }} />
+            <div style={{ width: 1, height: 32, background: 'rgba(255,255,255,0.12)', flexShrink: 0, margin: '0 24px' }} />
 
             {/* Right */}
-            <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)' }}>
+            <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.45)', margin: 0 }}>
               Build expertise that organizations trust.
             </p>
           </div>
@@ -790,7 +692,7 @@ export default function AIGPPage() {
 
       {/* ── PART 1: 6 MODULES PROGRESSIVE MASTERY ── */}
       <section className="aigp-section-pad aigp-section-modules" style={{ background: '#060810', padding: '52px 0 48px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="aigp-modules-inner aigp-inner-pad" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 40px', display: 'flex', alignItems: 'center', gap: 52 }}>
+        <div className="aigp-modules-inner aigp-inner-pad" style={{ maxWidth: 1500, margin: '0 auto', padding: '0 40px', display: 'flex', alignItems: 'center', gap: 52 }}>
 
           {/* Left heading */}
           <div ref={moduleRef} className="aigp-modules-heading" style={{ flexShrink: 0, minWidth: 185 }}>
@@ -814,178 +716,15 @@ export default function AIGPPage() {
 
           {/* Right: Timeline */}
           <div style={{ flex: 1, position: 'relative' }}>
-            <div className="aigp-modules-connector" style={{ position: 'absolute', top: 41, left: '8%', right: '8%', borderTop: '1.5px dashed rgba(255,255,255,0.15)', zIndex: 0 }} />
+            <div className="aigp-modules-connector" style={{ position: 'absolute', top: 52, left: '8%', right: '8%', borderTop: '1.5px dashed rgba(255,255,255,0.15)', zIndex: 0 }} />
             <div className="aigp-modules-steps aigp-grid-6" style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 12 }}>
               {[
-                { 
-                  num: '01', 
-                  c: '#2196f3', // Blue
-                  lines: ['Foundational', 'Concepts of AI'],
-                  icon: (
-                    <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
-                      {/* Left half - Brain Outline with 4 Lobe Curves */}
-                      <path 
-                        d="M16 7.5 C12.5 7.5, 10.5 9.5, 10.5 11.5 C9 12, 9 14, 10 15 C8.5 16, 8.5 18.5, 10 19.5 C9.5 21, 11 24.5, 14.5 24.5 C15.2 24.5, 15.8 24.2, 16 23.8" 
-                        stroke="#2196f3" 
-                        strokeWidth="1.2" 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round"
-                      />
-                      {/* Left inner circle node */}
-                      <path d="M16 16 H13" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round"/>
-                      <circle cx="11.5" cy="16" r="1.5" stroke="#2196f3" strokeWidth="1.2" fill="none"/>
-                      {/* Left inner curves */}
-                      <path d="M16 12.5 C14.5 12.5, 13.5 13.5, 13.5 14.5" stroke="#2196f3" strokeWidth="1.0" strokeLinecap="round" fill="none"/>
-                      <path d="M16 19.5 C14.5 19.5, 13.5 18.5, 13.5 17.5" stroke="#2196f3" strokeWidth="1.0" strokeLinecap="round" fill="none"/>
-                      {/* Center vertical divider */}
-                      <path d="M16 6.5 V25.5" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round"/>
-                      {/* Right top circle + tail */}
-                      <circle cx="18.5" cy="9" r="1.2" stroke="#2196f3" strokeWidth="1.2" fill="none"/>
-                      <path d="M18.5 10.2 C18.5 11.5, 17.2 12, 16 12" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round"/>
-                      {/* Right upper track with tick mark */}
-                      <path d="M16 14.5 H18.5 L21 12 H22.5" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                      <circle cx="24" cy="12" r="1.2" stroke="#2196f3" strokeWidth="1.2" fill="none"/>
-                      <path d="M17.5 13 V16" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round"/>
-                      {/* Right mid track */}
-                      <path d="M16 17 H24.5" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round"/>
-                      <circle cx="26" cy="17" r="1.2" stroke="#2196f3" strokeWidth="1.2" fill="none"/>
-                      {/* Right lower track with tick mark */}
-                      <path d="M16 19.5 H18.5 L21 22 H22.5" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                      <circle cx="24" cy="22" r="1.2" stroke="#2196f3" strokeWidth="1.2" fill="none"/>
-                      <path d="M17.5 18 V21" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round"/>
-                      {/* Right bottom circle + tail */}
-                      <circle cx="18.5" cy="25" r="1.2" stroke="#2196f3" strokeWidth="1.2" fill="none"/>
-                      <path d="M18.5 23.8 C18.5 22.5, 17.2 22, 16 22" stroke="#2196f3" strokeWidth="1.2" strokeLinecap="round"/>
-                    </svg>
-                  )
-                },
-                { 
-                  num: '02', 
-                  c: '#00bcd4', // Teal/Cyan
-                  lines: ['AI Risks, Harms &', 'Ethical Considerations'],
-                  icon: (
-                    <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
-                      <path 
-                        d="M16 4 L5 9 v8 C5 23.5, 10.5 28, 16 29 C21.5 28, 27 23.5, 27 17 V9 Z" 
-                        stroke="#00bcd4" 
-                        strokeWidth="1.2" 
-                        strokeLinejoin="round" 
-                        fill="rgba(0,188,212,0.06)"
-                      />
-                      <polygon points="16,11.5 10.5,21 21.5,21" stroke="#00bcd4" strokeWidth="1.2" fill="none" strokeLinejoin="round" />
-                      <line x1="16" y1="14.5" x2="16" y2="18" stroke="#00bcd4" strokeWidth="1.2" strokeLinecap="round" />
-                      <circle cx="16" cy="19.8" r="0.8" fill="#00bcd4" />
-                    </svg>
-                  )
-                },
-                { 
-                  num: '03', 
-                  c: '#9c27b0', // Purple
-                  lines: ['AI Risk Management', 'Frameworks'],
-                  icon: (
-                    <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
-                      {/* Clipboard outline with gaps for top clip and bottom-right magnifier */}
-                      <path 
-                        d="M 12 7 H 9 A 2 2 0 0 0 7 9 V 24 A 2 2 0 0 0 9 26 H 18 M 22 18 V 9 A 2 2 0 0 0 20 7 H 17" 
-                        stroke="#9c27b0" 
-                        strokeWidth="1.2" 
-                        strokeLinecap="round" 
-                      />
-                      {/* Top clip */}
-                      <path d="M 10.5 7.5 H 19.5" stroke="#9c27b0" strokeWidth="1.2" strokeLinecap="round" />
-                      <path d="M 13 7.5 V 5.5 C 13 4.5, 17 4.5, 17 5.5 V 7.5" stroke="#9c27b0" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                      {/* Top horizontal text line */}
-                      <line x1="10" y1="10.5" x2="20" y2="10.5" stroke="#9c27b0" strokeWidth="1.2" strokeLinecap="round" />
-                      {/* Line chart with circles */}
-                      <path d="M10 19 L13 14.5 L16 17.5 L20.5 12.5" stroke="#9c27b0" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                      <circle cx="10" cy="19" r="1.0" fill="#9c27b0" />
-                      <circle cx="13" cy="14.5" r="1.0" fill="#9c27b0" />
-                      <circle cx="16" cy="17.5" r="1.0" fill="#9c27b0" />
-                      <circle cx="20.5" cy="12.5" r="1.0" fill="#9c27b0" />
-                      {/* Bottom-left vertical bars */}
-                      <line x1="10.5" y1="21.5" x2="10.5" y2="24" stroke="#9c27b0" strokeWidth="1.8" strokeLinecap="round" />
-                      <line x1="13.5" y1="23.0" x2="13.5" y2="24" stroke="#9c27b0" strokeWidth="1.8" strokeLinecap="round" />
-                      {/* Magnifying glass */}
-                      <circle cx="21.5" cy="20.5" r="3.5" stroke="#9c27b0" strokeWidth="1.2" fill="#060810" />
-                      <line x1="24" y1="23" x2="27.5" y2="26.5" stroke="#9c27b0" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                  )
-                },
-                { 
-                  num: '04', 
-                  c: '#ff6600', // Orange
-                  lines: ['AI Governance,', 'Policy & Regulatory', 'Landscape'],
-                  icon: (
-                    <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
-                      <line x1="16" y1="6" x2="16" y2="24" stroke="#ff6600" strokeWidth="1.2" strokeLinecap="round" />
-                      <path d="M12 24 h8" stroke="#ff6600" strokeWidth="1.2" strokeLinecap="round" />
-                      <line x1="7" y1="10" x2="25" y2="10" stroke="#ff6600" strokeWidth="1.2" strokeLinecap="round" />
-                      <path d="M7 10 L4 17 h6 Z" stroke="#ff6600" strokeWidth="1.2" strokeLinejoin="round" fill="rgba(255,102,0,0.06)" />
-                      <path d="M25 10 L22 17 h6 Z" stroke="#ff6600" strokeWidth="1.2" strokeLinejoin="round" fill="rgba(255,102,0,0.06)" />
-                      <circle cx="16" cy="6" r="1" fill="#ff6600" />
-                    </svg>
-                  )
-                },
-                { 
-                  num: '05', 
-                  c: '#4caf50', // Green
-                  lines: ['AI Security &', 'Cyber AI Profile'],
-                  icon: (
-                    <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
-                      <path 
-                        d="M16 4 L5 9 v8 C5 23.5, 10.5 28, 16 29 C21.5 28, 27 23.5, 27 17 V9 Z" 
-                        stroke="#4caf50" 
-                        strokeWidth="1.2" 
-                        strokeLinejoin="round" 
-                        fill="rgba(76,175,80,0.06)"
-                      />
-                      {/* Solid padlock body */}
-                      <rect x="12.5" y="17.5" width="7" height="6" rx="1.2" fill="#4caf50" />
-                      {/* Shackle outline */}
-                      <path d="M13.5 17.5 v-2.2 a2.5 2.5 0 0 1 5 0 v 2.2" stroke="#4caf50" strokeWidth="1.2" strokeLinecap="round" />
-                      {/* Cutout keyhole */}
-                      <circle cx="16" cy="19.5" r="0.8" fill="#060810" />
-                      <path d="M16 19.5 v2.2" stroke="#060810" strokeWidth="1.2" strokeLinecap="round" />
-                    </svg>
-                  )
-                },
-                { 
-                  num: '06', 
-                  c: '#ffb300', // Yellow/Gold
-                  lines: ['Exam Preparation &', 'Practical Application'],
-                  icon: (
-                    <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
-                      <path 
-                        d="M16 6.5 L18.5 8 L21.5 7.5 L22.5 10.5 L25.5 11 L25 14 L27 16 L25 18 L25.5 21 L22.5 21.5 L21.5 24.5 L18.5 24 L16 25.5 L13.5 24 L10.5 24.5 L9.5 21.5 L6.5 21 L7 18 L5 16 L7 14 L6.5 11 L9.5 10.5 L10.5 7.5 L13.5 8 Z" 
-                        stroke="#ffb300" 
-                        strokeWidth="1.2" 
-                        fill="rgba(255,179,0,0.06)" 
-                        strokeLinejoin="round" 
-                      />
-                      <path 
-                        d="M12.5 15.5 L15 18 L19.5 13" 
-                        stroke="#ffb300" 
-                        strokeWidth="1.6" 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                      />
-                      <path 
-                        d="M 11 21 L 8 28.5 L 11 26.5 L 13.5 28 L 14.5 21" 
-                        stroke="#ffb300" 
-                        strokeWidth="1.2" 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                      />
-                      <path 
-                        d="M 21 21 L 24 28.5 L 21 26.5 L 18.5 28 L 17.5 21" 
-                        stroke="#ffb300" 
-                        strokeWidth="1.2" 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                      />
-                    </svg>
-                  )
-                },
+                { num: '01', c: '#2196f3', lines: ['Foundational', 'Concepts of AI'],                    iconPath: '/assets/Images/aigp-module-01-icon.png' },
+                { num: '02', c: '#00bcd4', lines: ['AI Risks, Harms &', 'Ethical Considerations'],       iconPath: '/assets/Images/aigp-module-02-icon.png' },
+                { num: '03', c: '#9c27b0', lines: ['AI Risk Management', 'Frameworks'],                  iconPath: '/assets/Images/aigp-module-03-icon.png' },
+                { num: '04', c: '#ff6600', lines: ['AI Governance,', 'Policy & Regulatory', 'Landscape'],iconPath: '/assets/Images/aigp-module-04-icon.png' },
+                { num: '05', c: '#4caf50', lines: ['AI Security &', 'Cyber AI Profile'],                 iconPath: '/assets/Images/aigp-module-05-icon.png' },
+                { num: '06', c: '#ffb300', lines: ['Exam Preparation &', 'Practical Application'],       iconPath: '/assets/Images/aigp-module-06-icon.png' },
               ].map((step, index) => (
                 <div
                   key={step.num}
@@ -1001,22 +740,23 @@ export default function AIGPPage() {
                 >
                   <div style={{ position: 'relative', marginBottom: 16 }}>
                     <div style={{
-                      width: 82, height: 82, borderRadius: '50%',
+                      width: 104, height: 104, borderRadius: '50%',
                       background: hoveredModule === step.num ? '#0e111a' : '#060810',
                       border: `1.5px solid ${step.c}`,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      overflow: 'hidden',
                       transform: hoveredModule === step.num ? 'scale(1.08)' : 'scale(1)',
                       boxShadow: hoveredModule === step.num ? `0 0 20px ${step.c}44` : 'none',
                       transition: 'all 0.26s cubic-bezier(0.22, 1, 0.36, 1)',
                     }}>
-                      {step.icon}
+                      <img src={step.iconPath} alt={step.lines[0]} style={{ width: 82, height: 82, objectFit: 'contain' }} />
                     </div>
                     {/* Boundary connection dots */}
                     {index > 0 && (
                       <div style={{
                         position: 'absolute',
                         left: -3,
-                        top: 41,
+                        top: 52,
                         transform: 'translateY(-50%)',
                         width: 5,
                         height: 5,
@@ -1031,7 +771,7 @@ export default function AIGPPage() {
                       <div style={{
                         position: 'absolute',
                         right: -3,
-                        top: 41,
+                        top: 52,
                         transform: 'translateY(-50%)',
                         width: 5,
                         height: 5,
@@ -1064,7 +804,7 @@ export default function AIGPPage() {
                   </div>
                   {/* Label with forced multi-line breaks */}
                   <p style={{ 
-                    fontSize: 11, 
+                    fontSize: 13, 
                     fontWeight: 700, 
                     color: hoveredModule === step.num ? '#fff' : 'rgba(255,255,255,0.65)', 
                     lineHeight: 1.45, 
@@ -1083,7 +823,7 @@ export default function AIGPPage() {
 
       {/* ── PART 2: LEARN THROUGH REAL-WORLD SCENARIOS ── */}
       <section className="aigp-section-scenarios" style={{ background: '#07090f', padding: '40px 0 0', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="aigp-inner-pad" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 40px' }}>
+        <div className="aigp-inner-pad" style={{ maxWidth: 1500, margin: '0 auto', padding: '0 40px' }}>
 
           {/* Heading with orange rules and dots */}
           <div ref={scenarioRef} className="aigp-scenario-heading" style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 28, justifyContent: 'center',
@@ -1094,7 +834,7 @@ export default function AIGPPage() {
               <div style={{ height: 1.5, background: 'linear-gradient(90deg, transparent, #ff6600)', flex: 1 }} />
               <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#ff6600' }} />
             </div>
-            <span style={{ fontSize: 'clamp(14px, 1.8vw, 22px)', fontWeight: 800, color: '#fff', textTransform: 'uppercase', letterSpacing: '1px', textAlign: 'center', whiteSpace: 'nowrap' }}>
+            <span className="aigp-scenario-title" style={{ fontSize: 'clamp(14px, 1.8vw, 22px)', fontWeight: 800, color: '#fff', textTransform: 'uppercase', letterSpacing: '1px', textAlign: 'center', whiteSpace: 'nowrap' }}>
               LEARN THROUGH <span style={{ color: '#ff6600' }}>REAL-WORLD AI GOVERNANCE SCENARIOS</span>
             </span>
             <div style={{ display: 'flex', alignItems: 'center', flex: 1, gap: 8 }}>
@@ -1110,7 +850,7 @@ export default function AIGPPage() {
                 c: '#3b82f6', 
                 title: ['EU AI ACT', 'COMPLIANCE'],
                 icon: (
-                  <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+                  <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
                     {/* Document */}
                     <path 
                       d="M16 10 H28 L34 16 V38 C34 39.5, 32.5 41, 31 41 H16 C14.5 41, 13 39.5, 13 38 V13 C13 11.5, 14.5 10, 16 10 Z" 
@@ -1148,7 +888,7 @@ export default function AIGPPage() {
                 c: '#00bcd4', // Teal/Cyan matching image
                 title: ['AI RISK', 'ASSESSMENT'],
                 icon: (
-                  <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+                  <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
                     <circle cx="21" cy="21" r="10" stroke="#00bcd4" strokeWidth="1.6" fill="none" />
                     <line x1="28" y1="28" x2="37" y2="37" stroke="#00bcd4" strokeWidth="2.2" strokeLinecap="round" />
                     <polygon points="21,14.5 16.5,23.5 25.5,23.5" stroke="#00bcd4" strokeWidth="1.3" fill="none" strokeLinejoin="round" />
@@ -1161,7 +901,7 @@ export default function AIGPPage() {
                 c: '#9c27b0', // Purple matching image
                 title: ['AI POLICY', 'CREATION'],
                 icon: (
-                  <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+                  <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
                     <path 
                       d="M16 10 H28 L34 16 V38 C34 39.5, 32.5 41, 31 41 H16 C14.5 41, 13 39.5, 13 38 V13 C13 11.5, 14.5 10, 16 10 Z" 
                       stroke="#9c27b0" 
@@ -1182,7 +922,7 @@ export default function AIGPPage() {
                 c: '#ff6600', // Orange matching image
                 title: ['AI INCIDENT', 'RESPONSE'],
                 icon: (
-                  <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+                  <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
                     <path 
                       d="M24 6 L8 13 V25 C8 34, 15.5 40.5 24 42 C32.5 40.5 40 34 40 25 V13 Z" 
                       stroke="#ff6600" 
@@ -1199,7 +939,7 @@ export default function AIGPPage() {
                 c: '#4caf50', // Green matching image
                 title: ['AI SECURITY', 'GOVERNANCE'],
                 icon: (
-                  <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+                  <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
                     <path 
                       d="M24 6 L8 13 V25 C8 34, 15.5 40.5 24 42 C32.5 40.5 40 34 40 25 V13 Z" 
                       stroke="#4caf50" 
@@ -1226,7 +966,7 @@ export default function AIGPPage() {
                 c: '#ffb300', // Gold/Yellow matching image
                 title: ['BOARD LEVEL', 'AI STRATEGY'],
                 icon: (
-                  <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+                  <svg width="64" height="64" viewBox="0 0 48 48" fill="none">
                     {/* Center Person */}
                     <circle cx="24" cy="17" r="4.5" stroke="#ffb300" strokeWidth="1.8" fill="none" />
                     <path d="M15 32 C15 27.5, 19 24.5, 24 24.5 S33 27.5, 33 32" stroke="#ffb300" strokeWidth="1.8" strokeLinecap="round" />
@@ -1260,7 +1000,7 @@ export default function AIGPPage() {
                   <div style={{ position: 'absolute', left: 0, right: 0, height: 2, background: `linear-gradient(to right, transparent, ${card.c}, transparent)`, top: '-2px', zIndex: 3, animation: 'aigpScanLine 1.1s ease forwards' }} />
                 )}
                 <div style={{ marginBottom: 16, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{card.icon}</div>
-                <p style={{ fontSize: 11, fontWeight: 800, color: '#fff', letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.45 }}>
+                <p style={{ fontSize: 13, fontWeight: 800, color: '#fff', letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.45 }}>
                   {card.title.map((line) => (
                     <span key={line} style={{ display: 'block' }}>{line}</span>
                   ))}
@@ -1275,7 +1015,7 @@ export default function AIGPPage() {
               { 
                 label: 'REAL CASE STUDIES', 
                 icon: (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <svg width="28" height="28" viewBox="0 0 20 20" fill="none">
                     <circle cx="10" cy="10" r="8" stroke="#ff6600" strokeWidth="1.5" />
                     <circle cx="10" cy="10" r="5" stroke="#ff6600" strokeWidth="1.5" />
                     <circle cx="10" cy="10" r="2" fill="#ff6600" />
@@ -1286,7 +1026,7 @@ export default function AIGPPage() {
               { 
                 label: 'REAL POLICIES', 
                 icon: (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <svg width="28" height="28" viewBox="0 0 20 20" fill="none">
                     <rect x="4" y="3" width="12" height="14" rx="1.5" stroke="#ff6600" strokeWidth="1.5" />
                     <line x1="7" y1="7" x2="13" y2="7" stroke="#ff6600" strokeWidth="1.5" strokeLinecap="round" />
                     <line x1="7" y1="10" x2="13" y2="10" stroke="#ff6600" strokeWidth="1.5" strokeLinecap="round" />
@@ -1297,7 +1037,7 @@ export default function AIGPPage() {
               { 
                 label: 'REAL RISKS', 
                 icon: (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <svg width="28" height="28" viewBox="0 0 20 20" fill="none">
                     <polygon points="10,3 3,16 17,16" stroke="#ff6600" strokeWidth="1.5" strokeLinejoin="round" />
                     <line x1="10" y1="7" x2="10" y2="12" stroke="#ff6600" strokeWidth="1.8" strokeLinecap="round" />
                     <circle cx="10" cy="14" r="0.9" fill="#ff6600" />
@@ -1307,16 +1047,16 @@ export default function AIGPPage() {
               { 
                 label: 'REAL DECISIONS', 
                 icon: (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <svg width="28" height="28" viewBox="0 0 20 20" fill="none">
                     <circle cx="10" cy="10" r="8" stroke="#ff6600" strokeWidth="1.5" />
                     <path d="M7 10 L9 12 L13.5 7.5" stroke="#ff6600" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 )
               },
             ].map(({ label, icon }, i) => (
-              <div key={label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '16px 0', borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.07)' : 'none' }}>
+              <div key={label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '20px 0', borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.07)' : 'none' }}>
                 {icon}
-                <span style={{ fontSize: 11, fontWeight: 800, color: '#fff', letterSpacing: '0.8px', textTransform: 'uppercase' }}>{label}</span>
+                <span style={{ fontSize: 13, fontWeight: 800, color: '#fff', letterSpacing: '0.8px', textTransform: 'uppercase' }}>{label}</span>
               </div>
             ))}
           </div>
@@ -1325,7 +1065,7 @@ export default function AIGPPage() {
 
       {/* ── PART 3: DESIGNED FOR FUTURE AI LEADERS ── */}
       <section className="aigp-section-audience" style={{ background: '#07090f', padding: '36px 0 40px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="aigp-inner-pad" style={{ maxWidth: 1200, margin: '0 auto', padding: '0 40px' }}>
+        <div className="aigp-inner-pad" style={{ maxWidth: 1500, margin: '0 auto', padding: '0 40px' }}>
 
           {/* Centered heading with blue rules and dots */}
           <div ref={audienceRef} className="aigp-audience-heading" style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 28, justifyContent: 'center',
@@ -1353,7 +1093,7 @@ export default function AIGPPage() {
                 rgb: '59,130,246', 
                 title: ['SENIOR', 'PROFESSIONALS'],
                 icon: (
-                  <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                  <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
                     <circle cx="16" cy="11" r="5" stroke="#3b82f6" strokeWidth="1.6" />
                     <path d="M7 25c0-4.5 4-7.5 9-7.5s9 3 9 7.5" stroke="#3b82f6" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
@@ -1364,7 +1104,7 @@ export default function AIGPPage() {
                 rgb: '0,188,212', 
                 title: ['CYBERSECURITY &', 'PRIVACY', 'PROFESSIONALS'],
                 icon: (
-                  <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                  <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
                     <path d="M16 6 L7 10.5 V18.5 C7 24.5, 12 28.5, 16 30 C20 28.5, 25 24.5, 25 18.5 V10.5 Z" stroke="#00bcd4" strokeWidth="1.4" strokeLinejoin="round" />
                     <circle cx="16" cy="14" r="2.5" stroke="#00bcd4" strokeWidth="1.4" />
                     <path d="M11 22c0-2.5 2.2-4 5-4s5 1.5 5 4" stroke="#00bcd4" strokeWidth="1.4" strokeLinecap="round" />
@@ -1376,7 +1116,7 @@ export default function AIGPPage() {
                 rgb: '156,39,176', 
                 title: ['COMPLIANCE & RISK', 'PROFESSIONALS'],
                 icon: (
-                  <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                  <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
                     <rect x="9" y="8" width="14" height="18" rx="1.5" stroke="#9c27b0" strokeWidth="1.4" fill="none" />
                     <path d="M13.5 8 V6.5 C13.5 5.8, 18.5 5.8, 18.5 6.5 V8" stroke="#9c27b0" strokeWidth="1.4" strokeLinecap="round" />
                     <path d="M11 13 L12.5 14.5 L15.5 11.5" stroke="#9c27b0" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -1393,7 +1133,7 @@ export default function AIGPPage() {
                 rgb: '255,102,0', 
                 title: ['MID-CAREER', 'PROFESSIONALS'],
                 icon: (
-                  <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                  <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
                     <rect x="8" y="12" width="16" height="12" rx="2" stroke="#ff6600" strokeWidth="1.4" fill="none" />
                     <path d="M12 12 V9.5 C12 8.5, 20 8.5, 20 9.5 V12" stroke="#ff6600" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                     <line x1="8" y1="17.5" x2="24" y2="17.5" stroke="#ff6600" strokeWidth="1.4" />
@@ -1406,6 +1146,7 @@ export default function AIGPPage() {
                 key={card.title.join(' ')}
                 onMouseEnter={() => setHoveredAudience(card.title.join(' '))}
                 onMouseLeave={() => setHoveredAudience(null)}
+                className="aigp-audience-card"
                 style={{
                   background: '#070a0f',
                   border: `1.5px solid ${hoveredAudience === card.title.join(' ') ? card.c : 'rgba(255,255,255,0.06)'}`,
@@ -1415,8 +1156,8 @@ export default function AIGPPage() {
                   transition: 'all 0.26s cubic-bezier(0.22, 1, 0.36, 1)', cursor: 'default',
                 }}
               >
-                <div style={{
-                  width: 52, height: 52, borderRadius: '50%',
+                <div className="aigp-audience-icon" style={{
+                  width: 64, height: 64, borderRadius: '50%',
                   background: `rgba(${card.rgb},${hoveredAudience === card.title.join(' ') ? '0.14' : '0.04'})`,
                   border: `1.5px solid ${card.c}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
@@ -1425,7 +1166,7 @@ export default function AIGPPage() {
                 }}>
                   {card.icon}
                 </div>
-                <p style={{ fontSize: 11, fontWeight: 800, color: '#fff', textTransform: 'uppercase', lineHeight: 1.45, letterSpacing: '0.4px', textAlign: 'left' }}>
+                <p style={{ fontSize: 13, fontWeight: 800, color: '#fff', textTransform: 'uppercase', lineHeight: 1.45, letterSpacing: '0.4px', textAlign: 'left' }}>
                   {card.title.map((line) => (
                     <span key={line} style={{ display: 'block' }}>{line}</span>
                   ))}
@@ -1546,7 +1287,7 @@ export default function AIGPPage() {
         .aigp-hero-inner {
           display: flex;
           align-items: stretch;
-          min-height: 560px;
+          min-height: 100vh;
           height: auto;
           background: transparent;
           position: relative;
@@ -1555,8 +1296,8 @@ export default function AIGPPage() {
           z-index: 2;
         }
         .aigp-hero-left {
-          flex: 0 0 38%;
-          max-width: 550px;
+          flex: 0 0 42%;
+          max-width: 700px;
           background: transparent;
           padding: 30px 20px 30px 70px;
           display: flex;
@@ -1567,7 +1308,10 @@ export default function AIGPPage() {
         }
         .aigp-hero-bg-container {
           position: absolute;
-          inset: 0;
+          top: 0;
+          bottom: 0;
+          right: 0;
+          width: 60%;
           z-index: 1;
           overflow: hidden;
         }
@@ -1575,13 +1319,13 @@ export default function AIGPPage() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: 38% center;
+          object-position: center center;
           display: block;
         }
         .aigp-hero-bg-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(to right, #060810 0%, #060810 26%, rgba(6,8,16,0.85) 40%, rgba(6,8,16,0.3) 60%, transparent 80%);
+          background: linear-gradient(to right, #060810 0%, rgba(6,8,16,0.6) 15%, transparent 35%);
         }
 
         .aigp-hero-line {
@@ -1626,8 +1370,9 @@ export default function AIGPPage() {
           .aigp-fw-bar          { flex-wrap: wrap !important; gap: 10px !important; min-height: auto !important; padding: 12px 0 !important; }
           .aigp-fw-bar-divider  { display: none !important; }
 
-          .aigp-modules-inner      { flex-direction: column !important; gap: 24px !important; align-items: flex-start !important; }
-          .aigp-modules-heading    { min-width: 0 !important; width: 100% !important; }
+          .aigp-modules-inner      { flex-direction: column !important; gap: 24px !important; align-items: center !important; }
+          .aigp-modules-heading    { min-width: 0 !important; width: 100% !important; text-align: center !important; }
+          .aigp-modules-heading > div:last-of-type { margin-left: auto !important; margin-right: auto !important; }
           .aigp-modules-connector  { display: none !important; }
           .aigp-modules-steps      { flex-wrap: wrap !important; }
 
@@ -1651,7 +1396,7 @@ export default function AIGPPage() {
           .aigp-grid-6     { grid-template-columns: repeat(2, 1fr) !important; }
           .aigp-grid-4     { grid-template-columns: repeat(2, 1fr) !important; }
           .aigp-grid-3     { grid-template-columns: 1fr !important; }
-          .aigp-audience-grid { grid-template-columns: 1fr !important; }
+          .aigp-audience-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .aigp-case-bar   { grid-template-columns: repeat(2, 1fr) !important; }
 
           .aigp-section-pad { padding: 36px 0 !important; }
@@ -1670,8 +1415,9 @@ export default function AIGPPage() {
           .aigp-fw-bar          { flex-direction: column !important; gap: 8px !important; padding: 12px 0 !important; min-height: auto !important; }
           .aigp-fw-bar-divider  { display: none !important; }
 
-          .aigp-modules-inner      { flex-direction: column !important; gap: 20px !important; align-items: flex-start !important; }
-          .aigp-modules-heading    { min-width: 0 !important; width: 100% !important; }
+          .aigp-modules-inner      { flex-direction: column !important; gap: 20px !important; align-items: center !important; }
+          .aigp-modules-heading    { min-width: 0 !important; width: 100% !important; text-align: center !important; }
+          .aigp-modules-heading > div:last-of-type { margin-left: auto !important; margin-right: auto !important; }
           .aigp-modules-connector  { display: none !important; }
           .aigp-modules-steps      { flex-wrap: wrap !important; justify-content: center !important; }
 
@@ -1686,14 +1432,18 @@ export default function AIGPPage() {
           .aigp-scenario-heading { flex-wrap: wrap !important; gap: 6px !important; }
           .aigp-audience-heading { flex-wrap: wrap !important; gap: 6px !important; }
           .aigp-heading-rule    { display: none !important; }
+          .aigp-scenario-title  { white-space: normal !important; font-size: 16px !important; }
+          .aigp-audience-card   { padding: 14px 12px !important; gap: 10px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
+          .aigp-audience-icon   { width: 48px !important; height: 48px !important; }
+          .aigp-audience-card p { text-align: center !important; }
         }
 
         /* ── Small mobile (≤ 480px) ── */
         @media (max-width: 480px) {
           .aigp-hero-right  { height: 180px !important; }
-          .aigp-grid-6      { grid-template-columns: 1fr !important; }
+          .aigp-grid-6      { grid-template-columns: repeat(2, 1fr) !important; }
           .aigp-case-bar    { grid-template-columns: repeat(2, 1fr) !important; }
-          .aigp-audience-grid { grid-template-columns: 1fr !important; }
+          .aigp-audience-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
       `}</style>
       {/* ── CONTACT FORM ── */}

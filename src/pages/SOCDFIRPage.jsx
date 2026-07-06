@@ -6,7 +6,7 @@ import {
   Briefcase, Globe, Users, FlaskConical, Award, BookOpen,
   Shield, AlertTriangle, Activity, ArrowRight, ChevronRight,
   CheckCircle, XCircle, Home, ChevronRight as Breadcrumb, Lock, Calendar, Trophy,
-  ShieldBan, Fingerprint, LineChart
+  ShieldBan, Fingerprint, LineChart, Wrench, ShieldCheck
 } from 'lucide-react';
 
 function RevealSection({ children, delay = 0 }) {
@@ -28,16 +28,44 @@ function RevealSection({ children, delay = 0 }) {
 }
 
 const heroTags = [
-  { Icon: () => (
-      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 3L5 9v10c0 7.5 5.5 13.5 13 15.5C25.5 32.5 31 26.5 31 19V9L18 3z" stroke="var(--orange)" strokeWidth="1.8" strokeLinejoin="round" fill="rgba(255,102,0,0.08)"/>
-        <line x1="18" y1="13" x2="18" y2="21" stroke="var(--orange)" strokeWidth="2" strokeLinecap="round"/>
-        <circle cx="18" cy="25" r="1.3" fill="var(--orange)"/>
+  {
+    Icon: ({ size = 32, color = 'var(--orange)', ...props }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <path d="M 12 2 L 3 5 V 11 C 3 17 7 21.5 12 23 C 17 21.5 21 17 21 11 V 5 L 12 2 Z" stroke={color} strokeWidth="1.8" strokeLinejoin="round" fill="rgba(255,102,0,0.08)" />
+        <path d="M 12 7 L 7 9 V 12.5 C 7 16 9.5 19 12 20 C 14.5 19 17 16 17 12.5 V 9 L 12 7 Z" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
+        <line x1="9" y1="16" x2="15" y2="10.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
       </svg>
-    ), label: 'DETECT', sub: 'Threats early and accurately', scale: 1.3 },
-  { iconPath: '/assets/Images/investigate-icon.png', label: 'INVESTIGATE', sub: 'Incidents with confidence', scale: 1.3 },
-  { iconPath: '/assets/Images/respond-icon.png',     label: 'RESPOND',     sub: 'Fast, effective and decisive', scale: 1.3 },
-  { iconPath: '/assets/Images/forensic-icon.png',    label: 'FORENSIC',    sub: 'Analyze evidence and uncover truth', scale: 1.3 },
+    ),
+    label: 'DETECT',
+    sub: 'Threats early and accurately'
+  },
+  {
+    Icon: ({ size = 32, color = 'var(--orange)', ...props }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <circle cx="10" cy="10" r="6" stroke={color} strokeWidth="1.8" />
+        <path d="M 6.8 10 A 3.2 3.2 0 0 1 10 6.8" stroke={color} strokeWidth="1.3" strokeLinecap="round" />
+        <line x1="14.5" y1="14.5" x2="20" y2="20" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+    ),
+    label: 'INVESTIGATE',
+    sub: 'Incidents with confidence'
+  },
+  {
+    Icon: ({ size = 32, color = 'var(--orange)', ...props }) => (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <circle cx="12" cy="12" r="7" stroke={color} strokeWidth="1.8" />
+        <circle cx="12" cy="12" r="3.5" stroke={color} strokeWidth="1.8" />
+        <path d="M 12 10 L 13.8 12 L 12 14 L 10.2 12 Z" fill={color} />
+        <line x1="12" y1="2.5" x2="12" y2="8.5" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="12" y1="15.5" x2="12" y2="21.5" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="2.5" y1="12" x2="8.5" y2="12" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="15.5" y1="12" x2="21.5" y2="12" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    ),
+    label: 'RESPOND',
+    sub: 'Fast, effective and decisive'
+  },
+  { Icon: Fingerprint, label: 'FORENSIC', sub: 'Analyze evidence and uncover truth' },
 ];
 
 const experiences = [
@@ -47,12 +75,77 @@ const experiences = [
   { Icon: Settings2, label: 'Security Operations',  desc: 'Run the same operations as real SOC professionals.', anim: 'anim-spin' },
 ];
 
+const BenefitIcons = {
+  jobReady: () => (
+    <svg width="64" height="50" viewBox="0 0 46 36" fill="var(--orange)" xmlns="http://www.w3.org/2000/svg">
+      {/* LEFT person body — drawn first (behind) */}
+      <path d="M1 36C1 27.16 5.03 22 10 22C15 22 19 27.16 19 36Z" />
+      {/* LEFT person head */}
+      <circle cx="10" cy="11" r="5.5" />
+
+      {/* RIGHT person body — drawn second (behind) */}
+      <path d="M45 36C45 27.16 40.97 22 36 22C31 22 27 27.16 27 36Z" />
+      {/* RIGHT person head */}
+      <circle cx="36" cy="11" r="5.5" />
+
+      {/* CENTER person body — drawn last (on top, covers inner edges of side bodies) */}
+      <path d="M10 36C10 27.16 15.82 21 23 21C30.18 21 36 27.16 36 36Z" />
+      {/* CENTER person head — largest, on top */}
+      <circle cx="23" cy="9" r="7" />
+    </svg>
+  ),
+  realWorld: () => (
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Shield */}
+      <path d="M22 4L6 10v12c0 9 7.2 16.5 16 19 8.8-2.5 16-10 16-19V10L22 4z"
+        stroke="var(--orange)" strokeWidth="2" strokeLinejoin="round" fill="rgba(255,102,0,0.1)" />
+      {/* Checkmark */}
+      <polyline points="14,22 20,28 30,17" stroke="var(--orange)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  ),
+  mentors: () => (
+    <svg width="64" height="64" viewBox="0 0 44 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Head — orange circle outline */}
+      <circle cx="22" cy="11" r="8.5" stroke="var(--orange)" strokeWidth="2.5" fill="none" />
+      {/* Body — U-shape: starts left shoulder, sweeps DOWN, ends right shoulder */}
+      {/* sweep=1 = clockwise = arc goes downward = ∪ shape */}
+      <path
+        d="M 10 25 A 12 12 0 0 1 34 25"
+        stroke="var(--orange)" strokeWidth="2.5" strokeLinecap="round" fill="none"
+      />
+    </svg>
+  ),
+  practical: () => (
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Outer circle */}
+      <circle cx="22" cy="22" r="18" stroke="var(--orange)" strokeWidth="1.8" fill="rgba(255,102,0,0.06)" />
+      {/* Middle ring */}
+      <circle cx="22" cy="22" r="11" stroke="var(--orange)" strokeWidth="1.6" fill="rgba(255,102,0,0.06)" />
+      {/* Inner dot */}
+      <circle cx="22" cy="22" r="4" stroke="var(--orange)" strokeWidth="1.8" fill="rgba(255,102,0,0.25)" />
+      {/* Arrow coming from outside */}
+      <line x1="36" y1="8" x2="26" y2="18" stroke="var(--orange)" strokeWidth="2" strokeLinecap="round" />
+      <polyline points="30,8 36,8 36,14" stroke="var(--orange)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  ),
+  certification: () => (
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Outer badge / gear-like octagon */}
+      <path d="M22 4l4.5 3.5 5.5-.5 2 5 4.5 3-1 5.5 2.5 5-4 3.5.5 5.5-5.5 1.5-3 4.5-5.5-1-5 2.5-5-2.5-5.5 1-3-4.5-5.5-1.5.5-5.5-4-3.5 2.5-5-1-5.5 4.5-3 2-5 5.5.5L22 4z"
+        stroke="var(--orange)" strokeWidth="1.7" fill="rgba(255,102,0,0.09)" />
+      {/* Star inside */}
+      <polygon points="22,13 24.2,19.2 31,19.2 25.6,23 27.8,29.2 22,25.4 16.2,29.2 18.4,23 13,19.2 19.8,19.2"
+        stroke="var(--orange)" strokeWidth="1.4" fill="rgba(255,102,0,0.2)" />
+    </svg>
+  ),
+};
+
 const benefits = [
-  { iconPath: '/assets/Images/benefit-job-ready-icon.png',    label: 'Job-Ready Skills',       desc: 'Become a SOC Analyst, Incident Responder or DFIR Specialist.', anim: 'hover-bounce' },
-  { iconPath: '/assets/Images/benefit-real-world-icon.png',   label: 'Real-World Training',    desc: 'Learn with real tools, real data and real security incidents.', anim: 'hover-float' },
-  { iconPath: '/assets/Images/benefit-mentors-icon.png',      label: 'Expert Mentors',         desc: 'Learn from active SOC professionals and incident responders.', anim: 'hover-float' },
-  { iconPath: '/assets/Images/benefit-practical-icon.png',    label: 'Practical Approach',     desc: 'Hands-on labs, case studies and scenario-based learning.', anim: 'hover-glow' },
-  { iconPath: '/assets/Images/benefit-certification-icon.png', label: 'Certification Paths',    desc: 'Prepare for CySA+, CEH, GCFE, GCIH & CHFI certifications.', anim: 'hover-bounce' },
+  { Icon: BenefitIcons.jobReady,       label: 'JOB-READY SKILLS',    desc: 'Become a SOC Analyst, Incident Responder or DFIR Specialist.' },
+  { imgSrc: '/assets/Images/real-world-training-icon.png',    label: 'REAL-WORLD TRAINING',  desc: 'Learn with real tools, real data and real security incidents.' },
+  { imgSrc: '/assets/Images/expert-mentors-icon.png',         label: 'EXPERT MENTORS',       desc: 'Learn from active SOC professionals and incident responders.' },
+  { imgSrc: '/assets/Images/practical-approach-icon.png',     label: 'PRACTICAL APPROACH',   desc: 'Hands-on labs, case studies and scenario-based learning.' },
+  { imgSrc: '/assets/Images/certification-paths-icon.png',    label: 'CERTIFICATION PATHS',  desc: 'Prepare for CySA+, CEH, GCFE, GCIH & CHFI certifications.' },
 ];
 
 const modules = [
@@ -65,12 +158,12 @@ const modules = [
 ];
 
 const industries = [
-  { label: 'NIST',      sub: 'Cybersecurity Framework' },
-  { label: 'MITRE',     sub: 'ATT&CK™' },
-  { label: 'NIST',      sub: 'SP 800-61 Incident Response' },
-  { label: 'NIST',      sub: 'SP 800-86 Forensics Guide' },
-  { label: 'EC-COUNCIL', sub: 'Methodologies' },
-  { label: 'SANS',      sub: 'Methodologies' },
+  { iconPath: '/assets/Images/icon-nist.png',       label: 'NIST',       sub: 'Cybersecurity Framework' },
+  { iconPath: '/assets/Images/icon-mitre.png',      label: 'MITRE',      sub: 'ATT&CK™' },
+  { iconPath: '/assets/Images/icon-nist.png',       label: 'NIST',       sub: 'SP 800-61 Incident Response' },
+  { iconPath: '/assets/Images/icon-nist.png',       label: 'NIST',       sub: 'SP 800-86 Forensics Guide' },
+  { iconPath: '/assets/Images/icon-ec-council.png', label: 'EC-COUNCIL', sub: 'Methodologies' },
+  { iconPath: '/assets/Images/icon-sans.png',       label: 'SANS',       sub: 'Methodologies' },
 ];
 
 
@@ -205,29 +298,18 @@ export default function SOCDFIRPage() {
               Master Security Operations, Threat Detection, Incident Response and Digital Forensics inside a real Security Operations Centre used by professionals every day.
             </p>
 
-            {/* Feature tags — single row */}
-            <div className="soc-hero-line soc-hero-tags" style={{ animationDelay: '660ms', display: 'flex', gap: 16, flexWrap: 'nowrap', width: '100%' }}>
+            {/* Feature tags — 4-col desktop, 2×2 mobile */}
+            <div className="soc-hero-tags" style={{ animationDelay: '660ms' }}>
               {heroTags.map((t, idx) => (
-                <div key={t.label} style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  minWidth: 0,
-                  flex: '1 1 auto',
-                  borderRight: idx < heroTags.length - 1 ? '1px solid rgba(255,255,255,0.15)' : 'none',
-                  paddingRight: idx < heroTags.length - 1 ? 16 : 0,
-                }}>
+                <div key={t.label} className="soc-hero-tag-item">
                   {/* Icon left, label+subtext right */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <div style={{ flexShrink: 0, width: 80, height: 80, background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      {t.Icon ? (
-                        <t.Icon size={66} strokeWidth={1.5} color="var(--orange)" />
-                      ) : (
-                        <img src={t.iconPath} alt={t.label} style={{ width: 74, height: 74, objectFit: 'contain' }} />
-                      )}
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                    <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: 2 }}>
+                      <t.Icon size={28} strokeWidth={1.5} color="var(--orange)" />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                      <p style={{ fontSize: 12, fontWeight: 800, color: 'var(--orange)', letterSpacing: '0.8px', margin: 0, whiteSpace: 'nowrap' }}>{t.label}</p>
-                      <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', lineHeight: 1.4, margin: 0 }}>{t.sub}</p>
+                      <p style={{ fontSize: 11, fontWeight: 800, color: 'var(--orange)', letterSpacing: '0.8px', margin: 0 }}>{t.label}</p>
+                      <p style={{ fontSize: 10, color: 'rgba(255,255,255,0.65)', lineHeight: 1.4, margin: 0 }}>{t.sub}</p>
                     </div>
                   </div>
                 </div>
@@ -247,48 +329,98 @@ export default function SOCDFIRPage() {
 
              {/* BUILT ON INDUSTRY STANDARDS — bottom of right column */}
             <div className="soc-industry-panel" style={{
-              position: 'absolute', bottom: 24, right: 0, zIndex: 3,
-              background: 'rgba(0,0,0,0.72)', backdropFilter: 'blur(8px)',
-              border: '1px solid rgba(255,102,0,0.35)', borderRadius: '10px 0 0 10px',
-              padding: '14px 12px', maxWidth: '100%',
+              position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 3,
+              background: 'rgba(0,0,0,0.82)', backdropFilter: 'blur(8px)',
+              borderTop: '1px solid rgba(255,102,0,0.35)',
+              padding: '10px 16px',
             }}>
-              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: '2px', color: 'var(--orange)', textTransform: 'uppercase', marginBottom: 10 }}>
+              <p style={{ fontSize: 9, fontWeight: 800, letterSpacing: '2px', color: 'var(--orange)', textTransform: 'uppercase', marginBottom: 4 }}>
                 BUILT ON INDUSTRY STANDARDS
               </p>
-              <div className="soc-industry-row" style={{ display: 'flex', flexWrap: 'nowrap', gap: 5, overflowX: 'auto', msOverflowStyle: 'none', scrollbarWidth: 'none' }}>
-                {industries.map(ind => (
-                  <div key={ind.sub} style={{
-                    padding: '4px 8px', background: 'rgba(255,255,255,0.07)',
-                    border: '1px solid rgba(255,255,255,0.12)', borderRadius: 5, textAlign: 'center',
-                    flex: '0 0 auto',
-                  }}>
-                    <p style={{ fontSize: 10, fontWeight: 900, color: '#fff', marginBottom: 1, whiteSpace: 'nowrap' }}>{ind.label}</p>
-                    <p style={{ fontSize: 8, color: 'rgba(255,255,255,0.45)', letterSpacing: '0.5px', textTransform: 'uppercase', whiteSpace: 'nowrap', margin: 0 }}>{ind.sub}</p>
+
+              {/* THREE GROUPS divided by vertical lines */}
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                width: '100%',
+                marginTop: 0,
+              }}>
+                {/* GROUP 1: NIST & MITRE */}
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 24 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
+                    <img src="/assets/Images/icon-nist.png" alt="NIST"
+                      style={{ width: 'auto', height: 76, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                    <p style={{ fontSize: 8, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.6px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.35, marginTop: -16 }}>
+                      Cybersecurity<br/>Framework
+                    </p>
                   </div>
-                ))}
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
+                    <img src="/assets/Images/icon-mitre.png" alt="MITRE"
+                      style={{ width: 'auto', height: 64, objectFit: 'contain', filter: 'brightness(0) invert(1)', marginTop: 6 }} />
+                    <p style={{ fontSize: 8, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.6px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.35, marginTop: -16 }}>
+                      ATT&amp;CK™
+                    </p>
+                  </div>
+                </div>
+
+                {/* DIVIDER */}
+                <div style={{ width: 1, height: 50, background: 'rgba(255,255,255,0.15)' }} />
+
+                {/* GROUP 2: NIST 800-61 & NIST 800-86 */}
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: 24 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
+                    <img src="/assets/Images/icon-nist.png" alt="NIST"
+                      style={{ width: 'auto', height: 76, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                    <p style={{ fontSize: 8, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.6px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.35, marginTop: -16 }}>
+                      SP 800-61<br/>Incident Response
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
+                    <img src="/assets/Images/icon-nist.png" alt="NIST"
+                      style={{ width: 'auto', height: 76, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                    <p style={{ fontSize: 8, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.6px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.35, marginTop: -16 }}>
+                      SP 800-86<br/>Forensics Guide
+                    </p>
+                  </div>
+                </div>
+
+                {/* DIVIDER */}
+                <div style={{ width: 1, height: 50, background: 'rgba(255,255,255,0.15)' }} />
+
+                {/* GROUP 3: EC-COUNCIL & SANS */}
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0, justifyContent: 'center' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0 }}>
+                    <img src="/assets/Images/icon-ec-council.png" alt="EC-COUNCIL"
+                      style={{ width: 'auto', height: 76, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                    <img src="/assets/Images/icon-sans.png" alt="SANS"
+                      style={{ width: 'auto', height: 76, objectFit: 'contain', filter: 'brightness(0) invert(1)', marginLeft: -52 }} />
+                  </div>
+                  <p style={{ fontSize: 8, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.6px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.35, marginTop: -16, width: '100%' }}>
+                    Methodologies
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* ── BENEFITS BAR ── */}
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', background: 'rgba(0,0,0,0.9)' }}>
+        <div style={{ borderTop: '1px solid rgba(255,102,0,0.18)', background: '#0d0d0d' }}>
           <div className="soc-benefits-bar" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', padding: '0 40px 0 90px' }}>
             {benefits.map((b, i) => (
               <div key={i} style={{
-                display: 'flex', alignItems: 'flex-start', gap: 12, padding: '20px 16px',
-                borderRight: i < benefits.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none',
+                display: 'flex', alignItems: 'center', gap: 10, padding: '16px 14px',
+                borderRight: i < benefits.length - 1 ? '1px solid rgba(255,255,255,0.08)' : 'none',
               }}>
-                <div style={{ flexShrink: 0, width: 72, height: 72, background: 'transparent' }}>
-                  <img
-                    src={b.iconPath}
-                    alt={b.label}
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                  />
-                </div>
+                {/* SVG Icon or custom logo image — no extra wrapper padding */}
+                {b.imgSrc
+                  ? <img src={b.imgSrc} alt={b.label} style={{ width: 44, height: 44, objectFit: 'contain', flexShrink: 0 }} />
+                  : <b.Icon />}
+                {/* Text */}
                 <div>
-                  <p style={{ fontSize: 12, fontWeight: 800, color: '#fff', marginBottom: 3 }}>{b.label}</p>
-                  <p style={{ fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.5 }}>{b.desc}</p>
+                  <p style={{ fontSize: 11, fontWeight: 800, color: '#fff', marginBottom: 3, letterSpacing: '0.5px', textTransform: 'uppercase', lineHeight: 1.2 }}>{b.label}</p>
+                  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.52)', lineHeight: 1.45, margin: 0 }}>{b.desc}</p>
                 </div>
               </div>
             ))}
@@ -492,14 +624,76 @@ export default function SOCDFIRPage() {
                 </div>
               </div>
             ))}
-            
-            {/* Real Decisions Card */}
-            <div style={{ marginTop: 24, background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 10, padding: '16px 20px', display: 'flex', gap: 16, alignItems: 'center' }}>
-              <Users size={34} color="#ff6600" style={{ flexShrink: 0 }} strokeWidth={2.5} />
-              <div>
-                <p style={{ fontSize: 15, fontWeight: 800, color: '#fff', marginBottom: 3 }}>Real Decisions.</p>
-                <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', lineHeight: 1.4 }}>Make the same decisions<br />SOC analysts make every day.</p>
-              </div>
+          </div>
+        </div>
+
+        {/* Real Experience Features Bar (Threats, Tools, Decisions) */}
+        <div className="soc-real-exp-bar" style={{
+          marginTop: 32,
+          background: 'rgba(255, 255, 255, 0.02)',
+          border: '1px solid rgba(255, 255, 255, 0.07)',
+          borderRadius: 12,
+          padding: '20px 24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 20,
+          width: '100%'
+        }}>
+          {/* Column 1: Real Threats */}
+          <div className="soc-real-exp-col" style={{ display: 'flex', gap: 16, alignItems: 'center', flex: 1 }}>
+            <img 
+              src="/assets/Images/real-threats-icon.png" 
+              alt="Real Threats" 
+              style={{ 
+                width: 64, 
+                height: 64, 
+                objectFit: 'contain', 
+                flexShrink: 0,
+                filter: 'invert(1) hue-rotate(180deg)',
+                mixBlendMode: 'screen'
+              }} 
+            />
+            <div>
+              <p style={{ fontSize: 14, fontWeight: 800, color: '#fff', marginBottom: 2 }}>Real Threats.</p>
+              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', lineHeight: 1.4, margin: 0 }}>Work on live attacks happening now.</p>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="soc-real-exp-divider" style={{ width: 1, height: 44, background: 'rgba(255,255,255,0.08)', flexShrink: 0 }} />
+
+          {/* Column 2: Real Tools */}
+          <div className="soc-real-exp-col" style={{ display: 'flex', gap: 16, alignItems: 'center', flex: 1, paddingLeft: 12 }}>
+            <img 
+              src="/assets/Images/real-tools-icon.png" 
+              alt="Real Tools" 
+              style={{ 
+                width: 64, 
+                height: 64, 
+                objectFit: 'contain', 
+                flexShrink: 0,
+                filter: 'invert(1) hue-rotate(180deg)',
+                mixBlendMode: 'screen'
+              }} 
+            />
+            <div>
+              <p style={{ fontSize: 14, fontWeight: 800, color: '#fff', marginBottom: 2 }}>Real Tools.</p>
+              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', lineHeight: 1.4, margin: 0 }}>Use industry-leading security platforms and technologies.</p>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="soc-real-exp-divider" style={{ width: 1, height: 44, background: 'rgba(255,255,255,0.08)', flexShrink: 0 }} />
+
+          {/* Column 3: Real Decisions */}
+          <div className="soc-real-exp-col" style={{ display: 'flex', gap: 16, alignItems: 'center', flex: 1, paddingLeft: 12 }}>
+            <div style={{ width: 64, height: 64, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <Users size={48} color="#ff6600" strokeWidth={2} />
+            </div>
+            <div>
+              <p style={{ fontSize: 14, fontWeight: 800, color: '#fff', marginBottom: 2 }}>Real Decisions.</p>
+              <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', lineHeight: 1.4, margin: 0 }}>Make the same decisions SOC analysts make every day.</p>
             </div>
           </div>
         </div>
@@ -642,15 +836,15 @@ export default function SOCDFIRPage() {
 
             {/* Content */}
             <div style={{ position:'relative', zIndex:2 }}>
-              <div style={{ display:'flex', alignItems:'center', gap:20, marginBottom:20 }}>
-                <div style={{ width:200,height:200,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center' }}>
+              <div className="soc-cert-header-row" style={{ display:'flex', alignItems:'center', gap:20, marginBottom:20 }}>
+                <div className="soc-cert-icon" style={{ width:200,height:200,flexShrink:0,display:'flex',alignItems:'center',justifyContent:'center' }}>
                   <img src="/assets/Images/cert-experience-icon.png" alt="Certification" style={{ width:'100%',height:'100%',objectFit:'contain' }} />
                 </div>
-                <div>
-                  <p style={{ fontSize:'clamp(20px,2.2vw,28px)',fontWeight:900,color:'#fff',lineHeight:1.2,marginBottom:10 }}>
+                <div style={{ minWidth: 0 }}>
+                  <p className="soc-cert-text" style={{ fontSize:'clamp(20px,2.2vw,28px)',fontWeight:900,color:'#fff',lineHeight:1.2,marginBottom:10 }}>
                     Certification Proves Knowledge.
                   </p>
-                  <p style={{ fontSize:'clamp(20px,2.2vw,28px)',fontWeight:900,color:'var(--orange)',lineHeight:1.2 }}>
+                  <p className="soc-cert-text" style={{ fontSize:'clamp(20px,2.2vw,28px)',fontWeight:900,color:'var(--orange)',lineHeight:1.2 }}>
                     Experience Proves Capability.
                   </p>
                 </div>
@@ -699,10 +893,12 @@ export default function SOCDFIRPage() {
                   background: hoveredCard === i ? '#0e1422' : '#0b0f1a',
                   border: `1px solid ${hoveredCard === i ? 'rgba(255,102,0,0.65)' : 'rgba(255,102,0,0.2)'}`,
                   borderRadius: 12,
-                  transform: hoveredCard === i ? 'translateY(-8px) scale(1.01)' : 'translateY(0) scale(1)',
-                  boxShadow: hoveredCard === i ? '0 24px 60px rgba(255,102,0,0.22), 0 0 0 1px rgba(255,102,0,0.15)' : 'none',
-                  transition: 'transform 0.35s ease, box-shadow 0.35s ease, border-color 0.3s ease, background 0.3s ease',
+                  transform: hoveredCard === i ? 'translateY(-6px) scale(1.01)' : 'translateY(0) scale(1)',
+                  boxShadow: hoveredCard === i ? '0 16px 40px rgba(255,102,0,0.18), 0 0 0 1px rgba(255,102,0,0.1)' : 'none',
+                  transition: 'transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease',
                   cursor: 'pointer',
+                  display: 'flex',
+                  minHeight: 330,
                 }}
               >
                 {/* Scan line on hover */}
@@ -714,207 +910,294 @@ export default function SOCDFIRPage() {
                     pointerEvents: 'none',
                   }} />
                 )}
-                {/* Right side — real image, custom SVG visual, or gradient fallback */}
-                {mod.img ? (
-                  <>
-                    <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', backgroundImage: `url(${mod.img})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
-                    <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', background: 'rgba(0,0,0,0.45)' }} />
-                  </>
-                ) : mod.num === '02' ? (
-                  <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'rgba(0,10,28,0.6)' }}>
-                    {/* Network topology panel */}
-                    <div style={{ flex: '0 0 56%', borderBottom: '1px solid rgba(0,100,200,0.3)', overflow: 'hidden' }}>
-                      <div style={{ padding: '3px 8px 2px', fontSize: 6, color: 'rgba(0,180,255,0.65)', letterSpacing: '1px', fontFamily: 'monospace', borderBottom: '1px solid rgba(0,100,200,0.2)' }}>NETWORK TOPOLOGY</div>
-                      <svg width="100%" viewBox="0 0 160 72" fill="none" style={{ display: 'block' }}>
-                        <line x1="80" y1="36" x2="34" y2="17" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
-                        <line x1="80" y1="36" x2="126" y2="17" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
-                        <line x1="80" y1="36" x2="24" y2="52" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
-                        <line x1="80" y1="36" x2="136" y2="52" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
-                        <line x1="80" y1="36" x2="58" y2="62" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
-                        <line x1="80" y1="36" x2="102" y2="62" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
-                        <line x1="34" y1="17" x2="126" y2="17" stroke="rgba(0,180,255,0.14)" strokeWidth="0.7"/>
-                        <line x1="24" y1="52" x2="58" y2="62" stroke="rgba(0,180,255,0.14)" strokeWidth="0.7"/>
-                        <line x1="136" y1="52" x2="102" y2="62" stroke="rgba(0,180,255,0.14)" strokeWidth="0.7"/>
-                        <line x1="14" y1="27" x2="34" y2="17" stroke="rgba(0,180,255,0.18)" strokeWidth="0.5"/>
-                        <line x1="148" y1="29" x2="126" y2="17" stroke="rgba(0,180,255,0.18)" strokeWidth="0.5"/>
-                        <circle cx="80" cy="36" r="8" fill="rgba(0,90,230,0.55)" stroke="rgba(0,180,255,0.95)" strokeWidth="1.2"/>
-                        <circle cx="80" cy="36" r="13" stroke="rgba(0,180,255,0.18)" strokeWidth="1" fill="none"/>
-                        <circle cx="34" cy="17" r="5" fill="rgba(0,55,180,0.6)" stroke="rgba(0,180,255,0.75)" strokeWidth="1"/>
-                        <circle cx="126" cy="17" r="5" fill="rgba(0,55,180,0.6)" stroke="rgba(0,180,255,0.75)" strokeWidth="1"/>
-                        <circle cx="24" cy="52" r="4" fill="rgba(0,55,180,0.5)" stroke="rgba(0,180,255,0.6)" strokeWidth="1"/>
-                        <circle cx="136" cy="52" r="4" fill="rgba(0,55,180,0.5)" stroke="rgba(0,180,255,0.6)" strokeWidth="1"/>
-                        <circle cx="58" cy="62" r="3.5" fill="rgba(0,55,180,0.5)" stroke="rgba(0,180,255,0.55)" strokeWidth="1"/>
-                        <circle cx="102" cy="62" r="3.5" fill="rgba(0,55,180,0.5)" stroke="rgba(0,180,255,0.55)" strokeWidth="1"/>
-                        <circle cx="14" cy="27" r="2.5" fill="none" stroke="rgba(0,180,255,0.32)" strokeWidth="0.7"/>
-                        <circle cx="148" cy="29" r="2.5" fill="none" stroke="rgba(0,180,255,0.32)" strokeWidth="0.7"/>
-                      </svg>
-                    </div>
-                    {/* Freq bar chart panel */}
-                    <div style={{ flex: 1, overflow: 'hidden', background: 'rgba(10,4,2,0.5)' }}>
-                      <div style={{ padding: '3px 8px 2px', fontSize: 6, color: 'rgba(255,120,0,0.65)', letterSpacing: '1px', fontFamily: 'monospace', borderBottom: '1px solid rgba(255,60,0,0.2)' }}>WAVE FREQ MEASURE</div>
-                      <svg width="100%" viewBox="0 0 160 44" style={{ display: 'block' }}>
-                        {/* Y-axis labels */}
-                        <text x="1" y="9"  fontSize="4.5" fill="rgba(255,255,255,0.28)" fontFamily="monospace">40</text>
-                        <text x="1" y="21" fontSize="4.5" fill="rgba(255,255,255,0.28)" fontFamily="monospace">20</text>
-                        <text x="1" y="33" fontSize="4.5" fill="rgba(255,255,255,0.28)" fontFamily="monospace">10</text>
-                        {/* Subtle grid lines */}
-                        <line x1="12" y1="8"  x2="158" y2="8"  stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
-                        <line x1="12" y1="20" x2="158" y2="20" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
-                        <line x1="12" y1="32" x2="158" y2="32" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
-                        {/* Bars — 36 bars, 3px wide, 1px gap, starting x=12 */}
-                        {[14,24,9,28,18,32,13,35,22,30,12,27,20,37,23,15,31,9,26,20,30,12,24,33,20,15,26,36,22,11,16,28,22,32,19,11].map((h, idx) => (
-                          <rect key={idx} x={12 + idx * 4} y={40 - h} width="3" height={h} fill="rgba(210,35,18,0.88)" rx="0.4"/>
-                        ))}
-                        {/* X-axis base line */}
-                        <line x1="12" y1="40" x2="156" y2="40" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5"/>
-                      </svg>
-                    </div>
-                  </div>
-                ) : mod.num === '03' ? (
-                  <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'rgba(8,2,2,0.78)', fontSize: 7, fontFamily: 'monospace' }}>
-                    <div style={{ background: 'rgba(175,10,10,0.88)', padding: '5px 8px', display: 'flex', alignItems: 'center', gap: 5, flexShrink: 0 }}>
-                      <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#ff3333', boxShadow: '0 0 6px #ff3333' }} />
-                      <span style={{ fontSize: 7, fontWeight: 700, color: '#fff', letterSpacing: '1px' }}>ALERT DETECTED</span>
-                    </div>
-                    <div style={{ padding: '7px 8px', flex: 1, overflow: 'hidden' }}>
-                      <div style={{ color: 'rgba(255,255,255,0.9)', marginBottom: 2 }}>Suspicious Behavior</div>
-                      <div style={{ color: 'rgba(255,255,255,0.7)', marginBottom: 5 }}>Process Injection</div>
-                      <div style={{ marginBottom: 7 }}>Severity: <span style={{ color: '#ff3333', fontWeight: 700 }}>High</span></div>
-                      <div style={{ height: 1, background: 'rgba(255,255,255,0.08)', marginBottom: 6 }} />
-                      {[['Process:','rundll32.exe'],['PID:','4534'],['User:','jsmith'],['MITRE:','ATT&CK T055'],['Status:','Investigating...']].map(([k,v]) => (
-                        <div key={k} style={{ display: 'flex', gap: 4, marginBottom: 3 }}>
-                          <span style={{ color: 'rgba(255,255,255,0.32)', minWidth: 38 }}>{k}</span>
-                          <span style={{ color: 'rgba(255,255,255,0.72)' }}>{v}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', padding: '4px 10px 8px', gap: 8 }}>
-                      <div style={{ position: 'relative', width: 38, height: 38 }}>
-                        <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: '1px solid rgba(255,102,0,0.45)', boxShadow: '0 0 14px rgba(255,102,0,0.2)' }} />
-                        <div style={{ position: 'absolute', inset: '8px', borderRadius: '50%', border: '1px solid rgba(255,102,0,0.65)' }} />
-                        <div style={{ position: 'absolute', inset: '15px', borderRadius: '50%', background: 'rgba(255,102,0,0.3)', border: '1px solid rgba(255,102,0,0.9)' }} />
-                      </div>
-                      <div style={{ width: 26, height: 26, borderRadius: 6, background: 'rgba(255,102,0,0.12)', border: '1px solid rgba(255,102,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <Shield size={13} style={{ color: 'var(--orange)' }} strokeWidth={1.5} />
-                      </div>
-                    </div>
-                  </div>
-                ) : mod.num === '04' ? (
-                  <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'rgba(0,4,14,0.85)', fontSize: 7, fontFamily: 'monospace', color: 'rgba(255,255,255,0.5)' }}>
-                    <div style={{ flex: '0 0 53%', borderBottom: '1px solid rgba(255,255,255,0.07)', padding: '7px 8px 5px', overflow: 'hidden' }}>
-                      <div style={{ color: '#ff9900', marginBottom: 3 }}>📁 Case-2026-05-08</div>
-                      <div style={{ marginLeft: 8, color: '#ffaa55', marginBottom: 3 }}>📁 Evidence</div>
-                      {['📄 Disk Image (E01)','📄 System.evtx','📄 Security.evtx','📄 Application.evtx','🗜 USB_Artifact.zip','💾 Memory.dmp'].map(f => (
-                        <div key={f} style={{ marginLeft: 16, marginBottom: 2, fontSize: 6.5 }}>{f}</div>
-                      ))}
-                    </div>
-                    <div style={{ flex: 1, padding: '6px 8px', overflow: 'hidden' }}>
-                      <div style={{ color: '#ff9900', marginBottom: 3, letterSpacing: '0.5px' }}>Timeline</div>
-                      <div style={{ color: 'rgba(255,255,255,0.28)', marginBottom: 5, fontSize: 6 }}>2026-05-08</div>
-                      {[{t:'10:24:15',w:80,c:'#ff6600'},{t:'10:25:31',w:52,c:'#ff4400'},{t:'10:26:42',w:35,c:'#1a6bff'},{t:'10:27:10',w:62,c:'#cc2200'}].map(({t,w,c}) => (
-                        <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 5 }}>
-                          <span style={{ color: 'rgba(255,255,255,0.38)', minWidth: 34, fontSize: 6 }}>{t}</span>
-                          <div style={{ height: 6, width: w, background: c, borderRadius: 2, opacity: 0.85 }} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : mod.num === '05' ? (
-                  <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,5,18,0.55)' }}>
-                    <svg viewBox="12 12 136 136" width="92%" style={{ maxHeight: '88%' }}>
-                      <path d="M 30 51 A 58 58 0 0 1 80 22 L 80 56 A 24 24 0 0 0 59 68 Z" fill="#1a2b5e"/>
-                      <path d="M 80 22 A 58 58 0 0 1 130 51 L 101 68 A 24 24 0 0 0 80 56 Z" fill="#0d3a7a"/>
-                      <path d="M 130 51 A 58 58 0 0 1 130 109 L 101 92 A 24 24 0 0 0 101 68 Z" fill="#b85200"/>
-                      <path d="M 130 109 A 58 58 0 0 1 80 138 L 80 104 A 24 24 0 0 0 101 92 Z" fill="#194040"/>
-                      <path d="M 80 138 A 58 58 0 0 1 30 109 L 59 92 A 24 24 0 0 0 80 104 Z" fill="#0a4a2e"/>
-                      <path d="M 30 109 A 58 58 0 0 1 30 51 L 59 68 A 24 24 0 0 0 59 92 Z" fill="#ae5f00"/>
-                      <line x1="80" y1="80" x2="30"  y2="51"  stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
-                      <line x1="80" y1="80" x2="80"  y2="22"  stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
-                      <line x1="80" y1="80" x2="130" y2="51"  stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
-                      <line x1="80" y1="80" x2="130" y2="109" stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
-                      <line x1="80" y1="80" x2="80"  y2="138" stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
-                      <line x1="80" y1="80" x2="30"  y2="109" stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
-                      <circle cx="80" cy="80" r="58" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="0.5"/>
-                      <circle cx="80" cy="80" r="24" fill="#060e20"/>
-                      <circle cx="80" cy="80" r="24" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1"/>
-                      <text x="80" y="78" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="white" fontFamily="sans-serif">NIST</text>
-                      <text x="80" y="87" textAnchor="middle" fontSize="5" fill="rgba(255,255,255,0.6)" fontFamily="sans-serif">SP 800-61</text>
-                      <text x="60"  y="46"  textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">1</text>
-                      <text x="101" y="46"  textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">2</text>
-                      <text x="122" y="82"  textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">3</text>
-                      <text x="101" y="118" textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">4</text>
-                      <text x="60"  y="118" textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">5</text>
-                      <text x="38"  y="82"  textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">6</text>
-                      <text x="60"  y="55"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Preparation</text>
-                      <text x="101" y="55"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Identification</text>
-                      <text x="122" y="90"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Conta-</text>
-                      <text x="122" y="96"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">inment</text>
-                      <text x="101" y="127" textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Eradication</text>
-                      <text x="60"  y="127" textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Recovery</text>
-                      <text x="38"  y="90"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Lessons</text>
-                      <text x="38"  y="96"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Learned</text>
-                    </svg>
-                  </div>
-                ) : mod.num === '06' ? (
-                  <div style={{
-                    position: 'absolute', right: 0, top: 0, bottom: 0, width: '48%', overflow: 'hidden',
-                    backgroundImage: "url('/assets/extracted/SOC_DFIR/image3.png')",
-                    backgroundSize: '610% auto',
-                    backgroundPosition: '98.5% 69.5%',
-                    backgroundRepeat: 'no-repeat',
-                    filter: 'brightness(1.55) contrast(1.1) saturate(1.15)',
-                  }} />
-                ) : (
-                  <>
-                    <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '45%', background: accentGradients[i], opacity: 0.28 }} />
-                  </>
-                )}
-                {/* Fade from card background into the right visual */}
+
+                {/* Left side content wrapper (58% width) */}
                 <div style={{
-                  position: 'absolute', right: 0, top: 0, bottom: 0, width: '52%',
-                  background: `linear-gradient(to right, ${hoveredCard === i ? '#0e1422' : '#0b0f1a'} 12%, rgba(11,15,26,0.0) 100%)`
-                }} />
-                {/* Content */}
-                <div style={{ position: 'relative', zIndex: 2, padding: '18px 18px 0' }}>
-                  <span style={{ fontSize: 9, fontWeight: 800, color: 'var(--orange)', letterSpacing: '2.5px', textTransform: 'uppercase' }}>MODULE {mod.num}</span>
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginTop: 8, marginBottom: 9 }}>
-                    <div style={{
-                      width: 52, height: 52, borderRadius: 8,
-                      background: 'transparent',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                    }}>
-                        <img src={mod.iconPath} alt={mod.title} style={{ width: 52, height: 52, objectFit: 'contain' }} />
-                    </div>
-                    <h3 style={{ fontSize: 'clamp(14px, 1.4vw, 17px)', fontWeight: 800, color: '#fff', lineHeight: 1.3, margin: 0 }}>
-                      {mod.num === '06' ? (
-                        <>Capstone, Case Studies &<br />Certification Preparation</>
-                      ) : mod.title}
-                    </h3>
-                  </div>
-                  <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', lineHeight: 1.55, marginBottom: 10 }}>
-                    {mod.num === '06' ? (
-                      <>Apply your skills in real-world scenarios<br />and prepare for leading certifications.</>
-                    ) : mod.desc}
-                  </p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginBottom: 0 }}>
-                    {mod.bullets.map(b => (
-                      <div key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-                        <CheckCircle size={11} style={{ color: 'var(--orange)', flexShrink: 0, marginTop: 2 }} />
-                        <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.7)', lineHeight: 1.45 }}>{b}</span>
+                  width: '58%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  position: 'relative',
+                  zIndex: 2,
+                  boxSizing: 'border-box'
+                }}>
+                  {/* Content */}
+                  <div style={{ padding: '14px 0 0 14px' }}>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
+                      <div style={{
+                        width: 48,
+                        height: 48,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                      }}>
+                        {mod.num === '03' ? (
+                          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: '100%' }}>
+                            {/* Outer circle badge outline in orange */}
+                            <circle cx="24" cy="24" r="18" stroke="var(--orange)" strokeWidth="1.8" fill="rgba(255,102,0,0.04)" />
+                            {/* Magnifying glass circle in orange */}
+                            <circle cx="21" cy="21" r="7" stroke="var(--orange)" strokeWidth="1.8" fill="none" />
+                            {/* Reflection line inside magnifying glass */}
+                            <path d="M17.5 19.5 A 4.5 4.5 0 0 1 20.5 17.5" stroke="#ffffff" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+                            {/* Handle of magnifying glass in orange */}
+                            <line x1="26.5" y1="26.5" x2="32.5" y2="32.5" stroke="var(--orange)" strokeWidth="2.5" strokeLinecap="round" />
+                          </svg>
+                                                ) : (
+                          <img 
+                            src={mod.iconPath} 
+                            alt={mod.title} 
+                            style={{ 
+                              width: 48, 
+                              height: 48, 
+                              objectFit: 'contain', 
+                              transform: `scale(${
+                                mod.num === '01' ? 1.2 :
+                                mod.num === '04' ? 1.7 :
+                                mod.num === '05' ? 1.2 :
+                                mod.num === '06' ? 1.2 :
+                                1.7
+                              })`,
+                              ...((mod.num === '01' || mod.num === '05' || mod.num === '06') ? {
+                                filter: 'invert(1) hue-rotate(180deg)',
+                                mixBlendMode: 'screen'
+                              } : {})
+                            }} 
+                          />
+                        )}
                       </div>
-                    ))}
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 1 }}>
+                        <span style={{ fontSize: 9, fontWeight: 800, color: 'var(--orange)', letterSpacing: '1px', textTransform: 'uppercase' }}>MODULE {mod.num}</span>
+                        <h3 style={{ fontSize: 'clamp(13px, 1.3vw, 15px)', fontWeight: 800, color: '#fff', lineHeight: 1.25, margin: 0 }}>
+                          {mod.num === '01' ? (
+                            <>SOC Fundamentals &<br />Threat Landscape</>
+                          ) : mod.num === '03' ? (
+                            <>Endpoint Detection &<br />Threat Hunting</>
+                          ) : mod.num === '05' ? (
+                            <>Incident Response &<br />Recovery</>
+                          ) : mod.num === '06' ? (
+                            <>Capstone, Case Studies &<br />Certification Preparation</>
+                          ) : mod.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <p style={{ fontSize: 10.5, color: 'rgba(255,255,255,0.65)', lineHeight: 1.45, marginBottom: 8, paddingRight: 6 }}>
+                      {mod.num === '06' ? (
+                        <>Apply your skills in real-world scenarios<br />and prepare for leading certifications.</>
+                      ) : mod.desc}
+                    </p>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 0 }}>
+                      {mod.bullets.map(b => (
+                        <div key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+                          <CheckCircle size={12} style={{ color: 'var(--orange)', flexShrink: 0, marginTop: 1 }} />
+                          <span style={{ fontSize: 10.5, color: 'rgba(255,255,255,0.8)', lineHeight: 1.4 }}>{b}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Footer */}
+                  <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', margin: '10px 14px 0', paddingTop: 10, paddingBottom: 12 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--orange)' }}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="12" cy="12" r="10"></circle>
+                          <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.5px' }}>6 HOURS</span>
+                      </div>
+                      <span style={{ color: 'rgba(255,255,255,0.15)', fontSize: 12 }}>|</span>
+                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                        <span style={{ fontSize: 10, fontWeight: 800, color: '#fff', letterSpacing: '0.5px' }}>{mod.week.toUpperCase()}</span>
+                        {mod.num === '06' && (
+                          <div style={{ fontSize: 10, fontWeight: 800, color: 'var(--orange)', letterSpacing: '1px', marginTop: 2, textTransform: 'uppercase' }}>CAPSTONE WEEK</div>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
-                {/* Footer */}
-                <div style={{ position: 'relative', zIndex: 2, borderTop: '1px solid rgba(255,255,255,0.08)', margin: '12px 18px 0', paddingTop: 10, paddingBottom: 14 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--orange)', letterSpacing: '0.5px' }}>⏱ 6 HOURS</span>
-                    <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: 14 }}>|</span>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.5)', letterSpacing: '1px' }}>{mod.week.toUpperCase()}</span>
-                  </div>
-                  {mod.num === '06' && (
-                    <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--orange)', letterSpacing: '1.5px', marginTop: 3, textTransform: 'uppercase' }}>CAPSTONE WEEK</div>
+
+                {/* Right side container (42% width) */}
+                <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '42%', overflow: 'hidden', zIndex: 1 }}>
+                  {mod.img ? (
+                    <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${mod.img})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+                  ) : mod.num === '02' ? (
+                    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'rgba(0,10,28,0.6)' }}>
+                      {/* Network topology panel */}
+                      <div style={{ flex: '0 0 56%', borderBottom: '1px solid rgba(0,100,200,0.3)', overflow: 'hidden' }}>
+                        <div style={{ padding: '3px 8px 2px', fontSize: 6, color: 'rgba(0,180,255,0.65)', letterSpacing: '1px', fontFamily: 'monospace', borderBottom: '1px solid rgba(0,100,200,0.2)' }}>NETWORK TOPOLOGY</div>
+                        <svg width="100%" viewBox="0 0 160 72" fill="none" style={{ display: 'block' }}>
+                          <line x1="80" y1="36" x2="34" y2="17" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
+                          <line x1="80" y1="36" x2="126" y2="17" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
+                          <line x1="80" y1="36" x2="24" y2="52" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
+                          <line x1="80" y1="36" x2="136" y2="52" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
+                          <line x1="80" y1="36" x2="58" y2="62" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
+                          <line x1="80" y1="36" x2="102" y2="62" stroke="rgba(0,180,255,0.35)" strokeWidth="1"/>
+                          <line x1="34" y1="17" x2="126" y2="17" stroke="rgba(0,180,255,0.14)" strokeWidth="0.7"/>
+                          <line x1="24" y1="52" x2="58" y2="62" stroke="rgba(0,180,255,0.14)" strokeWidth="0.7"/>
+                          <line x1="136" y1="52" x2="102" y2="62" stroke="rgba(0,180,255,0.14)" strokeWidth="0.7"/>
+                          <line x1="14" y1="27" x2="34" y2="17" stroke="rgba(0,180,255,0.18)" strokeWidth="0.5"/>
+                          <line x1="148" y1="29" x2="126" y2="17" stroke="rgba(0,180,255,0.18)" strokeWidth="0.5"/>
+                          <circle cx="80" cy="36" r="8" fill="rgba(0,90,230,0.55)" stroke="rgba(0,180,255,0.95)" strokeWidth="1.2"/>
+                          <circle cx="80" cy="36" r="13" stroke="rgba(0,180,255,0.18)" strokeWidth="1" fill="none"/>
+                          <circle cx="34" cy="17" r="5" fill="rgba(0,55,180,0.6)" stroke="rgba(0,180,255,0.75)" strokeWidth="1"/>
+                          <circle cx="126" cy="17" r="5" fill="rgba(0,55,180,0.6)" stroke="rgba(0,180,255,0.75)" strokeWidth="1"/>
+                          <circle cx="24" cy="52" r="4" fill="rgba(0,55,180,0.5)" stroke="rgba(0,180,255,0.6)" strokeWidth="1"/>
+                          <circle cx="136" cy="52" r="4" fill="rgba(0,55,180,0.5)" stroke="rgba(0,180,255,0.6)" strokeWidth="1"/>
+                          <circle cx="58" cy="62" r="3.5" fill="rgba(0,55,180,0.5)" stroke="rgba(0,180,255,0.55)" strokeWidth="1"/>
+                          <circle cx="102" cy="62" r="3.5" fill="rgba(0,55,180,0.5)" stroke="rgba(0,180,255,0.55)" strokeWidth="1"/>
+                          <circle cx="14" cy="27" r="2.5" fill="none" stroke="rgba(0,180,255,0.32)" strokeWidth="0.7"/>
+                          <circle cx="148" cy="29" r="2.5" fill="none" stroke="rgba(0,180,255,0.32)" strokeWidth="0.7"/>
+                        </svg>
+                      </div>
+                      {/* Freq bar chart panel */}
+                      <div style={{ flex: 1, overflow: 'hidden', background: 'rgba(10,4,2,0.5)' }}>
+                        <div style={{ padding: '3px 8px 2px', fontSize: 6, color: 'rgba(255,120,0,0.65)', letterSpacing: '1px', fontFamily: 'monospace', borderBottom: '1px solid rgba(255,60,0,0.2)' }}>WAVE FREQ MEASURE</div>
+                        <svg width="100%" viewBox="0 0 160 44" style={{ display: 'block' }}>
+                          <text x="1" y="9"  fontSize="4.5" fill="rgba(255,255,255,0.28)" fontFamily="monospace">40</text>
+                          <text x="1" y="21" fontSize="4.5" fill="rgba(255,255,255,0.28)" fontFamily="monospace">20</text>
+                          <text x="1" y="33" fontSize="4.5" fill="rgba(255,255,255,0.28)" fontFamily="monospace">10</text>
+                          <line x1="12" y1="8"  x2="158" y2="8"  stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
+                          <line x1="12" y1="20" x2="158" y2="20" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
+                          <line x1="12" y1="32" x2="158" y2="32" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
+                          {[14,24,9,28,18,32,13,35,22,30,12,27,20,37,23,15,31,9,26,20,30,12,24,33,20,15,26,36,22,11,16,28,22,32,19,11].map((h, idx) => (
+                            <rect key={idx} x={12 + idx * 4} y={40 - h} width="3" height={h} fill="rgba(210,35,18,0.88)" rx="0.4"/>
+                          ))}
+                          <line x1="12" y1="40" x2="156" y2="40" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5"/>
+                        </svg>
+                      </div>
+                    </div>
+                  ) : mod.num === '03' ? (
+                    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', background: '#05070f', fontSize: 7, fontFamily: 'monospace' }}>
+                      {/* Boxed Alert Panel matching screenshot */}
+                      <div style={{ border: '1px solid #7f1d1d', borderRadius: 5, overflow: 'hidden', background: '#05070f', margin: '8px 8px 4px 8px', flexShrink: 0 }}>
+                        <div style={{ background: '#7f1d1d', padding: '4px 6px', display: 'flex', alignItems: 'center', gap: 5 }}>
+                          <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#ff3333', boxShadow: '0 0 5px #ff3333' }} />
+                          <span style={{ fontSize: 7.5, fontWeight: 700, color: '#fff', letterSpacing: '0.8px' }}>ALERT DETECTED</span>
+                        </div>
+                        <div style={{ padding: '5px 6px' }}>
+                          <div style={{ color: 'rgba(255,255,255,0.95)', fontSize: 7.5, fontWeight: 700, marginBottom: 1 }}>Suspicious Behavior</div>
+                          <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 6.8, marginBottom: 3 }}>Process Injection</div>
+                          <div style={{ fontSize: 6.8 }}>Severity: <span style={{ color: '#ef4444', fontWeight: 700 }}>High</span></div>
+                        </div>
+                      </div>
+                      
+                      {/* Monospace process details card */}
+                      <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 4, padding: '5px 6px', margin: '0 8px', flexShrink: 0 }}>
+                        {[
+                          ['Process:', 'rundll32.exe'],
+                          ['PID:', '4524'],
+                          ['User:', 'jsmith'],
+                          ['MITRE:', 'ATT&CK T1055'],
+                          ['Status:', 'Investigation active']
+                        ].map(([k,v]) => (
+                          <div key={k} style={{ display: 'flex', gap: 4, marginBottom: 2 }}>
+                            <span style={{ color: 'rgba(255,255,255,0.3)', minWidth: 38 }}>{k}</span>
+                            <span style={{ color: k === 'Status:' ? '#ff7700' : 'rgba(255,255,255,0.85)' }}>{v}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Small red waveform line chart */}
+                      <div style={{ padding: '0 8px', flexShrink: 0, marginTop: 3 }}>
+                        <svg height="18" width="100%" viewBox="0 0 100 18" style={{ display: 'block' }}>
+                          <path d="M0 13 L8 11 L16 15 L24 6 L32 10 L40 2 L48 13 L56 1 L64 8 L72 14 L80 7 L88 12 L96 15 L100 9" fill="none" stroke="#ef4444" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+
+                      {/* Large Concentric locks target centered at the bottom */}
+                      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flex: 1, paddingBottom: 6, paddingTop: 2 }}>
+                        <div style={{ position: 'relative', width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          {/* Concentric rings detailed SVG */}
+                          <svg viewBox="0 0 44 44" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+                            {/* Outer dotted ring */}
+                            <circle cx="22" cy="22" r="19" stroke="rgba(239,68,68,0.18)" strokeWidth="0.8" strokeDasharray="2 2" />
+                            {/* Mid dashed ring */}
+                            <circle cx="22" cy="22" r="15" stroke="rgba(239,68,68,0.4)" strokeWidth="0.8" strokeDasharray="4 2" />
+                            {/* Inner ring */}
+                            <circle cx="22" cy="22" r="10" stroke="rgba(239,68,68,0.65)" strokeWidth="1" />
+                            {/* Crosshairs */}
+                            <line x1="22" y1="2" x2="22" y2="5" stroke="#ef4444" strokeWidth="0.8" />
+                            <line x1="22" y1="39" x2="22" y2="42" stroke="#ef4444" strokeWidth="0.8" />
+                            <line x1="2" y1="22" x2="5" y2="22" stroke="#ef4444" strokeWidth="0.8" />
+                            <line x1="39" y1="22" x2="42" y2="22" stroke="#ef4444" strokeWidth="0.8" />
+                          </svg>
+                          {/* DITTO Lock Icon centered */}
+                          <Lock size={9} style={{ color: '#ef4444', zIndex: 2 }} />
+                        </div>
+                      </div>
+                    </div>
+                  ) : mod.num === '04' ? (
+                    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'rgba(0,4,14,0.85)', fontSize: 7, fontFamily: 'monospace', color: 'rgba(255,255,255,0.5)' }}>
+                      <div style={{ flex: '0 0 53%', borderBottom: '1px solid rgba(255,255,255,0.07)', padding: '7px 8px 5px', overflow: 'hidden' }}>
+                        <div style={{ color: '#ff9900', marginBottom: 3 }}>📁 Case-2026-05-08</div>
+                        <div style={{ marginLeft: 8, color: '#ffaa55', marginBottom: 3 }}>📁 Evidence</div>
+                        {['📄 Disk Image (E01)','📄 System.evtx','📄 Security.evtx','📄 Application.evtx','🗜 USB_Artifact.zip','💾 Memory.dmp'].map(f => (
+                          <div key={f} style={{ marginLeft: 16, marginBottom: 2, fontSize: 6.5 }}>{f}</div>
+                        ))}
+                      </div>
+                      <div style={{ flex: 1, padding: '6px 8px', overflow: 'hidden' }}>
+                        <div style={{ color: '#ff9900', marginBottom: 3, letterSpacing: '0.5px' }}>Timeline</div>
+                        <div style={{ color: 'rgba(255,255,255,0.28)', marginBottom: 5, fontSize: 6 }}>2026-05-08</div>
+                        {[{t:'10:24:15',w:80,c:'#ff6600'},{t:'10:25:31',w:52,c:'#ff4400'},{t:'10:26:42',w:35,c:'#1a6bff'},{t:'10:27:10',w:62,c:'#cc2200'}].map(({t,w,c}) => (
+                          <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 5, marginBottom: 5 }}>
+                            <span style={{ color: 'rgba(255,255,255,0.38)', minWidth: 34, fontSize: 6 }}>{t}</span>
+                            <div style={{ height: 6, width: w, background: c, borderRadius: 2, opacity: 0.85 }} />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : mod.num === '05' ? (
+                    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,5,18,0.55)' }}>
+                      <svg viewBox="12 12 136 136" width="92%" style={{ maxHeight: '88%' }}>
+                        <path d="M 30 51 A 58 58 0 0 1 80 22 L 80 56 A 24 24 0 0 0 59 68 Z" fill="#1a2b5e"/>
+                        <path d="M 80 22 A 58 58 0 0 1 130 51 L 101 68 A 24 24 0 0 0 80 56 Z" fill="#0d3a7a"/>
+                        <path d="M 130 51 A 58 58 0 0 1 130 109 L 101 92 A 24 24 0 0 0 101 68 Z" fill="#b85200"/>
+                        <path d="M 130 109 A 58 58 0 0 1 80 138 L 80 104 A 24 24 0 0 0 101 92 Z" fill="#194040"/>
+                        <path d="M 80 138 A 58 58 0 0 1 30 109 L 59 92 A 24 24 0 0 0 80 104 Z" fill="#0a4a2e"/>
+                        <path d="M 30 109 A 58 58 0 0 1 30 51 L 59 68 A 24 24 0 0 0 59 92 Z" fill="#ae5f00"/>
+                        <line x1="80" y1="80" x2="30"  y2="51"  stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
+                        <line x1="80" y1="80" x2="80"  y2="22"  stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
+                        <line x1="80" y1="80" x2="130" y2="51"  stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
+                        <line x1="80" y1="80" x2="130" y2="109" stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
+                        <line x1="80" y1="80" x2="80"  y2="138" stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
+                        <line x1="80" y1="80" x2="30"  y2="109" stroke="rgba(0,5,20,0.95)" strokeWidth="2"/>
+                        <circle cx="80" cy="80" r="58" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="0.5"/>
+                        <circle cx="80" cy="80" r="24" fill="#060e20"/>
+                        <circle cx="80" cy="80" r="24" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1"/>
+                        <text x="80" y="78" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="white" fontFamily="sans-serif">NIST</text>
+                        <text x="80" y="87" textAnchor="middle" fontSize="5" fill="rgba(255,255,255,0.6)" fontFamily="sans-serif">SP 800-61</text>
+                        <text x="60"  y="46"  textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">1</text>
+                        <text x="101" y="46"  textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">2</text>
+                        <text x="122" y="82"  textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">3</text>
+                        <text x="101" y="118" textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">4</text>
+                        <text x="60"  y="118" textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">5</text>
+                        <text x="38"  y="82"  textAnchor="middle" fontSize="10" fontWeight="700" fill="white" fontFamily="sans-serif">6</text>
+                        <text x="60"  y="55"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Preparation</text>
+                        <text x="101" y="55"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Identification</text>
+                        <text x="122" y="90"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Conta-</text>
+                        <text x="122" y="96"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">inment</text>
+                        <text x="101" y="127" textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Eradication</text>
+                        <text x="60"  y="127" textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Recovery</text>
+                        <text x="38"  y="90"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Lessons</text>
+                        <text x="38"  y="96"  textAnchor="middle" fontSize="5.5" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Learned</text>
+                      </svg>
+                    </div>
+                  ) : mod.num === '06' ? (
+                    <div style={{
+                      position: 'absolute', left: 0, right: 0, top: 0, bottom: 20, overflow: 'hidden',
+                      backgroundImage: "url('/assets/extracted/SOC_DFIR/image3.png')",
+                      backgroundSize: '700% auto',
+                      backgroundPosition: '100% 79%',
+                      backgroundRepeat: 'no-repeat',
+                      filter: 'brightness(1.45) contrast(1.1) saturate(1.15)',
+                    }} />
+                  ) : (
+                    <div style={{ position: 'absolute', inset: 0, background: accentGradients[i], opacity: 0.28 }} />
                   )}
+
+                  {/* Seam fade to blend transition at the border */}
+                  <div style={{
+                    position: 'absolute', left: 0, top: 0, bottom: 0, width: 24,
+                    background: `linear-gradient(to right, ${hoveredCard === i ? '#0e1422' : '#0b0f1a'}, transparent)`
+                  }} />
                 </div>
               </div>
             );
@@ -934,15 +1217,73 @@ export default function SOCDFIRPage() {
             </div>
           </div>
           {/* Frameworks You Will Master */}
-          <div style={{ padding: '18px 24px', borderRight: '1px solid rgba(255,255,255,0.07)', textAlign: 'center' }}>
-            <p style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.35)', letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: 12 }}>Frameworks You Will Master</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
-              {industries.map(ind => (
-                <div key={`${ind.label}-${ind.sub}`} style={{ padding: '5px 10px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 4, textAlign: 'center' }}>
-                  <p style={{ fontSize: 10, fontWeight: 800, color: '#fff', marginBottom: 1 }}>{ind.label}</p>
-                  <p style={{ fontSize: 7, color: 'rgba(255,255,255,0.35)', letterSpacing: '0.3px', textTransform: 'uppercase' }}>{ind.sub}</p>
+          <div style={{ padding: '8px 24px', borderRight: '1px solid rgba(255,255,255,0.07)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            <p style={{ fontSize: 10, fontWeight: 700, color: '#fff', letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: 8, textAlign: 'center' }}>
+              Frameworks You Will Master
+            </p>
+            
+            {/* The single wrapper box enclosing all logos */}
+            <div className="soc-frameworks-box" style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: '100%',
+              padding: '10px 16px',
+              background: 'rgba(255,255,255,0.03)',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: 6,
+            }}>
+              {/* GROUP 1: NIST & MITRE */}
+              <div className="soc-fw-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
+                <img src="/assets/Images/icon-nist.png" alt="NIST"
+                  style={{ width: 'auto', height: 60, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                <p style={{ fontSize: 7, fontWeight: 600, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.4px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.2, marginTop: -9 }}>
+                  Cybersecurity<br/>Framework
+                </p>
+              </div>
+
+              <div className="soc-fw-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
+                <img src="/assets/Images/icon-mitre.png" alt="MITRE"
+                  style={{ width: 'auto', height: 48, objectFit: 'contain', filter: 'brightness(0) invert(1)', marginTop: 6 }} />
+                <p style={{ fontSize: 7, fontWeight: 600, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.4px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.2, marginTop: -6 }}>
+                  ATT&amp;CK™
+                </p>
+              </div>
+
+              {/* DIVIDER */}
+              <div className="soc-fw-divider" style={{ width: 1, height: 40, background: 'rgba(255,255,255,0.1)' }} />
+
+              <div className="soc-fw-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
+                <img src="/assets/Images/icon-nist.png" alt="NIST"
+                  style={{ width: 'auto', height: 60, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                <p style={{ fontSize: 7, fontWeight: 600, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.4px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.2, marginTop: -9 }}>
+                  SP 800-61<br/>Incident Response
+                </p>
+              </div>
+
+              <div className="soc-fw-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0 }}>
+                <img src="/assets/Images/icon-nist.png" alt="NIST"
+                  style={{ width: 'auto', height: 60, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                <p style={{ fontSize: 7, fontWeight: 600, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.4px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.2, marginTop: -9 }}>
+                  SP 800-86<br/>Forensics Guide
+                </p>
+              </div>
+
+              {/* DIVIDER */}
+              <div className="soc-fw-divider" style={{ width: 1, height: 40, background: 'rgba(255,255,255,0.1)' }} />
+
+              {/* GROUP 3: EC-COUNCIL & SANS */}
+              <div className="soc-fw-item" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0, justifyContent: 'center' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0 }}>
+                  <img src="/assets/Images/icon-ec-council.png" alt="EC-COUNCIL"
+                    style={{ width: 'auto', height: 60, objectFit: 'contain', filter: 'brightness(0) invert(1)' }} />
+                  <img src="/assets/Images/icon-sans.png" alt="SANS" className="soc-sans-icon"
+                    style={{ width: 'auto', height: 60, objectFit: 'contain', filter: 'brightness(0) invert(1)', marginLeft: -40 }} />
                 </div>
-              ))}
+                <p style={{ fontSize: 7, fontWeight: 600, color: 'rgba(255,255,255,0.5)', letterSpacing: '0.4px', textTransform: 'uppercase', textAlign: 'center', margin: 0, lineHeight: 1.2, marginTop: -9, width: '100%' }}>
+                  EC-Council &amp; SANS
+                </p>
+              </div>
             </div>
           </div>
           {/* Live Weekend Sessions */}
@@ -959,7 +1300,7 @@ export default function SOCDFIRPage() {
       </section>
 
       {/* ── CONTACT FORM ── */}
-      <section className="soc-section-pad" style={{ background: 'var(--bg-card)', padding: '88px 0' }} id="register">
+      <section className="soc-section-pad" style={{ background: 'var(--bg-card)', padding: '88px 0', overflowX: 'hidden' }} id="register">
         <div className="container-xl">
           <RevealSection>
             <div className="row g-5 align-items-center justify-content-center">
@@ -1037,9 +1378,14 @@ export default function SOCDFIRPage() {
           .soc-lock-icon          { display: none !important; }
           .soc-real-cards-grid    { grid-template-columns: repeat(3, 1fr) !important; }
 
+          .soc-real-exp-bar     { flex-wrap: wrap !important; justify-content: flex-start !important; }
+          .soc-real-exp-col     { flex: 0 0 100% !important; padding-left: 0 !important; justify-content: flex-start !important; }
+          .soc-real-exp-divider { display: none !important; }
+
           .soc-section-diff { padding: 40px 28px !important; }
           .soc-diff-layout  { flex-direction: column !important; gap: 24px !important; }
           .soc-diff-left    { flex: none !important; width: 100% !important; }
+          .soc-cert-icon    { width: 120px !important; height: 120px !important; }
 
           .soc-section-modules { padding: 40px 28px 28px !important; }
           .soc-module-grid     { grid-template-columns: repeat(2, 1fr) !important; }
@@ -1068,9 +1414,16 @@ export default function SOCDFIRPage() {
           .soc-lock-icon          { display: none !important; }
           .soc-real-cards-grid    { grid-template-columns: 1fr !important; }
 
+          .soc-real-exp-bar     { flex-wrap: wrap !important; justify-content: flex-start !important; padding: 16px 14px !important; gap: 14px !important; }
+          .soc-real-exp-col     { flex: 0 0 100% !important; padding-left: 0 !important; justify-content: flex-start !important; text-align: left !important; }
+          .soc-real-exp-divider { display: none !important; }
+
           .soc-section-diff { padding: 32px 14px !important; }
           .soc-diff-layout  { flex-direction: column !important; gap: 20px !important; }
           .soc-diff-left    { flex: none !important; width: 100% !important; }
+          .soc-cert-header-row { flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; }
+          .soc-cert-icon    { width: 90px !important; height: 90px !important; }
+          .soc-cert-text    { font-size: 19px !important; }
 
           .soc-section-modules { padding: 32px 14px 20px !important; }
           .soc-module-grid     { grid-template-columns: 1fr !important; }
@@ -1084,7 +1437,7 @@ export default function SOCDFIRPage() {
         @media (max-width: 480px) {
           .soc-hero-right      { height: 180px !important; }
           .soc-industry-panel  { display: none !important; }
-          .soc-benefits-bar    { grid-template-columns: 1fr !important; }
+          .soc-benefits-bar    { grid-template-columns: repeat(2, 1fr) !important; }
           .soc-threat-row      { grid-template-columns: 1fr !important; }
           .soc-real-cards-grid { grid-template-columns: 1fr !important; }
         }
@@ -1092,6 +1445,30 @@ export default function SOCDFIRPage() {
         /* ── Contact section mobile padding ── */
         @media (max-width: 767px) {
           .soc-section-pad { padding: 48px 0 !important; }
+        }
+
+        /* ── Frameworks box — mobile 3-col wrap ── */
+        @media (max-width: 767px) {
+          .soc-frameworks-box {
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            gap: 14px 10px !important;
+            padding: 14px 12px !important;
+          }
+          .soc-fw-divider { display: none !important; }
+          .soc-fw-item {
+            flex: 0 0 calc(33% - 8px) !important;
+            min-width: 80px !important;
+          }
+          .soc-fw-item img {
+            height: 44px !important;
+            margin-top: 0 !important;
+          }
+          .soc-fw-item p {
+            font-size: 8px !important;
+            margin-top: 4px !important;
+          }
+          .soc-sans-icon { margin-left: -10px !important; }
         }
       `}</style>
     </div>

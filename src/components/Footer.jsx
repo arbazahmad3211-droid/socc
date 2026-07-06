@@ -29,7 +29,7 @@ export default function Footer() {
           <div className="gs-footer-col gs-footer-col-brand">
             <Link to="/" style={{ textDecoration: 'none', lineHeight: 1, display: 'inline-block' }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                <img src="/assets/Images/gs4.png" alt="GlobalSOC Academy" style={{ height: 28, width: 'auto', display: 'block' }} />
+                <img src="/assets/Images/gs4.png" alt="GlobalSOC Academy" style={{ height: 30, width: 'auto', display: 'block' }} />
                 <span style={{ fontSize: 9, fontWeight: 800, color: 'var(--orange)', letterSpacing: '5px', textTransform: 'uppercase', marginTop: 4, paddingLeft: 2 }}>
                   A C A D E M Y
                 </span>
